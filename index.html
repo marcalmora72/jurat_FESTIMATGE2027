@@ -3,83 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>Jurat · XXXIII Trofeu Torretes 2027</title>
+  <title>TORRETES 2027 · Jurat Festimatge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --border: #e2e8f0;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --amber: #d97706;
-      --amber-bg: #fef3c7;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --gold: #eab308;
+      --bg: #0b0e14;
+      --bg-elev: #121722;
+      --surface: rgba(20, 27, 40, 0.78);
+      --surface-solid: #151c2a;
+      --text: #f4f6fb;
+      --muted: #98a4b8;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(245, 158, 11, 0.35);
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --accent-ink: #0b0e14;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #f43f5e;
+      --red-bg: rgba(244, 63, 94, 0.15);
+      --glow: 0 20px 50px -12px rgba(0, 0, 0, 0.65);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
-    header { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 1rem; font-weight: 700; }
+    * { box-sizing: border-box; font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    body {
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(245, 158, 11, 0.16), transparent 60%),
+        radial-gradient(760px 480px at 92% 4%, rgba(56, 189, 248, 0.13), transparent 58%),
+        var(--bg);
+    }
+    h1, h2, h3, .serif { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
+
+    /* Topbar vidre */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(11, 14, 20, 0.72);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);
+      color: #0b0e14; display: grid; place-items: center; font-weight: 800; font-size: 0.95rem;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28);
+    }
+    header h1 { margin: 0; font-size: 1.02rem; font-weight: 700; }
     .sub { font-size: 0.78rem; color: var(--muted); }
-    .container { max-width: 760px; margin: 16px auto; padding: 0 14px 60px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 12px 0 4px; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.95rem; background: #fff; color: var(--text); }
-    textarea { min-height: 78px; resize: vertical; }
-    button { cursor: pointer; border: none; border-radius: 9px; padding: 11px 16px; font-size: 0.95rem; font-weight: 600; transition: 0.15s; }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
-    .btn-ok { background: var(--green); color: #fff; }
+
+    .container { max-width: 820px; margin: 22px auto; padding: 0 16px 76px; }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--glow);
+    }
+
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 14px 0 6px; }
+    input, textarea, select {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 0.96rem; background: rgba(11, 14, 20, 0.65); color: var(--text); outline: none; transition: 0.15s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16); }
+    textarea { min-height: 86px; resize: vertical; }
+
+    button { cursor: pointer; border: none; border-radius: 12px; padding: 12px 16px; font-size: 0.94rem; font-weight: 600; transition: transform 0.12s, background 0.15s, border-color 0.15s; }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      color: var(--accent-ink); width: 100%;
+      box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.45);
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-outline { background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.07); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-ok { background: var(--green); color: #052e16; }
     .btn-danger { background: var(--red); color: #fff; }
-    .btn-amber { background: var(--amber); color: #fff; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
-    .tab { flex: 1; background: #e2e8f0; color: var(--text); padding: 9px 10px; text-align: center; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
-    .tab.active { background: var(--primary); color: #fff; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 2px; }
+    .tab {
+      flex: 1; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 12px; text-align: center; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 0.84rem; white-space: nowrap;
+    }
+    .tab.active { background: rgba(245, 158, 11, 0.16); border-color: var(--border-strong); color: #fde68a; }
     .hidden { display: none !important; }
-    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 9px; font-size: 0.88rem; }
-    .msg.err { background: var(--red-bg); color: #991b1b; }
-    .msg.ok { background: var(--green-bg); color: #166534; }
-    .msg.warn { background: var(--amber-bg); color: #92400e; }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    @media (min-width: 560px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-    .stat-box { background: #f1f5f9; padding: 12px; border-radius: 10px; text-align: center; }
-    .stat-box strong { display: block; font-size: 1.35rem; }
-    .sec-btn { display: flex; flex-direction: column; gap: 6px; width: 100%; background: var(--card); border: 1px solid var(--border); padding: 14px 16px; border-radius: 12px; margin-bottom: 10px; text-align: left; cursor: pointer; }
-    .sec-btn:hover { border-color: var(--primary); }
-    .sec-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
-    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.25s; }
-    .badge { padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
-    .b-pending { background: var(--amber-bg); color: #92400e; }
-    .b-approved { background: var(--green-bg); color: #166534; }
-    .b-revoked, .b-rejected { background: var(--red-bg); color: #991b1b; }
-    .b-info { background: #dbeafe; color: #1e40af; }
-    .poster-placeholder { background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 12px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; text-align: center; margin-bottom: 14px; padding: 12px; }
+
+    .msg { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; border: 1px solid transparent; }
+    .msg.err { background: var(--red-bg); color: #fda4af; border-color: rgba(244,63,94,0.3); }
+    .msg.ok { background: var(--green-bg); color: #86efac; border-color: rgba(34,197,94,0.3); }
+    .msg.warn { background: var(--amber-bg); color: #fde68a; border-color: rgba(245,158,11,0.32); }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 600px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      padding: 14px 12px; border-radius: 16px; text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.5rem; color: #fff; font-family: "Fraunces", serif; }
+
+    /* Targetes de secció bento */
+    .sec-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .sec-grid { grid-template-columns: 1fr 1fr; } }
+    .sec-btn {
+      display: flex; flex-direction: column; gap: 10px; width: 100%;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      padding: 16px 18px; border-radius: 18px; text-align: left; cursor: pointer;
+    }
+    .sec-btn:hover { border-color: var(--border-strong); background: rgba(245,158,11,0.06); transform: translateY(-1px); }
+    .sec-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; }
+    .progress-track { width: 100%; height: 7px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+
+    .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; display: inline-block; }
+    .b-pending { background: var(--amber-bg); color: #fde68a; }
+    .b-approved { background: var(--green-bg); color: #86efac; }
+    .b-revoked, .b-rejected { background: var(--red-bg); color: #fda4af; }
+    .b-info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+
+    /* Escenari cinematogràfic del cartell */
+    .cinema-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 25%, rgba(245,158,11,0.14), rgba(8,11,17,0.96) 75%);
+      border: 1px dashed rgba(255,255,255,0.18);
+      border-radius: 18px; min-height: 240px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.88rem; text-align: center;
+      margin-bottom: 14px; padding: 16px; overflow: hidden;
+    }
+    .cinema-stage.has-poster { border-style: solid; border-color: rgba(255,255,255,0.14); }
+    .poster-img { max-height: 360px; max-width: 100%; width: auto; height: auto; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.75); display: block; }
+    .poster-thumb { width: 42px; height: 58px; object-fit: cover; border-radius: 7px; border: 1px solid var(--border); background: #0b0e14; }
+    .poster-thumb-empty { width: 42px; height: 58px; border-radius: 7px; border: 1px dashed rgba(255,255,255,0.18); background: rgba(255,255,255,0.03); display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--muted); }
+
     .stars { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
-    .star-btn { font-size: 2.2rem; background: #f1f5f9; border: 1px solid var(--border); border-radius: 12px; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; color: #cbd5e1; padding: 0; }
-    .star-btn.on { color: var(--gold); background: #fefce8; border-color: #fde047; }
-    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    .icon-pill { font-size: 0.78rem; padding: 2px 6px; border-radius: 6px; background: #f1f5f9; margin-left: 4px; }
-    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .audio-box { margin-top: 10px; padding: 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; }
+    .star-btn {
+      font-size: 2.1rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 16px; width: 58px; height: 58px; display: grid; place-items: center;
+      color: rgba(255,255,255,0.22); padding: 0;
+    }
+    .star-btn.on {
+      color: #fbbf24; background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
+    }
+
+    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .icon-pill { font-size: 0.78rem; padding: 4px 9px; border-radius: 99px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); margin-right: 6px; display: inline-block; }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .audio-box { margin-top: 14px; padding: 14px; background: rgba(11, 14, 20, 0.55); border: 1px solid var(--border); border-radius: 14px; }
+    .file-input-hidden { display: none; }
+    code { color: #fde68a; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>Trofeu Torretes · Jurat 2027</h1>
-      <div class="sub">22è Festimatge · Calella</div>
+    <div class="brand">
+      <div class="brand-mark">TT</div>
+      <div>
+        <h1>Trofeu Torretes · 2027</h1>
+        <div class="sub">22è Festimatge · Calella</div>
+      </div>
     </div>
-    <div style="display:flex; gap:6px; align-items:center;">
+    <div class="row-actions">
       <button id="btnBackHome" class="btn-outline btn-sm hidden" onclick="goHome()">Inici</button>
       <button id="btnLogout" class="btn-outline btn-sm hidden" onclick="logout()">Sortir</button>
     </div>
@@ -88,6 +187,9 @@
   <div class="container">
     <!-- AUTENTICACIÓ -->
     <div id="viewAuth" class="card">
+      <div class="sub" style="text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); font-weight:700; margin-bottom:6px;">Edició 2027 · Sala de qualificació</div>
+      <h2 style="margin:0 0 14px; font-size:1.55rem;">Accés del jurat i direcció</h2>
+
       <div class="tabs">
         <div id="tabLogin" class="tab active" onclick="switchAuthTab('login')">Iniciar sessió</div>
         <div id="tabRegister" class="tab" onclick="switchAuthTab('register')">Sol·licitar alta</div>
@@ -98,7 +200,7 @@
         <input type="email" id="loginEmail" required placeholder="admin@festimatge.org">
         <label>Contrasenya</label>
         <input type="password" id="loginPass" required placeholder="admin2027">
-        <button type="submit" class="btn-primary" style="margin-top:14px">Entrar</button>
+        <button type="submit" class="btn-primary" style="margin-top:18px">Entrar a la sala</button>
       </form>
 
       <form id="formRegister" class="hidden" onsubmit="handleRegister(event)">
@@ -110,46 +212,59 @@
         <input type="email" id="regEmail" required>
         <label>Contrasenya</label>
         <input type="password" id="regPass" required minlength="6">
-        <button type="submit" class="btn-primary" style="margin-top:14px">Enviar sol·licitud d'alta</button>
+        <button type="submit" class="btn-primary" style="margin-top:18px">Enviar sol·licitud d'alta</button>
       </form>
 
       <div id="authMsg" class="msg hidden"></div>
-      <div style="margin-top:14px; font-size:0.78rem; color:var(--muted); line-height:1.4;">
-        <strong>Accés inicial Administrador:</strong> <code>admin@festimatge.org</code> / <code>admin2027</code><br>
-        <strong>Base de dades:</strong> vinculada a Google Apps Script (<code>...oAHQ/exec</code>) amb còpia local instantània al navegador.
+      <div style="margin-top:16px; font-size:0.78rem; color:var(--muted); line-height:1.5;">
+        <strong>Administrador inicial:</strong> <code>admin@festimatge.org</code> / <code>admin2027</code> ·
+        <strong>Backend:</strong> Google Apps Script (<code>...oAHQ/exec</code>) + persistència local.
       </div>
     </div>
 
     <!-- INICI JURAT -->
     <div id="viewJury" class="hidden">
       <div class="card">
-        <h2 style="margin:0 0 4px">Hola, <span id="juryName"></span></h2>
-        <div class="sub">Tria una secció per puntuar els 60 curtmetratges seleccionats (les 33 reserves són invisibles per al jurat).</div>
-        <button class="btn-primary" style="font-size:1.05rem; padding:13px; margin-top:14px" onclick="startVoting('SEC-OF-FIC')">VOTAR</button>
-        <div style="margin-top:8px; display:flex; gap:8px;">
-          <button class="btn-outline" style="flex:1" onclick="openRankings()">Veure rànquings</button>
+        <div class="sub" style="color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Jurat de qualificació</div>
+        <h2 style="margin:4px 0 6px; font-size:1.5rem;">Hola, <span id="juryName"></span></h2>
+        <div class="sub">60 curtmetratges seleccionats en 4 seccions. Les 33 reserves romanen ocultes per a l'administració.</div>
+        <div class="row-actions" style="margin-top:16px;">
+          <button class="btn-primary" style="flex:2" onclick="startVoting('SEC-OF-FIC')">VOTAR ARA</button>
+          <button class="btn-outline" style="flex:1" onclick="openRankings()">Rànquings</button>
         </div>
       </div>
-      <div id="jurySections"></div>
+      <div id="jurySections" class="sec-grid"></div>
     </div>
 
-    <!-- FITXA INDIVIDUAL DE VOTACIÓ -->
+    <!-- FITXA INDIVIDUAL -->
     <div id="viewVote" class="hidden">
       <div class="card">
-        <div class="sec-row" style="margin-bottom:8px;">
+        <div class="sec-row" style="margin-bottom:12px;">
           <span class="badge b-info" id="vfSection">Secció</span>
-          <span class="sub" id="vfCounter">1 / 20</span>
+          <span class="sub" id="vfCounter" style="font-weight:600;">1 / 20</span>
         </div>
-        <div class="poster-placeholder">
-          <div style="font-size:1.6rem; margin-bottom:6px;">🎬</div>
-          <strong>Cartell original pendent d'importació</strong>
-          <div class="sub" id="vfPlatform">Plataforma: Festhome</div>
-        </div>
-        <h2 style="margin:0 0 6px" id="vfTitle">Títol</h2>
-        <div class="sub" id="vfMeta" style="margin-bottom:10px;"></div>
-        <div id="vfFlags" style="margin-bottom:6px;"></div>
 
-        <label style="text-align:center; margin-top:10px;">La teva puntuació (1 a 5 estrelles)</label>
+        <div id="vfPosterWrap" class="cinema-stage">
+          <img id="vfPosterImg" class="poster-img hidden" alt="Cartell del curtmetratge">
+          <div id="vfPosterEmpty">
+            <div style="font-size:2rem; margin-bottom:8px;">🎞️</div>
+            <strong style="color:var(--text);">Cartell original pendent d'importació</strong>
+            <div class="sub" id="vfPlatform" style="margin-top:4px;">Plataforma: Festhome</div>
+          </div>
+        </div>
+
+        <div id="vfPosterActions" class="row-actions hidden" style="margin-bottom:14px;">
+          <input type="file" id="vfPosterFile" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" onchange="handleFilmPosterUpload(event)">
+          <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('vfPosterFile').click()">🖼️ Pujar cartell</button>
+          <button type="button" id="btnRemovePoster" class="btn-danger btn-sm hidden" onclick="removeFilmPoster()">Eliminar cartell</button>
+          <span id="vfPosterInfo" class="sub"></span>
+        </div>
+
+        <h2 style="margin:0 0 6px; font-size:1.45rem;" id="vfTitle">Títol</h2>
+        <div class="sub" id="vfMeta" style="margin-bottom:10px;"></div>
+        <div id="vfFlags" style="margin-bottom:8px;"></div>
+
+        <label style="text-align:center; margin-top:14px;">Valoració del jurat (1 a 5 estrelles)</label>
         <div class="stars" id="vfStars">
           <button class="star-btn" onclick="setScore(1)">★</button>
           <button class="star-btn" onclick="setScore(2)">★</button>
@@ -157,20 +272,20 @@
           <button class="star-btn" onclick="setScore(4)">★</button>
           <button class="star-btn" onclick="setScore(5)">★</button>
         </div>
-        <div id="vfSavedMsg" class="sub" style="text-align:center; min-height:18px;"></div>
+        <div id="vfSavedMsg" class="sub" style="text-align:center; min-height:20px;"></div>
 
-        <label>Observacions escrites (opcional)</label>
-        <textarea id="vfNote" placeholder="Escriu aquí la teva observació..." onblur="saveNote()"></textarea>
-        <button class="btn-outline btn-sm" style="margin-top:6px" onclick="saveNote()">Desar nota escrita</button>
+        <label>Observacions escrites</label>
+        <textarea id="vfNote" placeholder="Afegeix una nota crítica o de muntatge..." onblur="saveNote()"></textarea>
+        <button class="btn-outline btn-sm" style="margin-top:8px" onclick="saveNote()">Desar nota escrita</button>
 
         <div class="audio-box">
-          <div style="font-size:0.85rem; font-weight:600; margin-bottom:6px;">Nota de veu (opcional)</div>
+          <div style="font-size:0.84rem; font-weight:700; margin-bottom:8px;">Nota de veu</div>
           <div class="row-actions">
             <button id="btnRec" class="btn-outline btn-sm" onclick="toggleRecord()">🎙️ Enregistrar àudio</button>
             <button id="btnDelAudio" class="btn-danger btn-sm hidden" onclick="deleteAudio()">Eliminar àudio</button>
             <span id="recStatus" class="sub"></span>
           </div>
-          <audio id="vfAudioPlayer" controls class="hidden" style="width:100%; margin-top:8px;"></audio>
+          <audio id="vfAudioPlayer" controls class="hidden" style="width:100%; margin-top:10px;"></audio>
         </div>
 
         <div class="nav-row">
@@ -184,15 +299,15 @@
     <div id="viewRankings" class="hidden">
       <div class="card">
         <div class="sec-row">
-          <h2 style="margin:0">Rànquings per secció</h2>
+          <h2 style="margin:0; font-size:1.4rem;">Rànquings per secció</h2>
           <button class="btn-outline btn-sm" onclick="goHome()">Tornar</button>
         </div>
-        <div class="tabs" style="margin-top:12px" id="rankTabs"></div>
+        <div class="tabs" style="margin-top:14px" id="rankTabs"></div>
         <div id="rankTieBanner" class="msg warn hidden"></div>
         <div style="overflow-x:auto">
           <table>
             <thead>
-              <tr><th>#</th><th>Títol</th><th>Total</th><th>Vots</th><th>Mitjana</th><th>Notes</th></tr>
+              <tr><th>#</th><th>Cartell</th><th>Títol</th><th>Total</th><th>Vots</th><th>Mitjana</th><th>Notes</th></tr>
             </thead>
             <tbody id="rankTableBody"></tbody>
           </table>
@@ -203,21 +318,23 @@
     <!-- PANELL ADMINISTRADOR -->
     <div id="viewAdmin" class="hidden">
       <div class="card">
-        <h2 style="margin:0 0 10px">Panell d'Administració · 2027</h2>
+        <div class="sub" style="color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Direcció del festival</div>
+        <h2 style="margin:4px 0 12px; font-size:1.45rem;">Panell d'Administració · 2027</h2>
         <div class="stats">
-          <div class="stat-box"><strong id="stSelected">60</strong>Seleccionats</div>
-          <div class="stat-box"><strong id="stReserves">33</strong>Reserves</div>
-          <div class="stat-box"><strong id="stPreVotes">24</strong>Vots preselecció</div>
-          <div class="stat-box"><strong id="stDupes">1</strong>Duplicats (Furia)</div>
+          <div class="stat-box"><strong id="stSelected">60</strong><span class="sub">Seleccionats</span></div>
+          <div class="stat-box"><strong id="stPosters">0/60</strong><span class="sub">Cartells pujats</span></div>
+          <div class="stat-box"><strong id="stReserves">33</strong><span class="sub">Reserves</span></div>
+          <div class="stat-box"><strong id="stPreVotes">24</strong><span class="sub">Preselecció</span></div>
         </div>
         <div class="row-actions">
-          <button class="btn-primary btn-sm" style="width:auto" onclick="exportCSV()">Exportar resultats CSV</button>
+          <button class="btn-primary btn-sm" style="width:auto" onclick="exportCSV()">Exportar CSV</button>
           <button class="btn-outline btn-sm" onclick="openRankings()">Rànquings globals</button>
         </div>
       </div>
 
       <div class="tabs">
         <div class="tab active" id="atab-jury" onclick="adminTab('jury')">Jurat</div>
+        <div class="tab" id="atab-films" onclick="adminTab('films')">Cartells (60)</div>
         <div class="tab" id="atab-reserves" onclick="adminTab('reserves')">Reserves (33)</div>
         <div class="tab" id="atab-prevotes" onclick="adminTab('prevotes')">Preselecció (24)</div>
       </div>
@@ -232,8 +349,20 @@
         </div>
       </div>
 
+      <div id="apanel-films" class="card hidden">
+        <h3 style="margin-top:0">Gestió de cartells · 60 seleccionats</h3>
+        <div class="sub" style="margin-bottom:12px;">Puja un cartell (optimitzat a ~600 px JPEG) o assigna una URL. Sense cartell es conserva el marcador oficial.</div>
+        <input type="file" id="adminPosterInput" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" onchange="handleAdminPosterFile(event)">
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Cartell</th><th>Núm.</th><th>Títol</th><th>Estat</th><th>Accions</th></tr></thead>
+            <tbody id="adminFilmsTable"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div id="apanel-reserves" class="card hidden">
-        <h3 style="margin-top:0">Reserves (només visibles per a l'administrador)</h3>
+        <h3 style="margin-top:0">Reserves (només administració)</h3>
         <div style="overflow-x:auto">
           <table>
             <thead><tr><th>Secció</th><th>Núm.</th><th>Títol</th><th>Dur.</th></tr></thead>
@@ -243,9 +372,9 @@
       </div>
 
       <div id="apanel-prevotes" class="card hidden">
-        <h3 style="margin-top:0">Registres Excel de vots de preselecció (24)</h3>
-        <div class="msg warn" style="margin-bottom:10px">
-          Possible duplicat detectat per títol normalitzat: <strong>Furia</strong> (present tant al CSV de Festhome com a l'Excel de vots).
+        <h3 style="margin-top:0">Vots de preselecció (24)</h3>
+        <div class="msg warn" style="margin-bottom:12px;">
+          Duplicat probable per títol normalitzat: <strong>Furia</strong> (CSV Festhome + Excel vots).
         </div>
         <div style="overflow-x:auto">
           <table>
@@ -259,7 +388,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwND4DTXR9txr38upCfXYmNgfSYUNICnv-BMZgbsWwtB8qZZLw7erMWYeF6BqUu0moAHQ/exec";
-    const FILMS = [{"film_id": "F-585", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 1, "reg_num": "585", "title": "Todos los nombres empiezan con M", "ninot_stars": 4, "awards_count": 23, "selections_count": 77, "duration_min": 19, "internal_note": "retrat íntim mare-filla, acabat festivaler sòlid", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-677", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 2, "reg_num": "677", "title": "16 plantas / 1 ascensor", "ninot_stars": 4, "awards_count": 19, "selections_count": 19, "duration_min": 9, "internal_note": "thriller d'un sol espai, escalada eficaç", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-277", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 3, "reg_num": "277", "title": "Furia", "ninot_stars": 4, "awards_count": 15, "selections_count": 90, "duration_min": 19, "internal_note": "conflicte familiar tens i emotiu, defensable", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-396", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 4, "reg_num": "396", "title": "Chicken Jazz", "ninot_stars": 4, "awards_count": 11, "selections_count": 73, "duration_min": 21, "internal_note": "premisa memorable, final amb força", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-382", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 5, "reg_num": "382", "title": "O Véu", "ninot_stars": 4, "awards_count": 8, "selections_count": 44, "duration_min": 19, "internal_note": "terror queer polit, atmosfera i clímax defensables", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-10", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 6, "reg_num": "10", "title": "Inmaculada", "ninot_stars": 4, "awards_count": 4, "selections_count": 30, "duration_min": 12, "internal_note": "comèdia rural autèntica, gossa memorable; puntuació prèvia", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-887", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 7, "reg_num": "887", "title": "Talk Me", "ninot_stars": 4, "awards_count": 4, "selections_count": 22, "duration_min": 20, "internal_note": "premisa original, en català, factura sobresortint", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-118", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 8, "reg_num": "118", "title": "Las croquetas de la Juani", "ninot_stars": 4, "awards_count": 4, "selections_count": 8, "duration_min": 15, "internal_note": "comèdia negra càlida, tancament emotiu; no marcada, puntuació prèvia", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-586", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 9, "reg_num": "586", "title": "Karaí Octubre", "ninot_stars": 4, "awards_count": 3, "selections_count": 22, "duration_min": 14, "internal_note": "especificitat guaraní, tradició/identitat amb veritat", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-386", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 10, "reg_num": "386", "title": "demasiado tarde", "ninot_stars": 4, "awards_count": 2, "selections_count": 19, "duration_min": 17, "internal_note": "pla seqüència tens, acusació final potent", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-205", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 11, "reg_num": "205", "title": "Un hombre bueno", "ninot_stars": 4, "awards_count": 1, "selections_count": 32, "duration_min": 11, "internal_note": "drama tens, interpretacions fortes", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-852", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 12, "reg_num": "852", "title": "BOX 3", "ninot_stars": 4, "awards_count": 1, "selections_count": 29, "duration_min": 11, "internal_note": "pla seqüència a urgències intens i ben executat", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-221", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 13, "reg_num": "221", "title": "El relevo", "ninot_stars": 4, "awards_count": 1, "selections_count": 13, "duration_min": 14, "internal_note": "thriller social, concepte potent, final que queda", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-1008", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 14, "reg_num": "1008", "title": "L’enterrament de la sardina", "ninot_stars": 4, "awards_count": 1, "selections_count": 1, "duration_min": 15, "internal_note": "retrat pare-filla sensible, dels millors vistos", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-168", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 15, "reg_num": "168", "title": "Pordentro", "ninot_stars": 4, "awards_count": 0, "selections_count": 46, "duration_min": 15, "internal_note": "interpretació protagonista emocionant, dels millors", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-178", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 16, "reg_num": "178", "title": "¿Qué Comen los Dragones?", "ninot_stars": 4, "awards_count": 0, "selections_count": 39, "duration_min": 15, "internal_note": "memòria històrica, acabat dels millors; puntuació prèvia", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-660", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 17, "reg_num": "660", "title": "Raj na Zemlji", "ninot_stars": 4, "awards_count": 0, "selections_count": 9, "duration_min": 14, "internal_note": "proposta visual sense diàlegs, singular, mar obert", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-826", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 18, "reg_num": "826", "title": "Amor de padre", "ninot_stars": 4, "awards_count": 0, "selections_count": 7, "duration_min": 11, "internal_note": "comèdia negra gore molt professional, final contundent", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-898", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 19, "reg_num": "898", "title": "Last Shot", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 18, "internal_note": "fotoperiodisme a Gaza, acabat dels millors, Tiger Rotterdam", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-597", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 20, "reg_num": "597", "title": "La Báscula", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 14, "internal_note": "thriller rural, fotografia i premissa dels millors", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-855", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 1, "reg_num": "855", "title": "When The Tiger Roars", "ninot_stars": 5, "awards_count": 13, "selections_count": 32, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-56", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 2, "reg_num": "56", "title": "La Cámara", "ninot_stars": 4, "awards_count": 11, "selections_count": 53, "duration_min": 11, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-80", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 3, "reg_num": "80", "title": "Quinto Primera", "ninot_stars": 4, "awards_count": 8, "selections_count": 41, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-569", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 4, "reg_num": "569", "title": "Una mujer que conocí llamada Yudita", "ninot_stars": 4, "awards_count": 5, "selections_count": 23, "duration_min": 19, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-957", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 5, "reg_num": "957", "title": "Amarraditos", "ninot_stars": 4, "awards_count": 4, "selections_count": 44, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-557", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 6, "reg_num": "557", "title": "Tiempo Prestado", "ninot_stars": 4, "awards_count": 3, "selections_count": 14, "duration_min": 6, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-50", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 7, "reg_num": "50", "title": "CIAO!", "ninot_stars": 4, "awards_count": 2, "selections_count": 31, "duration_min": 7, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-589", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 8, "reg_num": "589", "title": "Renegrido", "ninot_stars": 4, "awards_count": 2, "selections_count": 17, "duration_min": 24, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-217", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 9, "reg_num": "217", "title": "Deprisa, deprisa", "ninot_stars": 4, "awards_count": 2, "selections_count": 15, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-66", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 10, "reg_num": "66", "title": "Verdulera", "ninot_stars": 4, "awards_count": 2, "selections_count": 14, "duration_min": 5, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-351", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 11, "reg_num": "351", "title": "Com un pare", "ninot_stars": 4, "awards_count": 2, "selections_count": 7, "duration_min": 16, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-334", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 12, "reg_num": "334", "title": "HOLY DEATH", "ninot_stars": 4, "awards_count": 2, "selections_count": 4, "duration_min": 13, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-135", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 13, "reg_num": "135", "title": "Pez al agua", "ninot_stars": 4, "awards_count": 2, "selections_count": 3, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-524", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 14, "reg_num": "524", "title": "21 de Octubre", "ninot_stars": 4, "awards_count": 1, "selections_count": 26, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-634", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 15, "reg_num": "634", "title": "Abuelo ÑO", "ninot_stars": 4, "awards_count": 1, "selections_count": 12, "duration_min": 11, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-395", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 16, "reg_num": "395", "title": "Monozukuri", "ninot_stars": 4, "awards_count": 1, "selections_count": 8, "duration_min": 16, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-214", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 1, "reg_num": "214", "title": "Gizaki", "ninot_stars": 5, "awards_count": 0, "selections_count": 58, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-927", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 2, "reg_num": "927", "title": "El Fantasma de la Quinta", "ninot_stars": 5, "awards_count": 0, "selections_count": 34, "duration_min": 17, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-519", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 3, "reg_num": "519", "title": "Profitable place", "ninot_stars": 4, "awards_count": 8, "selections_count": 56, "duration_min": 5, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-965", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 4, "reg_num": "965", "title": "Obscurum", "ninot_stars": 4, "awards_count": 4, "selections_count": 7, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-884", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 5, "reg_num": "884", "title": "Lucus", "ninot_stars": 4, "awards_count": 1, "selections_count": 28, "duration_min": 14, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-287", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 6, "reg_num": "287", "title": "Kronoshock", "ninot_stars": 4, "awards_count": 1, "selections_count": 22, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-675", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 7, "reg_num": "675", "title": "BOBs", "ninot_stars": 4, "awards_count": 1, "selections_count": 13, "duration_min": 6, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-296", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 8, "reg_num": "296", "title": "Conquerors", "ninot_stars": 4, "awards_count": 0, "selections_count": 30, "duration_min": 8, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-752", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 9, "reg_num": "752", "title": "Goma", "ninot_stars": 4, "awards_count": 0, "selections_count": 20, "duration_min": 6, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-885", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 10, "reg_num": "885", "title": "Pinchu es así", "ninot_stars": 4, "awards_count": 0, "selections_count": 20, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-869", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 11, "reg_num": "869", "title": "Hatker", "ninot_stars": 4, "awards_count": 0, "selections_count": 15, "duration_min": 8, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-734", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 12, "reg_num": "734", "title": "EL MISMO", "ninot_stars": 4, "awards_count": 0, "selections_count": 13, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-459", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 13, "reg_num": "459", "title": "Sota el sol", "ninot_stars": 4, "awards_count": 0, "selections_count": 9, "duration_min": 7, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-1012", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 14, "reg_num": "1012", "title": "Unplug", "ninot_stars": 4, "awards_count": 0, "selections_count": 9, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-144", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 15, "reg_num": "144", "title": "Stigma", "ninot_stars": 4, "awards_count": 0, "selections_count": 6, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-139", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 16, "reg_num": "139", "title": "Las manzanas no flotan", "ninot_stars": 4, "awards_count": 0, "selections_count": 5, "duration_min": 8, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-716", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 17, "reg_num": "716", "title": "A DAY IN THE WEST", "ninot_stars": 4, "awards_count": 0, "selections_count": 4, "duration_min": 5, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-96", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 1, "reg_num": "96", "title": "Tiempo al tiempo", "ninot_stars": 4, "awards_count": 9, "selections_count": 28, "duration_min": 11, "internal_note": "dol i addicció molt sòlid; Marçal ja hi tenia 4", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-237", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 2, "reg_num": "237", "title": "Sardiñas", "ninot_stars": 4, "awards_count": 3, "selections_count": 4, "duration_min": 8, "internal_note": "veu pròpia, folk horror mare-filla", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-475", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 3, "reg_num": "475", "title": "EL VELO DEL AYER", "ninot_stars": 4, "awards_count": 1, "selections_count": 2, "duration_min": 7, "internal_note": "direcció d’art i fotografia per sobre del conjunt amateur", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-261", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 4, "reg_num": "261", "title": "Coalemo", "ninot_stars": 4, "awards_count": 0, "selections_count": 5, "duration_min": 11, "internal_note": "imatge amb autoria i càrrega emocional", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-514", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 5, "reg_num": "514", "title": "Consagrada", "ninot_stars": 4, "awards_count": 0, "selections_count": 3, "duration_min": 15, "internal_note": "personalitat kitsch, per sobre de la tanda; durada real superior a la fitxa", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-349", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 6, "reg_num": "349", "title": "Epidermis", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 8, "internal_note": "llenguatge tàctil i inventiu, distintiu", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-516", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 7, "reg_num": "516", "title": "Escúchote", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 10, "internal_note": "interpretació i diàleg per sobre de la tanda", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-1", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 21, "reg_num": "1", "title": "George", "ninot_stars": 4, "awards_count": 2, "selections_count": 14, "duration_min": 15, "internal_note": "drama social B/N amb dignitat; vot previ Alfred 4, no tocat", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-37", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 22, "reg_num": "37", "title": "Fue un verano", "ninot_stars": 4, "awards_count": 2, "selections_count": 11, "duration_min": 10, "internal_note": "naturalisme adolescent íntim i creïble", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-222", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 23, "reg_num": "222", "title": "Lo que fuiste", "ninot_stars": 4, "awards_count": 2, "selections_count": 3, "duration_min": 19, "internal_note": "nostàlgia cinematogràfica polida i emotiva", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-969", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 24, "reg_num": "969", "title": "Amor Comestible", "ninot_stars": 4, "awards_count": 1, "selections_count": 3, "duration_min": 13, "internal_note": "comèdia romàntica polida, guió premiat, final funciona", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-204", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 17, "reg_num": "204", "title": "El casament més bonico", "ninot_stars": 4, "awards_count": 1, "selections_count": 7, "duration_min": 5, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-1014", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 18, "reg_num": "1014", "title": "El santo", "ninot_stars": 4, "awards_count": 1, "selections_count": 3, "duration_min": 23, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-549", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 19, "reg_num": "549", "title": "Vestigio", "ninot_stars": 4, "awards_count": 1, "selections_count": 2, "duration_min": 13, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-33", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 20, "reg_num": "33", "title": "Bitartean, gero", "ninot_stars": 4, "awards_count": 1, "selections_count": 2, "duration_min": 23, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-726", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 21, "reg_num": "726", "title": "BUÑOLS DE VENT", "ninot_stars": 4, "awards_count": 0, "selections_count": 13, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-170", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 22, "reg_num": "170", "title": "Beauty", "ninot_stars": 4, "awards_count": 0, "selections_count": 10, "duration_min": 18, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-81", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 23, "reg_num": "81", "title": "Pixels rouges dans le port bleu", "ninot_stars": 4, "awards_count": 0, "selections_count": 6, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-651", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 24, "reg_num": "651", "title": "Mal de Madre", "ninot_stars": 4, "awards_count": 0, "selections_count": 5, "duration_min": 22, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-157", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 25, "reg_num": "157", "title": "Pirigüina", "ninot_stars": 4, "awards_count": 0, "selections_count": 4, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-243", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 26, "reg_num": "243", "title": "Free Frida", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 2, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-951", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 27, "reg_num": "951", "title": "El tiempo habitado", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-525", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 28, "reg_num": "525", "title": "POR ENCIMA DE LAS NUBES", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-868", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 29, "reg_num": "868", "title": "A la fresca", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 13, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-638", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 30, "reg_num": "638", "title": "EL_ TEM NOME", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-901", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 31, "reg_num": "901", "title": "Sunday", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-653", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 32, "reg_num": "653", "title": "Felicidad", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 19, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-541", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 33, "reg_num": "541", "title": "Aguas Arriba", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 25, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-783", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 18, "reg_num": "783", "title": "ONLY RATS", "ninot_stars": 4, "awards_count": 0, "selections_count": 4, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-931", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 19, "reg_num": "931", "title": "Mono", "ninot_stars": 4, "awards_count": 0, "selections_count": 3, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-398", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 20, "reg_num": "398", "title": "Némesis", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 7, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-926", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 21, "reg_num": "926", "title": "Azul: La última semilla", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 8, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-522", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 22, "reg_num": "522", "title": "Al Principi", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 11, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-978", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 23, "reg_num": "978", "title": "Perro Azul", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 9, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-738", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 24, "reg_num": "738", "title": "EL SERRALLER", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 19, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-727", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 25, "reg_num": "727", "title": "CALCETINES", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 6, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-865", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 26, "reg_num": "865", "title": "Ghost Speaks", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 6, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-859", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 27, "reg_num": "859", "title": "Onena ura da", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-945", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 28, "reg_num": "945", "title": "Baby Krampus", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}, {"film_id": "F-806", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 29, "reg_num": "806", "title": "¿HAY ALGÚN MUERTO EN LA SALA?", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false}];
+    const FILMS = [{"film_id": "F-585", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 1, "reg_num": "585", "title": "Todos los nombres empiezan con M", "ninot_stars": 4, "awards_count": 23, "selections_count": 77, "duration_min": 19, "internal_note": "retrat íntim mare-filla, acabat festivaler sòlid", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-677", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 2, "reg_num": "677", "title": "16 plantas / 1 ascensor", "ninot_stars": 4, "awards_count": 19, "selections_count": 19, "duration_min": 9, "internal_note": "thriller d'un sol espai, escalada eficaç", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-277", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 3, "reg_num": "277", "title": "Furia", "ninot_stars": 4, "awards_count": 15, "selections_count": 90, "duration_min": 19, "internal_note": "conflicte familiar tens i emotiu, defensable", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-396", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 4, "reg_num": "396", "title": "Chicken Jazz", "ninot_stars": 4, "awards_count": 11, "selections_count": 73, "duration_min": 21, "internal_note": "premisa memorable, final amb força", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-382", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 5, "reg_num": "382", "title": "O Véu", "ninot_stars": 4, "awards_count": 8, "selections_count": 44, "duration_min": 19, "internal_note": "terror queer polit, atmosfera i clímax defensables", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-10", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 6, "reg_num": "10", "title": "Inmaculada", "ninot_stars": 4, "awards_count": 4, "selections_count": 30, "duration_min": 12, "internal_note": "comèdia rural autèntica, gossa memorable; puntuació prèvia", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-887", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 7, "reg_num": "887", "title": "Talk Me", "ninot_stars": 4, "awards_count": 4, "selections_count": 22, "duration_min": 20, "internal_note": "premisa original, en català, factura sobresortint", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-118", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 8, "reg_num": "118", "title": "Las croquetas de la Juani", "ninot_stars": 4, "awards_count": 4, "selections_count": 8, "duration_min": 15, "internal_note": "comèdia negra càlida, tancament emotiu; no marcada, puntuació prèvia", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-586", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 9, "reg_num": "586", "title": "Karaí Octubre", "ninot_stars": 4, "awards_count": 3, "selections_count": 22, "duration_min": 14, "internal_note": "especificitat guaraní, tradició/identitat amb veritat", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-386", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 10, "reg_num": "386", "title": "demasiado tarde", "ninot_stars": 4, "awards_count": 2, "selections_count": 19, "duration_min": 17, "internal_note": "pla seqüència tens, acusació final potent", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-205", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 11, "reg_num": "205", "title": "Un hombre bueno", "ninot_stars": 4, "awards_count": 1, "selections_count": 32, "duration_min": 11, "internal_note": "drama tens, interpretacions fortes", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-852", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 12, "reg_num": "852", "title": "BOX 3", "ninot_stars": 4, "awards_count": 1, "selections_count": 29, "duration_min": 11, "internal_note": "pla seqüència a urgències intens i ben executat", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-221", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 13, "reg_num": "221", "title": "El relevo", "ninot_stars": 4, "awards_count": 1, "selections_count": 13, "duration_min": 14, "internal_note": "thriller social, concepte potent, final que queda", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-1008", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 14, "reg_num": "1008", "title": "L’enterrament de la sardina", "ninot_stars": 4, "awards_count": 1, "selections_count": 1, "duration_min": 15, "internal_note": "retrat pare-filla sensible, dels millors vistos", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-168", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 15, "reg_num": "168", "title": "Pordentro", "ninot_stars": 4, "awards_count": 0, "selections_count": 46, "duration_min": 15, "internal_note": "interpretació protagonista emocionant, dels millors", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-178", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 16, "reg_num": "178", "title": "¿Qué Comen los Dragones?", "ninot_stars": 4, "awards_count": 0, "selections_count": 39, "duration_min": 15, "internal_note": "memòria històrica, acabat dels millors; puntuació prèvia", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-660", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 17, "reg_num": "660", "title": "Raj na Zemlji", "ninot_stars": 4, "awards_count": 0, "selections_count": 9, "duration_min": 14, "internal_note": "proposta visual sense diàlegs, singular, mar obert", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-826", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 18, "reg_num": "826", "title": "Amor de padre", "ninot_stars": 4, "awards_count": 0, "selections_count": 7, "duration_min": 11, "internal_note": "comèdia negra gore molt professional, final contundent", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-898", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 19, "reg_num": "898", "title": "Last Shot", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 18, "internal_note": "fotoperiodisme a Gaza, acabat dels millors, Tiger Rotterdam", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-597", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 20, "reg_num": "597", "title": "La Báscula", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 14, "internal_note": "thriller rural, fotografia i premissa dels millors", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-855", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 1, "reg_num": "855", "title": "When The Tiger Roars", "ninot_stars": 5, "awards_count": 13, "selections_count": 32, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-56", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 2, "reg_num": "56", "title": "La Cámara", "ninot_stars": 4, "awards_count": 11, "selections_count": 53, "duration_min": 11, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-80", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 3, "reg_num": "80", "title": "Quinto Primera", "ninot_stars": 4, "awards_count": 8, "selections_count": 41, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-569", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 4, "reg_num": "569", "title": "Una mujer que conocí llamada Yudita", "ninot_stars": 4, "awards_count": 5, "selections_count": 23, "duration_min": 19, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-957", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 5, "reg_num": "957", "title": "Amarraditos", "ninot_stars": 4, "awards_count": 4, "selections_count": 44, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-557", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 6, "reg_num": "557", "title": "Tiempo Prestado", "ninot_stars": 4, "awards_count": 3, "selections_count": 14, "duration_min": 6, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-50", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 7, "reg_num": "50", "title": "CIAO!", "ninot_stars": 4, "awards_count": 2, "selections_count": 31, "duration_min": 7, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-589", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 8, "reg_num": "589", "title": "Renegrido", "ninot_stars": 4, "awards_count": 2, "selections_count": 17, "duration_min": 24, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-217", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 9, "reg_num": "217", "title": "Deprisa, deprisa", "ninot_stars": 4, "awards_count": 2, "selections_count": 15, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-66", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 10, "reg_num": "66", "title": "Verdulera", "ninot_stars": 4, "awards_count": 2, "selections_count": 14, "duration_min": 5, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-351", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 11, "reg_num": "351", "title": "Com un pare", "ninot_stars": 4, "awards_count": 2, "selections_count": 7, "duration_min": 16, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-334", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 12, "reg_num": "334", "title": "HOLY DEATH", "ninot_stars": 4, "awards_count": 2, "selections_count": 4, "duration_min": 13, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-135", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 13, "reg_num": "135", "title": "Pez al agua", "ninot_stars": 4, "awards_count": 2, "selections_count": 3, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-524", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 14, "reg_num": "524", "title": "21 de Octubre", "ninot_stars": 4, "awards_count": 1, "selections_count": 26, "duration_min": 15, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-634", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 15, "reg_num": "634", "title": "Abuelo ÑO", "ninot_stars": 4, "awards_count": 1, "selections_count": 12, "duration_min": 11, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-395", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 16, "reg_num": "395", "title": "Monozukuri", "ninot_stars": 4, "awards_count": 1, "selections_count": 8, "duration_min": 16, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-214", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 1, "reg_num": "214", "title": "Gizaki", "ninot_stars": 5, "awards_count": 0, "selections_count": 58, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-927", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 2, "reg_num": "927", "title": "El Fantasma de la Quinta", "ninot_stars": 5, "awards_count": 0, "selections_count": 34, "duration_min": 17, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-519", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 3, "reg_num": "519", "title": "Profitable place", "ninot_stars": 4, "awards_count": 8, "selections_count": 56, "duration_min": 5, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-965", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 4, "reg_num": "965", "title": "Obscurum", "ninot_stars": 4, "awards_count": 4, "selections_count": 7, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-884", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 5, "reg_num": "884", "title": "Lucus", "ninot_stars": 4, "awards_count": 1, "selections_count": 28, "duration_min": 14, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-287", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 6, "reg_num": "287", "title": "Kronoshock", "ninot_stars": 4, "awards_count": 1, "selections_count": 22, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-675", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 7, "reg_num": "675", "title": "BOBs", "ninot_stars": 4, "awards_count": 1, "selections_count": 13, "duration_min": 6, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-296", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 8, "reg_num": "296", "title": "Conquerors", "ninot_stars": 4, "awards_count": 0, "selections_count": 30, "duration_min": 8, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-752", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 9, "reg_num": "752", "title": "Goma", "ninot_stars": 4, "awards_count": 0, "selections_count": 20, "duration_min": 6, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-885", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 10, "reg_num": "885", "title": "Pinchu es así", "ninot_stars": 4, "awards_count": 0, "selections_count": 20, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-869", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 11, "reg_num": "869", "title": "Hatker", "ninot_stars": 4, "awards_count": 0, "selections_count": 15, "duration_min": 8, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-734", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 12, "reg_num": "734", "title": "EL MISMO", "ninot_stars": 4, "awards_count": 0, "selections_count": 13, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-459", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 13, "reg_num": "459", "title": "Sota el sol", "ninot_stars": 4, "awards_count": 0, "selections_count": 9, "duration_min": 7, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-1012", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 14, "reg_num": "1012", "title": "Unplug", "ninot_stars": 4, "awards_count": 0, "selections_count": 9, "duration_min": 10, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-144", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 15, "reg_num": "144", "title": "Stigma", "ninot_stars": 4, "awards_count": 0, "selections_count": 6, "duration_min": 9, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-139", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 16, "reg_num": "139", "title": "Las manzanas no flotan", "ninot_stars": 4, "awards_count": 0, "selections_count": 5, "duration_min": 8, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-716", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 17, "reg_num": "716", "title": "A DAY IN THE WEST", "ninot_stars": 4, "awards_count": 0, "selections_count": 4, "duration_min": 5, "internal_note": "", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-96", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 1, "reg_num": "96", "title": "Tiempo al tiempo", "ninot_stars": 4, "awards_count": 9, "selections_count": 28, "duration_min": 11, "internal_note": "dol i addicció molt sòlid; Marçal ja hi tenia 4", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-237", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 2, "reg_num": "237", "title": "Sardiñas", "ninot_stars": 4, "awards_count": 3, "selections_count": 4, "duration_min": 8, "internal_note": "veu pròpia, folk horror mare-filla", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-475", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 3, "reg_num": "475", "title": "EL VELO DEL AYER", "ninot_stars": 4, "awards_count": 1, "selections_count": 2, "duration_min": 7, "internal_note": "direcció d’art i fotografia per sobre del conjunt amateur", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-261", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 4, "reg_num": "261", "title": "Coalemo", "ninot_stars": 4, "awards_count": 0, "selections_count": 5, "duration_min": 11, "internal_note": "imatge amb autoria i càrrega emocional", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-514", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 5, "reg_num": "514", "title": "Consagrada", "ninot_stars": 4, "awards_count": 0, "selections_count": 3, "duration_min": 15, "internal_note": "personalitat kitsch, per sobre de la tanda; durada real superior a la fitxa", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-349", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 6, "reg_num": "349", "title": "Epidermis", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 8, "internal_note": "llenguatge tàctil i inventiu, distintiu", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-516", "section_id": "SEC-AM-FIC", "section_label": "Amateur · Ficció", "order": 7, "reg_num": "516", "title": "Escúchote", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 10, "internal_note": "interpretació i diàleg per sobre de la tanda", "selection_status": "selected", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-1", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 21, "reg_num": "1", "title": "George", "ninot_stars": 4, "awards_count": 2, "selections_count": 14, "duration_min": 15, "internal_note": "drama social B/N amb dignitat; vot previ Alfred 4, no tocat", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-37", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 22, "reg_num": "37", "title": "Fue un verano", "ninot_stars": 4, "awards_count": 2, "selections_count": 11, "duration_min": 10, "internal_note": "naturalisme adolescent íntim i creïble", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-222", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 23, "reg_num": "222", "title": "Lo que fuiste", "ninot_stars": 4, "awards_count": 2, "selections_count": 3, "duration_min": 19, "internal_note": "nostàlgia cinematogràfica polida i emotiva", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-969", "section_id": "SEC-OF-FIC", "section_label": "Oficial · Ficció", "order": 24, "reg_num": "969", "title": "Amor Comestible", "ninot_stars": 4, "awards_count": 1, "selections_count": 3, "duration_min": 13, "internal_note": "comèdia romàntica polida, guió premiat, final funciona", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-204", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 17, "reg_num": "204", "title": "El casament més bonico", "ninot_stars": 4, "awards_count": 1, "selections_count": 7, "duration_min": 5, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-1014", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 18, "reg_num": "1014", "title": "El santo", "ninot_stars": 4, "awards_count": 1, "selections_count": 3, "duration_min": 23, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-549", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 19, "reg_num": "549", "title": "Vestigio", "ninot_stars": 4, "awards_count": 1, "selections_count": 2, "duration_min": 13, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-33", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 20, "reg_num": "33", "title": "Bitartean, gero", "ninot_stars": 4, "awards_count": 1, "selections_count": 2, "duration_min": 23, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-726", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 21, "reg_num": "726", "title": "BUÑOLS DE VENT", "ninot_stars": 4, "awards_count": 0, "selections_count": 13, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-170", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 22, "reg_num": "170", "title": "Beauty", "ninot_stars": 4, "awards_count": 0, "selections_count": 10, "duration_min": 18, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-81", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 23, "reg_num": "81", "title": "Pixels rouges dans le port bleu", "ninot_stars": 4, "awards_count": 0, "selections_count": 6, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-651", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 24, "reg_num": "651", "title": "Mal de Madre", "ninot_stars": 4, "awards_count": 0, "selections_count": 5, "duration_min": 22, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-157", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 25, "reg_num": "157", "title": "Pirigüina", "ninot_stars": 4, "awards_count": 0, "selections_count": 4, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-243", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 26, "reg_num": "243", "title": "Free Frida", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 2, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-951", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 27, "reg_num": "951", "title": "El tiempo habitado", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-525", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 28, "reg_num": "525", "title": "POR ENCIMA DE LAS NUBES", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-868", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 29, "reg_num": "868", "title": "A la fresca", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 13, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-638", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 30, "reg_num": "638", "title": "EL_ TEM NOME", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-901", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 31, "reg_num": "901", "title": "Sunday", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 15, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-653", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 32, "reg_num": "653", "title": "Felicidad", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 19, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-541", "section_id": "SEC-OF-NOF", "section_label": "Oficial · No ficció", "order": 33, "reg_num": "541", "title": "Aguas Arriba", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 25, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-783", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 18, "reg_num": "783", "title": "ONLY RATS", "ninot_stars": 4, "awards_count": 0, "selections_count": 4, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-931", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 19, "reg_num": "931", "title": "Mono", "ninot_stars": 4, "awards_count": 0, "selections_count": 3, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-398", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 20, "reg_num": "398", "title": "Némesis", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 7, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-926", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 21, "reg_num": "926", "title": "Azul: La última semilla", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 8, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-522", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 22, "reg_num": "522", "title": "Al Principi", "ninot_stars": 4, "awards_count": 0, "selections_count": 2, "duration_min": 11, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-978", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 23, "reg_num": "978", "title": "Perro Azul", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 9, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-738", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 24, "reg_num": "738", "title": "EL SERRALLER", "ninot_stars": 4, "awards_count": 0, "selections_count": 1, "duration_min": 19, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-727", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 25, "reg_num": "727", "title": "CALCETINES", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 6, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-865", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 26, "reg_num": "865", "title": "Ghost Speaks", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 6, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-859", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 27, "reg_num": "859", "title": "Onena ura da", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-945", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 28, "reg_num": "945", "title": "Baby Krampus", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 10, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}, {"film_id": "F-806", "section_id": "SEC-OF-ANI", "section_label": "Oficial · Animació", "order": 29, "reg_num": "806", "title": "¿HAY ALGÚN MUERTO EN LA SALA?", "ninot_stars": 4, "awards_count": 0, "selections_count": 0, "duration_min": 12, "internal_note": "", "selection_status": "reserve", "platform": "Festhome", "director": "", "synopsis": "", "language": "", "language_verified": false, "calella_link": false, "poster_url": ""}];
     const PRE_VOTES = [{"id": "PV-1", "title": "Furia", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-2", "title": "Aion", "voter_email": "cinema@festimatge.org", "category": "Animación (Sección Oficial)", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-3", "title": "ROSQUILLAS", "voter_email": "cinema@festimatge.org", "category": "Amateur FICCION", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-4", "title": "HOLY SUNDAYS DIY", "voter_email": "cinema@festimatge.org", "category": "Amateur DOCUMENTAL", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-5", "title": "PRECIPICIO", "voter_email": "cinema@festimatge.org", "category": "Animación (Sección Oficial)", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-6", "title": "El señor no espera", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 8, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-7", "title": "SI ME HUBIERAS VISTO ANTES", "voter_email": "cinema@festimatge.org", "category": "Amateur FICCION", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-8", "title": "Lección de arte", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-9", "title": "Safo [Subt. Español]", "voter_email": "cinema@festimatge.org", "category": "Animación (Sección Oficial)", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-10", "title": "La última canción", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-11", "title": "Antes de las seis", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-12", "title": "Harvey & Maude", "voter_email": "cinema@festimatge.org", "category": "Amateur ANIMACION", "score_10": 8, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-13", "title": "EL LUJO DE PONERNOS TRISTES", "voter_email": "cinema@festimatge.org", "category": "Amateur FICCION", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-14", "title": "Empatía", "voter_email": "cinema@festimatge.org", "category": "Animación (Sección Oficial)", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-15", "title": "A piece of cake", "voter_email": "cinema@festimatge.org", "category": "Amateur FICCION", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-16", "title": "Oct 11", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-17", "title": "Cine Doré", "voter_email": "cinema@festimatge.org", "category": "Documental (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-18", "title": "Mamá Quero ser Libre", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-19", "title": "La cuidadora", "voter_email": "cinema@festimatge.org", "category": "Documental (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-20", "title": "False Note", "voter_email": "cinema@festimatge.org", "category": "Animación (Sección Oficial)", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-21", "title": "The Predestined Pact", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-22", "title": "El pueblo de los melones", "voter_email": "cinema@festimatge.org", "category": "Amateur DOCUMENTAL", "score_10": 9, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-23", "title": "Bloody", "voter_email": "cinema@festimatge.org", "category": "Amateur ANIMACION", "score_10": 8, "platform": "Movibeta/Altra (Excel vots)"}, {"id": "PV-24", "title": "Podrías ser tú", "voter_email": "cinema@festimatge.org", "category": "Ficción (Sección Oficial)", "score_10": 10, "platform": "Movibeta/Altra (Excel vots)"}];
     const SECTIONS = [
       { id: "SEC-OF-FIC", label: "Oficial · Ficció" },
@@ -268,8 +397,7 @@
       { id: "SEC-AM-FIC", label: "Amateur · Ficció" }
     ];
 
-    // Estat persistent local (còpia de treball immediata)
-    const DB_KEY = "torretes_2027_state_v1";
+    const DB_KEY = "torretes_2027_state_v2";
     function loadState() {
       const raw = localStorage.getItem(DB_KEY);
       if (raw) return JSON.parse(raw);
@@ -277,25 +405,23 @@
         users: [
           { user_id: "USR-ADMIN", first_name: "Admin", last_name: "Festimatge", email: "admin@festimatge.org", pass: "admin2027", role: "admin", status: "approved" }
         ],
-        votes: {},     // key: `${user_id}__${film_id}` -> score 1..5
-        notes: {},     // key: `${user_id}__${film_id}` -> text
-        audios: {}     // key: `${user_id}__${film_id}` -> dataUrl
+        votes: {}, notes: {}, audios: {}, posters: {}
       };
     }
     let state = loadState();
-    function saveState() { localStorage.setItem(DB_KEY, JSON.stringify(state)); }
-
-    let currentUser = null;
-    let activeSection = "SEC-OF-FIC";
-    let activeIndex = 0;
-    let activeRankSec = "SEC-OF-FIC";
-    let mediaRecorder = null;
-    let audioChunks = [];
-
-    function hideAll() {
-      ["viewAuth", "viewJury", "viewVote", "viewRankings", "viewAdmin"].forEach(id => document.getElementById(id).classList.add("hidden"));
+    if (!state.posters) state.posters = {};
+    function saveState() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(state)); return true; }
+      catch (e) { alert("No s'ha pogut desar (quota local plena). Prova una imatge més petita o una URL."); return false; }
+    }
+    function getPosterSrc(film) {
+      const p = state.posters[film.film_id];
+      return (p && p.src) ? p.src : (film.poster_url || "");
     }
 
+    let currentUser = null, activeSection = "SEC-OF-FIC", activeIndex = 0, activeRankSec = "SEC-OF-FIC", pendingPosterFilmId = null, mediaRecorder = null, audioChunks = [];
+
+    function hideAll() { ["viewAuth","viewJury","viewVote","viewRankings","viewAdmin"].forEach(id => document.getElementById(id).classList.add("hidden")); }
     function switchAuthTab(tab) {
       const isLogin = tab === "login";
       document.getElementById("tabLogin").classList.toggle("active", isLogin);
@@ -304,12 +430,7 @@
       document.getElementById("formRegister").classList.toggle("hidden", isLogin);
       document.getElementById("authMsg").className = "msg hidden";
     }
-
-    function showAuthMsg(text, type) {
-      const el = document.getElementById("authMsg");
-      el.textContent = text;
-      el.className = "msg " + type;
-    }
+    function showAuthMsg(text, type) { const el = document.getElementById("authMsg"); el.textContent = text; el.className = "msg " + type; }
 
     function handleRegister(e) {
       e.preventDefault();
@@ -318,13 +439,9 @@
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
       const pass = document.getElementById("regPass").value;
       if (state.users.some(u => u.email === email)) return showAuthMsg("Aquest correu ja està registrat.", "err");
-      state.users.push({
-        user_id: "USR-" + Date.now(),
-        first_name, last_name, email, pass, role: "jury", status: "pending", revoke_reason: ""
-      });
-      saveState();
-      document.getElementById("formRegister").reset();
-      showAuthMsg("Sol·licitud enviada. L'administrador ha d'acceptar el teu compte abans d'entrar.", "ok");
+      state.users.push({ user_id: "USR-" + Date.now(), first_name, last_name, email, pass, role: "jury", status: "pending", revoke_reason: "" });
+      saveState(); document.getElementById("formRegister").reset();
+      showAuthMsg("Sol·licitud enviada. L'administrador ha d'acceptar el teu compte.", "ok");
     }
 
     function handleLogin(e) {
@@ -334,7 +451,7 @@
       const u = state.users.find(x => x.email === email && x.pass === pass);
       if (!u) return showAuthMsg("Credencials incorrectes.", "err");
       if (u.role !== "admin") {
-        if (u.status === "pending") return showAuthMsg("Compte pendent d'aprovació per l'administrador.", "warn");
+        if (u.status === "pending") return showAuthMsg("Compte pendent d'aprovació.", "warn");
         if (u.status === "rejected") return showAuthMsg("Sol·licitud rebutjada.", "err");
         if (u.status === "revoked") return showAuthMsg("Accés revocat.", "err");
       }
@@ -345,8 +462,7 @@
     }
 
     function logout() {
-      currentUser = null;
-      hideAll();
+      currentUser = null; hideAll();
       document.getElementById("btnLogout").classList.add("hidden");
       document.getElementById("btnBackHome").classList.add("hidden");
       document.getElementById("viewAuth").classList.remove("hidden");
@@ -355,260 +471,205 @@
     function goHome() {
       hideAll();
       if (!currentUser) return document.getElementById("viewAuth").classList.remove("hidden");
-      if (currentUser.role === "admin") loadAdmin();
-      else loadJury();
+      if (currentUser.role === "admin") loadAdmin(); else loadJury();
     }
 
     function loadJury() {
       document.getElementById("viewJury").classList.remove("hidden");
       document.getElementById("juryName").textContent = currentUser.first_name;
-      const cont = document.getElementById("jurySections");
-      cont.innerHTML = SECTIONS.map(s => {
+      document.getElementById("jurySections").innerHTML = SECTIONS.map(s => {
         const list = FILMS.filter(f => f.selection_status === "selected" && f.section_id === s.id);
         const voted = list.filter(f => state.votes[currentUser.user_id + "__" + f.film_id]).length;
         const pct = list.length ? Math.round((voted / list.length) * 100) : 0;
         const color = voted === list.length && list.length > 0 ? "var(--green)" : (voted > 0 ? "var(--amber)" : "var(--red)");
         const bCls = voted === list.length && list.length > 0 ? "b-approved" : (voted > 0 ? "b-pending" : "b-revoked");
         const bTxt = voted === list.length && list.length > 0 ? "Completat" : (voted > 0 ? "En curs" : "Sense començar");
-        return `
-          <div class="sec-btn" onclick="startVoting('${s.id}')">
-            <div class="sec-row">
-              <strong>${s.label}</strong>
-              <span class="badge ${bCls}">${bTxt} · ${voted}/${list.length}</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background:${color}"></div></div>
-          </div>`;
+        return `<div class="sec-btn" onclick="startVoting('${s.id}')">
+          <div class="sec-row"><strong>${s.label}</strong><span class="badge ${bCls}">${bTxt} · ${voted}/${list.length}</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%; background:${color}"></div></div>
+        </div>`;
       }).join("");
     }
 
-    function startVoting(secId) {
-      activeSection = secId;
-      activeIndex = 0;
-      hideAll();
-      document.getElementById("viewVote").classList.remove("hidden");
-      renderFilmCard();
-    }
+    function startVoting(secId) { activeSection = secId; activeIndex = 0; hideAll(); document.getElementById("viewVote").classList.remove("hidden"); renderFilmCard(); }
+    function getActiveFilms() { return FILMS.filter(f => f.selection_status === "selected" && f.section_id === activeSection); }
 
-    function getActiveFilms() {
-      return FILMS.filter(f => f.selection_status === "selected" && f.section_id === activeSection);
+    function optimizeImageFile(file, maxWidth = 600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve({ dataUrl: canvas.toDataURL("image/jpeg", quality) });
+          };
+          img.onerror = reject; img.src = reader.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
+      });
     }
 
     function renderFilmCard() {
-      const list = getActiveFilms();
-      const f = list[activeIndex];
+      const list = getActiveFilms(), f = list[activeIndex];
       if (!f) return;
       const key = currentUser.user_id + "__" + f.film_id;
-      const score = state.votes[key] || 0;
-      const note = state.notes[key] || "";
-      const audio = state.audios[key] || "";
+      const score = state.votes[key] || 0, note = state.notes[key] || "", audio = state.audios[key] || "", posterSrc = getPosterSrc(f);
 
       document.getElementById("vfSection").textContent = f.section_label;
       document.getElementById("vfCounter").textContent = `${activeIndex + 1} / ${list.length}`;
       document.getElementById("vfTitle").textContent = f.title;
-      document.getElementById("vfMeta").textContent = `Núm. inscripció: ${f.reg_num} · Durada: ${f.duration_min} min · Estrelles Ninot (preselecció): ${f.ninot_stars}`;
+      document.getElementById("vfMeta").textContent = `Núm. ${f.reg_num} · ${f.duration_min} min · Ninot: ${f.ninot_stars}★`;
       document.getElementById("vfPlatform").textContent = `Plataforma: ${f.platform}`;
 
+      const wrap = document.getElementById("vfPosterWrap"), img = document.getElementById("vfPosterImg"), empty = document.getElementById("vfPosterEmpty");
+      if (posterSrc) { img.src = posterSrc; img.classList.remove("hidden"); empty.classList.add("hidden"); wrap.classList.add("has-poster"); }
+      else { img.removeAttribute("src"); img.classList.add("hidden"); empty.classList.remove("hidden"); wrap.classList.remove("has-poster"); }
+
+      const pActions = document.getElementById("vfPosterActions");
+      if (currentUser && currentUser.role === "admin") {
+        pActions.classList.remove("hidden");
+        document.getElementById("btnRemovePoster").classList.toggle("hidden", !posterSrc);
+        document.getElementById("vfPosterInfo").textContent = posterSrc ? "Cartell assignat" : "Sense cartell";
+      } else pActions.classList.add("hidden");
+
       const flags = [];
-      if (note.trim()) flags.push(`<span class="icon-pill">📄 Nota escrita</span>`);
-      if (audio) flags.push(`<span class="icon-pill">🎙️ Nota de veu</span>`);
+      if (note.trim()) flags.push(`<span class="icon-pill">📄 Nota</span>`);
+      if (audio) flags.push(`<span class="icon-pill">🎙️ Veu</span>`);
       document.getElementById("vfFlags").innerHTML = flags.join("");
 
-      const starBtns = document.querySelectorAll("#vfStars .star-btn");
-      starBtns.forEach((b, i) => b.classList.toggle("on", i < score));
-      document.getElementById("vfSavedMsg").textContent = score ? `Vot desat: ${score} / 5 estrelles` : "Encara no has votat aquest film.";
+      document.querySelectorAll("#vfStars .star-btn").forEach((b, i) => b.classList.toggle("on", i < score));
+      document.getElementById("vfSavedMsg").textContent = score ? `Vot desat: ${score} / 5` : "Sense puntuar encara.";
       document.getElementById("vfNote").value = note;
 
-      const player = document.getElementById("vfAudioPlayer");
-      const delBtn = document.getElementById("btnDelAudio");
-      if (audio) {
-        player.src = audio;
-        player.classList.remove("hidden");
-        delBtn.classList.remove("hidden");
-      } else {
-        player.classList.add("hidden");
-        delBtn.classList.add("hidden");
-      }
+      const player = document.getElementById("vfAudioPlayer"), delBtn = document.getElementById("btnDelAudio");
+      if (audio) { player.src = audio; player.classList.remove("hidden"); delBtn.classList.remove("hidden"); }
+      else { player.classList.add("hidden"); delBtn.classList.add("hidden"); }
 
       document.getElementById("btnPrev").disabled = activeIndex === 0;
       document.getElementById("btnNext").disabled = activeIndex === list.length - 1;
     }
 
-    function setScore(val) {
+    async function handleFilmPosterUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || currentUser.role !== "admin") return;
       const f = getActiveFilms()[activeIndex];
-      state.votes[currentUser.user_id + "__" + f.film_id] = val;
-      saveState();
-      renderFilmCard();
+      const opt = await optimizeImageFile(file, 600, 0.82);
+      state.posters[f.film_id] = { src: opt.dataUrl, updated_at: new Date().toISOString() };
+      if (saveState()) renderFilmCard();
+      e.target.value = "";
     }
-
+    function removeFilmPoster() {
+      const f = getActiveFilms()[activeIndex];
+      if (!confirm("Eliminar el cartell d'aquest film?")) return;
+      delete state.posters[f.film_id]; saveState(); renderFilmCard();
+    }
+    function setScore(val) { state.votes[currentUser.user_id + "__" + getActiveFilms()[activeIndex].film_id] = val; saveState(); renderFilmCard(); }
     function saveNote() {
-      const f = getActiveFilms()[activeIndex];
-      const txt = document.getElementById("vfNote").value.trim();
-      const key = currentUser.user_id + "__" + f.film_id;
-      if (txt) state.notes[key] = txt;
-      else delete state.notes[key];
-      saveState();
-      renderFilmCard();
+      const f = getActiveFilms()[activeIndex], txt = document.getElementById("vfNote").value.trim(), key = currentUser.user_id + "__" + f.film_id;
+      if (txt) state.notes[key] = txt; else delete state.notes[key];
+      saveState(); renderFilmCard();
     }
-
     async function toggleRecord() {
-      const btn = document.getElementById("btnRec");
-      const st = document.getElementById("recStatus");
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-        btn.textContent = "🎙️ Enregistrar àudio";
-        st.textContent = "Processant...";
-        return;
-      }
+      const btn = document.getElementById("btnRec"), st = document.getElementById("recStatus");
+      if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); btn.textContent = "🎙️ Enregistrar àudio"; st.textContent = "Desant..."; return; }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = []; mediaRecorder = new MediaRecorder(stream);
         mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
         mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: "audio/webm" });
           const reader = new FileReader();
-          reader.onloadend = () => {
-            const f = getActiveFilms()[activeIndex];
-            state.audios[currentUser.user_id + "__" + f.film_id] = reader.result;
-            saveState();
-            st.textContent = "Àudio desat!";
-            renderFilmCard();
-          };
-          reader.readAsDataURL(blob);
+          reader.onloadend = () => { state.audios[currentUser.user_id + "__" + getActiveFilms()[activeIndex].film_id] = reader.result; saveState(); st.textContent = "Àudio desat!"; renderFilmCard(); };
+          reader.readAsDataURL(new Blob(audioChunks, { type: "audio/webm" }));
           stream.getTracks().forEach(t => t.stop());
         };
-        mediaRecorder.start();
-        btn.textContent = "⏹️ Aturar gravació";
-        st.textContent = "Gravació en curs...";
-      } catch (err) {
-        st.textContent = "No s'ha pogut accedir al micròfon.";
-      }
+        mediaRecorder.start(); btn.textContent = "⏹️ Aturar"; st.textContent = "Enregistrant...";
+      } catch (err) { st.textContent = "Sense accés al micròfon."; }
     }
-
-    function deleteAudio() {
-      const f = getActiveFilms()[activeIndex];
-      delete state.audios[currentUser.user_id + "__" + f.film_id];
-      saveState();
-      renderFilmCard();
-    }
-
-    function stepFilm(delta) {
-      const list = getActiveFilms();
-      const next = activeIndex + delta;
-      if (next >= 0 && next < list.length) {
-        activeIndex = next;
-        renderFilmCard();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
+    function deleteAudio() { delete state.audios[currentUser.user_id + "__" + getActiveFilms()[activeIndex].film_id]; saveState(); renderFilmCard(); }
+    function stepFilm(delta) { const list = getActiveFilms(), next = activeIndex + delta; if (next >= 0 && next < list.length) { activeIndex = next; renderFilmCard(); window.scrollTo({ top: 0, behavior: "smooth" }); } }
 
     function openRankings() {
-      hideAll();
-      document.getElementById("viewRankings").classList.remove("hidden");
-      const tabs = document.getElementById("rankTabs");
-      tabs.innerHTML = SECTIONS.map(s => `<div class="tab ${s.id === activeRankSec ? 'active' : ''}" onclick="selectRankSec('${s.id}')">${s.label}</div>`).join("");
-      renderRankings();
-    }
-
-    function selectRankSec(secId) {
-      activeRankSec = secId;
-      openRankings();
-    }
-
-    function renderRankings() {
+      hideAll(); document.getElementById("viewRankings").classList.remove("hidden");
+      document.getElementById("rankTabs").innerHTML = SECTIONS.map(s => `<div class="tab ${s.id === activeRankSec ? 'active' : ''}" onclick="selectRankSec('${s.id}')">${s.label}</div>`).join("");
       const list = FILMS.filter(f => f.selection_status === "selected" && f.section_id === activeRankSec).map(f => {
-        const scores = Object.entries(state.votes)
-          .filter(([k]) => k.endsWith("__" + f.film_id))
-          .map(([, v]) => v);
+        const scores = Object.entries(state.votes).filter(([k]) => k.endsWith("__" + f.film_id)).map(([, v]) => v);
         const total = scores.reduce((a, b) => a + b, 0);
         const avg = scores.length ? (total / scores.length).toFixed(2) : "-";
         const hasNote = Object.entries(state.notes).some(([k, v]) => k.endsWith("__" + f.film_id) && v.trim());
         const hasAudio = Object.entries(state.audios).some(([k, v]) => k.endsWith("__" + f.film_id) && v);
-        return { ...f, total, votesCount: scores.length, avg, hasNote, hasAudio };
+        return { ...f, posterSrc: getPosterSrc(f), total, votesCount: scores.length, avg, hasNote, hasAudio };
       }).sort((a, b) => b.total - a.total || a.title.localeCompare(b.title));
-
-      const topScore = list.length ? list[0].total : 0;
-      const topCount = topScore > 0 ? list.filter(x => x.total === topScore).length : 0;
+      const top = list.length ? list[0].total : 0, topCount = top > 0 ? list.filter(x => x.total === top).length : 0;
       const banner = document.getElementById("rankTieBanner");
-      if (topCount > 1) {
-        banner.textContent = `Empat al primer lloc (${topScore} punts): Proposta d'ex aequo entre ${topCount} curtmetratges.`;
-        banner.classList.remove("hidden");
-      } else {
-        banner.classList.add("hidden");
-      }
-
+      if (topCount > 1) { banner.textContent = `Empat al primer lloc (${top} pts): Proposta d'ex aequo (${topCount} films).`; banner.classList.remove("hidden"); } else banner.classList.add("hidden");
       document.getElementById("rankTableBody").innerHTML = list.map((f, i) => `
-        <tr>
-          <td><strong>${i + 1}</strong></td>
-          <td>${f.title}</td>
-          <td><strong>${f.total}</strong></td>
-          <td>${f.votesCount}</td>
-          <td>${f.avg}</td>
-          <td>${f.hasNote ? '📄' : ''} ${f.hasAudio ? '🎙️' : ''}</td>
-        </tr>
-      `).join("");
+        <tr><td><strong>${i+1}</strong></td><td>${f.posterSrc ? `<img class="poster-thumb" src="${f.posterSrc}">` : `<span class="poster-thumb-empty">—</span>`}</td>
+        <td>${f.title}</td><td><strong>${f.total}</strong></td><td>${f.votesCount}</td><td>${f.avg}</td><td>${f.hasNote?'📄':''} ${f.hasAudio?'🎙️':''}</td></tr>`).join("");
     }
+    function selectRankSec(secId) { activeRankSec = secId; openRankings(); }
 
     function loadAdmin() {
       document.getElementById("viewAdmin").classList.remove("hidden");
-      document.getElementById("stSelected").textContent = FILMS.filter(f => f.selection_status === "selected").length;
+      const selected = FILMS.filter(f => f.selection_status === "selected");
+      document.getElementById("stSelected").textContent = selected.length;
+      document.getElementById("stPosters").textContent = `${selected.filter(f => !!getPosterSrc(f)).length}/${selected.length}`;
       document.getElementById("stReserves").textContent = FILMS.filter(f => f.selection_status === "reserve").length;
       document.getElementById("stPreVotes").textContent = PRE_VOTES.length;
 
       const juryUsers = state.users.filter(u => u.role === "jury");
       document.getElementById("adminJuryTable").innerHTML = juryUsers.length ? juryUsers.map(j => `
-        <tr>
-          <td><strong>${j.first_name} ${j.last_name}</strong><br><span class="sub">${j.email}</span></td>
-          <td><span class="badge b-${j.status}">${j.status}</span></td>
-          <td>
-            ${j.status !== "approved" ? `<button class="btn-ok btn-sm" onclick="setJuryStatus('${j.user_id}','approved')">Acceptar</button>` : ""}
-            ${j.status === "pending" ? `<button class="btn-danger btn-sm" onclick="setJuryStatus('${j.user_id}','rejected')">Rebutjar</button>` : ""}
-            ${j.status === "approved" ? `<button class="btn-danger btn-sm" onclick="setJuryStatus('${j.user_id}','revoked')">Revocar</button>` : ""}
-          </td>
-        </tr>
-      `).join("") : `<tr><td colspan="3" class="sub">Encara no hi ha membres del jurat registrats.</td></tr>`;
+        <tr><td><strong>${j.first_name} ${j.last_name}</strong><br><span class="sub">${j.email}</span></td>
+        <td><span class="badge b-${j.status}">${j.status}</span></td>
+        <td>${j.status!=="approved"?`<button class="btn-ok btn-sm" onclick="setJuryStatus('${j.user_id}','approved')">Acceptar</button>`:""}
+        ${j.status==="pending"?`<button class="btn-danger btn-sm" onclick="setJuryStatus('${j.user_id}','rejected')">Rebutjar</button>`:""}
+        ${j.status==="approved"?`<button class="btn-danger btn-sm" onclick="setJuryStatus('${j.user_id}','revoked')">Revocar</button>`:""}</td></tr>`).join("") : `<tr><td colspan="3" class="sub">Cap membre registrat.</td></tr>`;
 
-      document.getElementById("adminReservesTable").innerHTML = FILMS.filter(f => f.selection_status === "reserve").map(f => `
-        <tr><td>${f.section_label}</td><td>${f.reg_num}</td><td>${f.title}</td><td>${f.duration_min} min</td></tr>
-      `).join("");
+      document.getElementById("adminFilmsTable").innerHTML = selected.map(f => {
+        const src = getPosterSrc(f);
+        return `<tr><td>${src?`<img class="poster-thumb" src="${src}">`:`<span class="poster-thumb-empty">—</span>`}</td>
+        <td>${f.reg_num}</td><td><strong>${f.title}</strong><br><span class="sub">${f.section_label}</span></td>
+        <td><span class="badge ${src?'b-approved':'b-pending'}">${src?'Cartell':'Pendent'}</span></td>
+        <td><div class="row-actions"><button class="btn-outline btn-sm" onclick="triggerAdminPosterUpload('${f.film_id}')">Pujar</button>
+        <button class="btn-outline btn-sm" onclick="setPosterUrl('${f.film_id}')">URL</button>
+        ${src?`<button class="btn-danger btn-sm" onclick="clearAdminPoster('${f.film_id}')">Esborrar</button>`:""}</div></td></tr>`;
+      }).join("");
 
-      document.getElementById("adminPreVotesTable").innerHTML = PRE_VOTES.map(p => `
-        <tr><td><strong>${p.title}</strong></td><td>${p.category}</td><td>${p.score_10}</td></tr>
-      `).join("");
+      document.getElementById("adminReservesTable").innerHTML = FILMS.filter(f => f.selection_status === "reserve").map(f => `<tr><td>${f.section_label}</td><td>${f.reg_num}</td><td>${f.title}</td><td>${f.duration_min} min</td></tr>`).join("");
+      document.getElementById("adminPreVotesTable").innerHTML = PRE_VOTES.map(p => `<tr><td><strong>${p.title}</strong></td><td>${p.category}</td><td>${p.score_10}</td></tr>`).join("");
     }
 
-    function adminTab(tab) {
-      ["jury", "reserves", "prevotes"].forEach(t => {
-        document.getElementById("atab-" + t).classList.toggle("active", t === tab);
-        document.getElementById("apanel-" + t).classList.toggle("hidden", t !== tab);
-      });
+    function triggerAdminPosterUpload(filmId) { pendingPosterFilmId = filmId; document.getElementById("adminPosterInput").click(); }
+    async function handleAdminPosterFile(e) {
+      const file = e.target.files && e.target.files[0]; if (!file || !pendingPosterFilmId) return;
+      const opt = await optimizeImageFile(file, 600, 0.82);
+      state.posters[pendingPosterFilmId] = { src: opt.dataUrl, updated_at: new Date().toISOString() };
+      if (saveState()) loadAdmin();
+      pendingPosterFilmId = null; e.target.value = "";
     }
-
+    function setPosterUrl(filmId) {
+      const cur = (state.posters[filmId] && state.posters[filmId].src) || "";
+      const url = prompt("URL directa del cartell (HTTPS):", cur); if (url === null) return;
+      if (!url.trim()) delete state.posters[filmId]; else state.posters[filmId] = { src: url.trim(), updated_at: new Date().toISOString() };
+      saveState(); loadAdmin();
+    }
+    function clearAdminPoster(filmId) { if (!confirm("Eliminar el cartell?")) return; delete state.posters[filmId]; saveState(); loadAdmin(); }
+    function adminTab(tab) { ["jury","films","reserves","prevotes"].forEach(t => { document.getElementById("atab-"+t).classList.toggle("active", t===tab); document.getElementById("apanel-"+t).classList.toggle("hidden", t!==tab); }); }
     function setJuryStatus(userId, status) {
-      const u = state.users.find(x => x.user_id === userId);
-      if (!u) return;
-      if (status === "revoked") {
-        if (!confirm("Segur que vols revocar l'accés? Les seves votacions es conservaran.")) return;
-        u.revoke_reason = prompt("Motiu opcional de la revocació:") || "";
-      }
-      u.status = status;
-      saveState();
-      loadAdmin();
+      const u = state.users.find(x => x.user_id === userId); if (!u) return;
+      if (status === "revoked") { if (!confirm("Revocar accés? Els vots es conservaran.")) return; u.revoke_reason = prompt("Motiu opcional:") || ""; }
+      u.status = status; saveState(); loadAdmin();
     }
-
     function exportCSV() {
-      let csv = "Seccio,Num_Inscripcio,Titol,Durada,Estrelles_Ninot,Vots_Rebuts,Total_Punts\n";
+      let csv = "Seccio,Num_Inscripcio,Titol,Durada,Estrelles_Ninot,Cartell,Vots_Rebuts,Total_Punts\n";
       FILMS.filter(f => f.selection_status === "selected").forEach(f => {
         const scores = Object.entries(state.votes).filter(([k]) => k.endsWith("__" + f.film_id)).map(([, v]) => v);
-        const total = scores.reduce((a, b) => a + b, 0);
-        csv += `"${f.section_label}","${f.reg_num}","${f.title.replace(/"/g, '""')}","${f.duration_min}","${f.ninot_stars}","${scores.length}","${total}"\n`;
+        csv += `"${f.section_label}","${f.reg_num}","${f.title.replace(/"/g, '""')}","${f.duration_min}","${f.ninot_stars}","${getPosterSrc(f)?'SI':'PENDENT'}","${scores.length}","${scores.reduce((a,b)=>a+b,0)}"\n`;
       });
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Resultats_Jurat_Trofeu_Torretes_2027.csv";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "Resultats_Jurat_Trofeu_Torretes_2027.csv"; a.click();
     }
   </script>
 </body>
