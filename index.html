@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Jurat · Trofeu Torretes 2027</title>
+  <title>Jurat · XXXIII Trofeu Torretes 2027</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -11,108 +11,136 @@
       --text: #0f172a;
       --muted: #64748b;
       --primary: #1d4ed8;
+      --primary-soft: #dbeafe;
       --border: #e2e8f0;
       --gold: #f59e0b;
-      --green: #16a34a;
+      --gold-soft: #fef3c7;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red-soft: #fee2e2;
+      --red: #991b1b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 48px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 92px; }
     header {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 30;
       background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     header h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .sub { font-size: 0.78rem; color: var(--muted); }
-    .container { max-width: 680px; margin: 14px auto; padding: 0 12px; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .container { max-width: 700px; margin: 14px auto; padding: 0 12px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
     .tab {
-      flex: 1; padding: 11px 8px; text-align: center; border-radius: 10px;
-      background: #e2e8f0; color: var(--text); font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      flex: 1; padding: 11px 8px; text-align: center; border-radius: 12px;
+      background: #e2e8f0; color: var(--text); font-weight: 800; font-size: 0.92rem; cursor: pointer;
     }
     .tab.active { background: var(--primary); color: #fff; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .hidden { display: none !important; }
-    .msg { padding: 12px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px; }
-    .msg-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .msg { padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; margin-bottom: 12px; }
+    .msg-warn { background: var(--gold-soft); color: #92400e; border: 1px solid #fde68a; }
+    .msg-err { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
+    .toast {
+      position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 50;
+      background: var(--green); color: #fff; font-weight: 800; padding: 10px 18px;
+      border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,0.18); font-size: 0.92rem;
+    }
     .progress-wrap {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; margin-bottom: 14px;
+      padding: 14px 16px; margin-bottom: 12px;
     }
-    .progress-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.88rem; font-weight: 700; margin-bottom: 8px;
-    }
-    .progress-bar {
-      width: 100%; height: 10px; border-radius: 99px; background: #e2e8f0; overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%; width: 0%; border-radius: 99px;
-      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
-      transition: width 0.35s ease;
-    }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; }
+    .progress-bar { width: 100%; height: 10px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #1d4ed8, #38bdf8); transition: width 0.35s ease; }
     .progress-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+    /* Seccions grans */
+    .sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 540px) { .sec-grid { grid-template-columns: 1fr; } }
+    .sec-card {
+      border: 2px solid var(--border); border-radius: 16px; padding: 16px;
+      background: #fff; cursor: pointer; text-align: left; transition: border-color 0.15s ease;
+    }
+    .sec-card:hover, .sec-card.active { border-color: var(--primary); background: #eff6ff; }
+    .sec-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .sec-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800;
+    }
+    .pill-done { background: var(--green-soft); color: var(--green); }
+    .pill-prog { background: var(--primary-soft); color: var(--primary); }
+    .pill-todo { background: #f1f5f9; color: #475569; }
+
+    /* Fitxa de votació */
+    .top-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .active-sec-btn {
+      flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: #f1f5f9; font-weight: 800; font-size: 0.92rem; text-align: left; cursor: pointer;
+    }
     .poster-box {
-      width: 100%; min-height: 260px; max-height: 420px; border-radius: 14px;
+      width: 100%; min-height: 250px; max-height: 410px; border-radius: 16px;
       background: #0f172a; display: flex; align-items: center; justify-content: center;
       overflow: hidden; margin-bottom: 14px;
     }
-    .poster-box img { width: 100%; max-height: 420px; object-fit: contain; display: block; }
-    .poster-empty { color: #94a3b8; text-align: center; padding: 24px; font-size: 0.9rem; }
+    .poster-box img { width: 100%; max-height: 410px; object-fit: contain; display: block; }
+    .poster-empty { color: #cbd5e1; text-align: center; padding: 28px; font-size: 0.95rem; }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .badge {
-      padding: 4px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
-      background: #dbeafe; color: #1e40af;
-    }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: var(--primary-soft); color: #1e40af; }
     .badge-plat { background: #f1f5f9; color: #334155; }
-    .title { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
-    .stars { display: flex; justify-content: space-between; gap: 6px; margin: 16px 0 8px; }
+    .title { margin: 0 0 8px; font-size: 1.4rem; font-weight: 900; line-height: 1.2; }
+
+    .stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0 8px; }
     .star-btn {
-      flex: 1; height: 68px; border-radius: 14px; border: 2px solid var(--border);
-      background: #f8fafc; font-size: 2.1rem; color: #cbd5e1; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; padding: 0;
+      min-height: 64px; border-radius: 16px; border: 2px solid var(--border);
+      background: #f8fafc; font-size: 1.9rem; color: #cbd5e1; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     }
-    .star-btn.on { background: #fef3c7; border-color: var(--gold); color: var(--gold); }
-    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    button.btn {
-      border: none; border-radius: 12px; padding: 14px 16px; font-size: 1rem;
-      font-weight: 700; cursor: pointer;
-    }
+    .star-btn span { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .star-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .star-btn.on span { color: #92400e; }
+
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    @media (max-width: 520px) { .action-row { grid-template-columns: 1fr; } }
+    button.btn { border: none; border-radius: 14px; padding: 14px 16px; font-size: 1rem; font-weight: 800; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 8px 12px; font-size: 0.85rem; }
-    select {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 0.95rem; background: #fff; margin-bottom: 10px;
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-award { background: #fef3c7; border: 2px solid var(--gold); color: #78350f; }
+    .btn-award.active { background: var(--gold); color: #fff; }
+    .btn-sm { padding: 8px 12px; font-size: 0.85rem; border-radius: 10px; }
+
+    textarea, select {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 12px; font-size: 0.95rem; background: #fff; margin-top: 8px;
     }
+    .sticky-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding: 10px 12px;
+    }
+    .sticky-inner { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    .thumb { width: 34px; height: 48px; object-fit: cover; border-radius: 5px; background: #0f172a; }
-    .sec-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px; border: 1px solid var(--border); border-radius: 12px;
-      margin-bottom: 8px; cursor: pointer; background: #fff;
-    }
-    .sec-item:hover { border-color: var(--primary); }
+    .thumb { width: 34px; height: 48px; object-fit: cover; border-radius: 6px; background: #0f172a; }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Trofeu Torretes · 2027</h1>
-      <div class="sub">Festimatge Calella · Votació del Jurat</div>
+      <div class="sub">Festimatge Calella · App del Jurat</div>
     </div>
     <button class="btn btn-outline btn-sm" onclick="reloadCatalog()">↻ Actualitzar</button>
   </header>
 
   <div class="container">
     <div class="tabs">
-      <div id="tabVote" class="tab active" onclick="showView('vote')">Votar</div>
-      <div id="tabSections" class="tab" onclick="showView('sections')">Seccions</div>
+      <div id="tabSections" class="tab active" onclick="showView('sections')">Seccions</div>
+      <div id="tabVote" class="tab" onclick="showView('vote')">Votar</div>
       <div id="tabRank" class="tab" onclick="showView('rank')">Rànquing</div>
     </div>
 
@@ -126,62 +154,76 @@
     </div>
     <div id="missingBox" class="msg msg-warn hidden"></div>
 
-    <div id="viewVote">
+    <!-- VISTA 1: SECCIONS (inici clar) -->
+    <div id="viewSections">
       <div class="card">
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <select id="filterSection" onchange="applyFilter()" style="margin-bottom:0; flex:1;">
-            <option value="ALL">Totes les seccions</option>
-          </select>
-          <span id="counter" style="align-self:center; font-weight:700; font-size:0.9rem; white-space:nowrap;">0 / 0</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; font-size:1.15rem;">Escull una secció per votar</h2>
+            <div class="sub">Un film per pantalla · Desat automàtic</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="startVotingAll()">VOTAR ARA</button>
+        </div>
+        <div id="sectionCards" class="sec-grid"></div>
+      </div>
+    </div>
+
+    <!-- VISTA 2: VOTAR -->
+    <div id="viewVote" class="hidden">
+      <div class="card">
+        <div class="top-bar">
+          <button class="active-sec-btn" onclick="showView('sections')">
+            ← Secció: <span id="currentSectionLabel">Totes</span>
+          </button>
+          <span id="counter" style="font-weight:900; font-size:0.95rem; white-space:nowrap;">0 / 0</span>
         </div>
 
         <div id="filmCard" class="hidden">
           <div class="poster-box">
             <img id="vfPoster" src="" alt="Pòster" class="hidden">
-            <div id="vfPosterEmpty" class="poster-empty">🎞️ Sense pòster disponible</div>
+            <div id="vfPosterEmpty" class="poster-empty">🎞️ Cartell original pendent d'importació</div>
           </div>
 
           <div class="badges">
             <span id="vfSection" class="badge">Secció</span>
             <span id="vfPlatforms" class="badge badge-plat">Plataforma</span>
             <span id="vfDur" class="badge badge-plat hidden"></span>
+            <span id="vfMediaIcons" class="badge badge-plat hidden"></span>
           </div>
 
           <h2 id="vfTitle" class="title">Títol</h2>
 
           <div class="stars" id="vfStars">
-            <button class="star-btn" onclick="setScore(1)">★</button>
-            <button class="star-btn" onclick="setScore(2)">★</button>
-            <button class="star-btn" onclick="setScore(3)">★</button>
-            <button class="star-btn" onclick="setScore(4)">★</button>
-            <button class="star-btn" onclick="setScore(5)">★</button>
+            <button class="star-btn" onclick="setScore(1)">★<span>1</span></button>
+            <button class="star-btn" onclick="setScore(2)">★<span>2</span></button>
+            <button class="star-btn" onclick="setScore(3)">★<span>3</span></button>
+            <button class="star-btn" onclick="setScore(4)">★<span>4</span></button>
+            <button class="star-btn" onclick="setScore(5)">★<span>5</span></button>
           </div>
-          <div id="vfScoreMsg" class="sub" style="text-align:center; min-height:20px; font-weight:600;"></div>
+          <div id="vfScoreMsg" class="sub" style="text-align:center; min-height:20px; font-weight:700;"></div>
 
-          <div class="nav-row">
-            <button id="btnPrev" class="btn btn-outline" onclick="step(-1)">← Anterior</button>
-            <button id="btnNext" class="btn btn-primary" onclick="step(1)">Següent →</button>
+          <div class="action-row">
+            <button id="btnPropose" class="btn btn-award" onclick="togglePropose()">🏆 PROPOSAR PER AL PREMI</button>
+            <button id="btnVoice" class="btn btn-outline" onclick="toggleVoiceNote()">🎙️ NOTA DE VEU</button>
           </div>
+          <audio id="voicePlayer" controls class="hidden" style="width:100%; margin-top:8px;"></audio>
+
+          <textarea id="vfNote" rows="2" placeholder="Observació escrita del jurat (opcional)..." oninput="saveNote()"></textarea>
         </div>
       </div>
     </div>
 
-    <div id="viewSections" class="hidden">
-      <div class="card">
-        <h3 style="margin-top:0">Progrés per secció</h3>
-        <div id="sectionsList"></div>
-      </div>
-    </div>
-
+    <!-- VISTA 3: RÀNQUING -->
     <div id="viewRank" class="hidden">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin:0">Rànquing</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h3 style="margin:0">Rànquing i propostes</h3>
           <button class="btn btn-outline btn-sm" onclick="exportCSV()">Exportar CSV</button>
         </div>
         <select id="rankSection" onchange="renderRanking()">
           <option value="ALL">Totes les seccions</option>
         </select>
+        <div id="tieBanner" class="msg msg-warn hidden"></div>
         <div style="overflow-x:auto">
           <table>
             <thead>
@@ -194,20 +236,59 @@
     </div>
   </div>
 
+  <div id="stickyNav" class="sticky-nav hidden">
+    <div class="sticky-inner">
+      <button id="btnPrev" class="btn btn-outline" onclick="step(-1)">← ANTERIOR</button>
+      <button id="btnNext" class="btn btn-primary" onclick="step(1)">SEGÜENT →</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Vot desat!</div>
+
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwc1Db57K4wwYnPdyvXTgv9KHAcNQnBQLeiwB19-alUaWAtMemkVcz0dQVNbD1gRgmyig/exec";
     const GITHUB_POSTERS_BASE = "./cartells/";
-    const VOTES_KEY = "torretes_2027_votes_v1";
+    const VOTES_KEY = "torretes_2027_votes_v2";
+    const PROPOSALS_KEY = "torretes_2027_proposals_v2";
+    const NOTES_KEY = "torretes_2027_notes_v2";
+
+    const CORE_SECTIONS = [
+      "OFICIAL · FICCIÓ",
+      "OFICIAL · NO FICCIÓ",
+      "OFICIAL · ANIMACIÓ",
+      "AMATEUR · FICCIÓ"
+    ];
 
     let allFilms = [];
     let filteredFilms = [];
+    let currentSection = "ALL";
     let currentIndex = 0;
+
     let votes = JSON.parse(localStorage.getItem(VOTES_KEY) || "{}");
+    let proposals = JSON.parse(localStorage.getItem(PROPOSALS_KEY) || "{}");
+    let notes = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
+    let voiceBlobs = {}; // sessió local
+
+    let mediaRecorder = null;
+    let audioChunks = [];
     let progressTimer = null;
     let currentPct = 0;
 
-    function saveVotes() {
-      localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text || "Vot desat!";
+      t.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 1300);
+    }
+
+    function normalizeSec(raw) {
+      const s = String(raw || "GENERAL").toUpperCase();
+      if (s.includes("AMATEUR") && s.includes("FIC")) return "AMATEUR · FICCIÓ";
+      if (s.includes("ANIM")) return "OFICIAL · ANIMACIÓ";
+      if (s.includes("NO FIC") || s.includes("DOC") || s.includes("REPORT")) return "OFICIAL · NO FICCIÓ";
+      if (s.includes("FIC")) return "OFICIAL · FICCIÓ";
+      return String(raw || "GENERAL").trim() || "GENERAL";
     }
 
     function setProgress(pct, text, sub) {
@@ -227,23 +308,16 @@
     }
 
     function stopProgressTimer() {
-      if (progressTimer) {
-        clearInterval(progressTimer);
-        progressTimer = null;
-      }
+      if (progressTimer) { clearInterval(progressTimer); progressTimer = null; }
     }
 
     function startProgressAnimation() {
       stopProgressTimer();
       setProgress(12, "Connectant amb Google Drive...", "Preparant lectura dels Excels...");
       progressTimer = setInterval(() => {
-        if (currentPct < 35) {
-          setProgress(currentPct + 6, "Llegint Excels de plataformes...", "Festhome, Movibeta i Click for Festivals...");
-        } else if (currentPct < 70) {
-          setProgress(currentPct + 4, "Fusionant catàleg i deduplicant...", "Unificant títols i seccions...");
-        } else if (currentPct < 90) {
-          setProgress(currentPct + 2, "Vinculant pòsters...", "Comprovant cartells...");
-        }
+        if (currentPct < 35) setProgress(currentPct + 6, "Llegint Excels de plataformes...", "Festhome, Movibeta i Click for Festivals...");
+        else if (currentPct < 70) setProgress(currentPct + 4, "Fusionant catàleg i deduplicant...", "Unificant títols i seccions...");
+        else if (currentPct < 90) setProgress(currentPct + 2, "Vinculant pòsters...", "Comprovant cartells...");
       }, 450);
     }
 
@@ -256,14 +330,18 @@
     }
 
     function showView(name) {
-      document.getElementById("viewVote").classList.toggle("hidden", name !== "vote");
       document.getElementById("viewSections").classList.toggle("hidden", name !== "sections");
+      document.getElementById("viewVote").classList.toggle("hidden", name !== "vote");
       document.getElementById("viewRank").classList.toggle("hidden", name !== "rank");
-      document.getElementById("tabVote").classList.toggle("active", name === "vote");
+      document.getElementById("stickyNav").classList.toggle("hidden", name !== "vote");
+
       document.getElementById("tabSections").classList.toggle("active", name === "sections");
+      document.getElementById("tabVote").classList.toggle("active", name === "vote");
       document.getElementById("tabRank").classList.toggle("active", name === "rank");
+
       if (name === "sections") renderSections();
       if (name === "rank") renderRanking();
+      if (name === "vote") renderCard();
     }
 
     function resolvePosterUrl(poster) {
@@ -280,7 +358,11 @@
         return;
       }
       stopProgressTimer();
-      allFilms = (res.films || []).map(f => ({ ...f, posterUrl: resolvePosterUrl(f.poster) }));
+      allFilms = (res.films || []).map(f => ({
+        ...f,
+        sectionGroup: normalizeSec(f.section),
+        posterUrl: resolvePosterUrl(f.poster)
+      }));
       setProgress(100, "Catàleg carregat!", allFilms.length + " curtmetratges llestos per votar.");
       setTimeout(() => { status.classList.add("hidden"); }, 500);
 
@@ -292,26 +374,24 @@
         missing.classList.add("hidden");
       }
 
-      const secs = [...new Set(allFilms.map(f => f.section || "GENERAL"))].sort();
-      const opts = '<option value="ALL">Totes les seccions (' + allFilms.length + ')</option>' +
-        secs.map(s => {
-          const n = allFilms.filter(f => (f.section || "GENERAL") === s).length;
+      const extraSecs = [...new Set(allFilms.map(f => f.sectionGroup))].filter(s => !CORE_SECTIONS.includes(s)).sort();
+      const allSecs = [...CORE_SECTIONS, ...extraSecs];
+      document.getElementById("rankSection").innerHTML =
+        '<option value="ALL">Totes les seccions (' + allFilms.length + ')</option>' +
+        allSecs.map(s => {
+          const n = allFilms.filter(f => f.sectionGroup === s).length;
           return '<option value="' + s + '">' + s + ' (' + n + ')</option>';
         }).join("");
-      document.getElementById("filterSection").innerHTML = opts;
-      document.getElementById("rankSection").innerHTML = opts;
 
-      applyFilter();
+      renderSections();
+      applySectionFilter(currentSection);
     }
 
     function reloadCatalog() {
       startProgressAnimation();
       const url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf("?") === -1 ? "?" : "&") + "action=getCatalog";
       fetch(url)
-        .then(r => {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
+        .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(onCatalogLoaded)
         .catch(() => {
           const cbName = "cbCatalog_" + Date.now();
@@ -320,7 +400,7 @@
             if (done) return;
             done = true;
             delete window[cbName];
-            showError("Temps d'espera esgotat. Comprova que la Web App tingui accés 'Qualsevol persona' i que doGet retorni getCatalog().");
+            showError("Temps d'espera esgotat. Revisa que la Web App tingui accés 'Qualsevol persona'.");
           }, 15000);
 
           window[cbName] = function(data) {
@@ -345,10 +425,43 @@
         });
     }
 
-    function applyFilter() {
-      const sec = document.getElementById("filterSection").value;
-      filteredFilms = sec === "ALL" ? allFilms.slice() : allFilms.filter(f => (f.section || "GENERAL") === sec);
+    function renderSections() {
+      const wrap = document.getElementById("sectionCards");
+      const extraSecs = [...new Set(allFilms.map(f => f.sectionGroup))].filter(s => !CORE_SECTIONS.includes(s)).sort();
+      const secs = [...CORE_SECTIONS, ...extraSecs];
+
+      wrap.innerHTML = "";
+      secs.forEach(sec => {
+        const list = allFilms.filter(f => f.sectionGroup === sec);
+        const done = list.filter(f => votes[f.id]).length;
+        const statusClass = list.length > 0 && done === list.length ? "pill-done" : (done > 0 ? "pill-prog" : "pill-todo");
+        const statusText = list.length > 0 && done === list.length ? "Completat" : (done > 0 ? "En curs" : "Sense començar");
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sec-card" + (currentSection === sec ? " active" : "");
+        btn.innerHTML =
+          '<div class="sec-title">' + sec + '</div>' +
+          '<div class="sub">' + list.length + ' curts</div>' +
+          '<div class="sec-meta"><b>' + done + ' / ' + list.length + '</b><span class="pill ' + statusClass + '">' + statusText + '</span></div>';
+        btn.onclick = () => {
+          applySectionFilter(sec);
+          showView("vote");
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function startVotingAll() {
+      applySectionFilter("ALL");
+      showView("vote");
+    }
+
+    function applySectionFilter(sec) {
+      currentSection = sec;
+      filteredFilms = sec === "ALL" ? allFilms.slice() : allFilms.filter(f => f.sectionGroup === sec);
       currentIndex = 0;
+      document.getElementById("currentSectionLabel").textContent = sec === "ALL" ? "Totes (" + allFilms.length + ")" : sec;
       renderCard();
     }
 
@@ -365,7 +478,7 @@
       counter.textContent = (currentIndex + 1) + " / " + filteredFilms.length;
 
       document.getElementById("vfTitle").textContent = f.title;
-      document.getElementById("vfSection").textContent = f.section || "GENERAL";
+      document.getElementById("vfSection").textContent = f.section || f.sectionGroup;
       document.getElementById("vfPlatforms").textContent = (f.platforms || []).join(" + ");
 
       const durEl = document.getElementById("vfDur");
@@ -376,16 +489,26 @@
         durEl.classList.add("hidden");
       }
 
+      const hasNote = !!(notes[f.id] && notes[f.id].trim());
+      const hasVoice = !!voiceBlobs[f.id];
+      const iconsEl = document.getElementById("vfMediaIcons");
+      const iconParts = [];
+      if (hasNote) iconParts.push("📝 Nota");
+      if (hasVoice) iconParts.push("🎙️ Àudio");
+      if (iconParts.length) {
+        iconsEl.textContent = iconParts.join(" · ");
+        iconsEl.classList.remove("hidden");
+      } else {
+        iconsEl.classList.add("hidden");
+      }
+
       const img = document.getElementById("vfPoster");
       const empty = document.getElementById("vfPosterEmpty");
       if (f.posterUrl) {
         img.src = f.posterUrl;
         img.classList.remove("hidden");
         empty.classList.add("hidden");
-        img.onerror = function() {
-          img.classList.add("hidden");
-          empty.classList.remove("hidden");
-        };
+        img.onerror = function() { img.classList.add("hidden"); empty.classList.remove("hidden"); };
       } else {
         img.removeAttribute("src");
         img.classList.add("hidden");
@@ -393,10 +516,24 @@
       }
 
       const sc = votes[f.id] || 0;
-      document.querySelectorAll("#vfStars .star-btn").forEach((btn, idx) => {
-        btn.classList.toggle("on", idx < sc);
-      });
+      document.querySelectorAll("#vfStars .star-btn").forEach((btn, idx) => btn.classList.toggle("on", idx < sc));
       document.getElementById("vfScoreMsg").textContent = sc ? "Puntuació desada: " + sc + " / 5" : "Toca una estrella per votar";
+
+      const propBtn = document.getElementById("btnPropose");
+      const isProp = !!proposals[f.id];
+      propBtn.classList.toggle("active", isProp);
+      propBtn.textContent = isProp ? "🏆 PROPOSAT PER AL PREMI" : "🏆 PROPOSAR PER AL PREMI";
+
+      document.getElementById("vfNote").value = notes[f.id] || "";
+
+      const player = document.getElementById("voicePlayer");
+      if (voiceBlobs[f.id]) {
+        player.src = URL.createObjectURL(voiceBlobs[f.id]);
+        player.classList.remove("hidden");
+      } else {
+        player.removeAttribute("src");
+        player.classList.add("hidden");
+      }
 
       document.getElementById("btnPrev").disabled = currentIndex === 0;
       document.getElementById("btnNext").disabled = currentIndex === filteredFilms.length - 1;
@@ -406,8 +543,59 @@
       if (!filteredFilms.length) return;
       const f = filteredFilms[currentIndex];
       votes[f.id] = val;
-      saveVotes();
+      localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
       renderCard();
+      showToast("Vot desat!");
+    }
+
+    function togglePropose() {
+      if (!filteredFilms.length) return;
+      const f = filteredFilms[currentIndex];
+      proposals[f.id] = !proposals[f.id];
+      localStorage.setItem(PROPOSALS_KEY, JSON.stringify(proposals));
+      renderCard();
+      showToast(proposals[f.id] ? "Proposat per al premi!" : "Proposta retirada");
+    }
+
+    function saveNote() {
+      if (!filteredFilms.length) return;
+      const f = filteredFilms[currentIndex];
+      notes[f.id] = document.getElementById("vfNote").value;
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    }
+
+    async function toggleVoiceNote() {
+      if (!filteredFilms.length) return;
+      const f = filteredFilms[currentIndex];
+      const btn = document.getElementById("btnVoice");
+
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        btn.textContent = "🎙️ NOTA DE VEU";
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Micròfon no disponible en aquest dispositiu");
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          voiceBlobs[f.id] = new Blob(audioChunks, { type: "audio/webm" });
+          renderCard();
+          showToast("Nota de veu desada!");
+        };
+        mediaRecorder.start();
+        btn.textContent = "⏹ ATURAR GRAVACIÓ";
+      } catch (_) {
+        showToast("Permís de micròfon denegat");
+      }
     }
 
     function step(delta) {
@@ -419,52 +607,41 @@
       }
     }
 
-    function renderSections() {
-      const secs = [...new Set(allFilms.map(f => f.section || "GENERAL"))].sort();
-      const wrap = document.getElementById("sectionsList");
-      if (!secs.length) {
-        wrap.innerHTML = '<div class="sub">No hi ha seccions carregades.</div>';
-        return;
-      }
-      wrap.innerHTML = "";
-      secs.forEach(s => {
-        const list = allFilms.filter(f => (f.section || "GENERAL") === s);
-        const done = list.filter(f => votes[f.id]).length;
-        const div = document.createElement("div");
-        div.className = "sec-item";
-        div.innerHTML = '<div><b>' + s + '</b><div class="sub">' + list.length + ' curts</div></div>' +
-          '<div style="font-weight:800; color:' + (done === list.length ? 'var(--green)' : 'var(--primary)') + '">' + done + ' / ' + list.length + '</div>';
-        div.onclick = () => {
-          document.getElementById("filterSection").value = s;
-          applyFilter();
-          showView("vote");
-        };
-        wrap.appendChild(div);
-      });
-    }
-
     function renderRanking() {
       const sec = document.getElementById("rankSection").value;
-      const list = (sec === "ALL" ? allFilms.slice() : allFilms.filter(f => (f.section || "GENERAL") === sec))
-        .map(f => ({ ...f, score: votes[f.id] || 0 }))
-        .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
+      const list = (sec === "ALL" ? allFilms.slice() : allFilms.filter(f => f.sectionGroup === sec))
+        .map(f => ({ ...f, score: votes[f.id] || 0, proposed: !!proposals[f.id] }))
+        .sort((a, b) => b.score - a.score || Number(b.proposed) - Number(a.proposed) || a.title.localeCompare(b.title));
+
+      const tieBanner = document.getElementById("tieBanner");
+      const topScore = list.length ? list[0].score : 0;
+      const leaders = topScore > 0 ? list.filter(f => f.score === topScore) : [];
+      if (leaders.length > 1) {
+        tieBanner.classList.remove("hidden");
+        tieBanner.textContent = "Proposta d'ex aequo al 1r lloc (" + topScore + " ★): " + leaders.map(x => x.title).join(", ");
+      } else {
+        tieBanner.classList.add("hidden");
+      }
 
       document.getElementById("rankBody").innerHTML = list.map((f, i) =>
         '<tr>' +
           '<td><b>' + (i + 1) + '</b></td>' +
           '<td>' + (f.posterUrl ? '<img class="thumb" src="' + f.posterUrl + '" alt="">' : '') + '</td>' +
-          '<td><b>' + f.title + '</b><div class="sub">' + (f.platforms || []).join(" + ") + '</div></td>' +
-          '<td>' + (f.section || "GENERAL") + '</td>' +
-          '<td style="font-weight:800; font-size:1.05rem;">' + (f.score ? f.score + ' ★' : '-') + '</td>' +
+          '<td><b>' + f.title + '</b>' + (f.proposed ? ' <span class="pill pill-prog">🏆</span>' : '') +
+          '<div class="sub">' + (f.platforms || []).join(" + ") + '</div></td>' +
+          '<td>' + f.sectionGroup + '</td>' +
+          '<td style="font-weight:900; font-size:1.05rem;">' + (f.score ? f.score + ' ★' : '-') + '</td>' +
         '</tr>'
       ).join("");
     }
 
     function exportCSV() {
-      let csv = "Titol,Seccio,Plataformes,Durada,Puntuacio\n";
+      let csv = "Titol,Seccio,Plataformes,Durada,Puntuacio,Proposat_Premi,Nota\n";
       allFilms.forEach(f => {
         const sc = votes[f.id] || "";
-        csv += '"' + f.title.replace(/"/g, '""') + '","' + (f.section || "") + '","' + (f.platforms || []).join(" + ") + '","' + (f.duration || "") + '","' + sc + '"\n';
+        const prop = proposals[f.id] ? "SI" : "NO";
+        const note = (notes[f.id] || "").replace(/"/g, '""');
+        csv += '"' + f.title.replace(/"/g, '""') + '","' + f.sectionGroup + '","' + (f.platforms || []).join(" + ") + '","' + (f.duration || "") + '","' + sc + '","' + prop + '","' + note + '"\n';
       });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
