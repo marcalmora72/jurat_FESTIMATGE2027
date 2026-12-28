@@ -41,6 +41,23 @@
     .msg { padding: 12px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 12px; }
     .msg-warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .msg-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .progress-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 14px;
+    }
+    .progress-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.88rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .progress-bar {
+      width: 100%; height: 10px; border-radius: 99px; background: #e2e8f0; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 99px;
+      background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+      transition: width 0.35s ease;
+    }
+    .progress-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
     .poster-box {
       width: 100%; min-height: 260px; max-height: 420px; border-radius: 14px;
       background: #0f172a; display: flex; align-items: center; justify-content: center;
@@ -101,7 +118,14 @@
       <div id="tabRank" class="tab" onclick="showView('rank')">Rànquing</div>
     </div>
 
-    <div id="statusBox" class="msg msg-warn">Carregant curts i pòsters des de Google Drive...</div>
+    <div id="statusBox" class="progress-wrap">
+      <div class="progress-head">
+        <span id="statusText">Connectant amb Google Drive...</span>
+        <span id="statusPct">0%</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="statusSub" class="progress-sub">Llegint els Excels de plataformes i vinculant pòsters...</div>
+    </div>
     <div id="missingBox" class="msg msg-warn hidden"></div>
 
     <!-- VISTA: VOTAR -->
@@ -178,7 +202,7 @@
   <script>
     // Si publiques aquest index.html a GitHub Pages, posa aquí la URL /exec del teu Apps Script.
     // Si l'obres directament des de la Web App d'Apps Script, funcionarà automàticament amb google.script.run.
-    const APPS_SCRIPT_URL = "";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOE3jXrMRa4v_Qyloj6yy0q8klQEubxRdj40prK2IOVC6e9VaSyosbsQhm_FJ7pvwnSQ/exec";
 
     const VOTES_KEY = "torretes_2027_votes_v1";
     let allFilms = [];
@@ -188,6 +212,54 @@
 
     function saveVotes() {
       localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
+    }
+
+    let progressTimer = null;
+    let currentPct = 0;
+
+    function setProgress(pct, text, sub) {
+      currentPct = Math.max(0, Math.min(100, pct));
+      const box = document.getElementById("statusBox");
+      const fill = document.getElementById("progressFill");
+      const txt = document.getElementById("statusText");
+      const pctEl = document.getElementById("statusPct");
+      const subEl = document.getElementById("statusSub");
+      if (!box || !fill) return;
+      box.className = "progress-wrap";
+      box.classList.remove("hidden");
+      fill.style.width = currentPct + "%";
+      if (pctEl) pctEl.textContent = Math.round(currentPct) + "%";
+      if (text && txt) txt.textContent = text;
+      if (sub !== undefined && subEl) subEl.textContent = sub;
+    }
+
+    function stopProgressTimer() {
+      if (progressTimer) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+      }
+    }
+
+    function startProgressAnimation() {
+      stopProgressTimer();
+      setProgress(10, "Connectant amb Google Drive...", "Preparant lectura dels Excels...");
+      progressTimer = setInterval(() => {
+        if (currentPct < 35) {
+          setProgress(currentPct + 6, "Llegint Excels de plataformes...", "Festhome, Movibeta i Click for Festivals...");
+        } else if (currentPct < 70) {
+          setProgress(currentPct + 4, "Fusionant catàleg i deduplicant...", "Unificant títols i seccions...");
+        } else if (currentPct < 90) {
+          setProgress(currentPct + 2, "Vinculant pòsters...", "Comprovant la carpeta posterts CURTS...");
+        }
+      }, 450);
+    }
+
+    function showError(msg) {
+      stopProgressTimer();
+      const box = document.getElementById("statusBox");
+      box.className = "msg msg-err";
+      box.classList.remove("hidden");
+      box.textContent = msg;
     }
 
     function showView(name) {
@@ -205,12 +277,13 @@
       const status = document.getElementById("statusBox");
       const missing = document.getElementById("missingBox");
       if (!res || !res.ok) {
-        status.className = "msg msg-err";
-        status.textContent = "Error carregant el catàleg des de Drive.";
+        showError("Error carregant el catàleg des de Drive.");
         return;
       }
+      stopProgressTimer();
       allFilms = res.films || [];
-      status.classList.add("hidden");
+      setProgress(100, "Catàleg carregat!", allFilms.length + " curtmetratges llestos per votar.");
+      setTimeout(() => { status.classList.add("hidden"); }, 500);
 
       if (res.missingSources && res.missingSources.length > 0) {
         missing.classList.remove("hidden");
@@ -233,30 +306,41 @@
     }
 
     function reloadCatalog() {
-      const status = document.getElementById("statusBox");
-      status.className = "msg msg-warn";
-      status.textContent = "Carregant curts i pòsters des de Google Drive...";
-      status.classList.remove("hidden");
+      startProgressAnimation();
 
       if (typeof google !== "undefined" && google.script && google.script.run) {
         google.script.run
           .withSuccessHandler(onCatalogLoaded)
           .withFailureHandler(err => {
-            status.className = "msg msg-err";
-            status.textContent = "Error d'Apps Script: " + (err && err.message ? err.message : err);
+            showError("Error d'Apps Script: " + (err && err.message ? err.message : err));
           })
           .getCatalog();
       } else if (APPS_SCRIPT_URL) {
-        fetch(APPS_SCRIPT_URL + "?action=getCatalog")
-          .then(r => r.json())
+        const url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf("?") === -1 ? "?" : "&") + "action=getCatalog";
+        fetch(url)
+          .then(r => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
           .then(onCatalogLoaded)
           .catch(() => {
-            status.className = "msg msg-err";
-            status.textContent = "No s'ha pogut connectar amb APPS_SCRIPT_URL.";
+            const cbName = "cbCatalog_" + Date.now();
+            window[cbName] = function(data) {
+              try { onCatalogLoaded(data); } finally {
+                delete window[cbName];
+                if (script && script.parentNode) script.parentNode.removeChild(script);
+              }
+            };
+            const script = document.createElement("script");
+            script.src = url + "&callback=" + cbName;
+            script.onerror = function() {
+              delete window[cbName];
+              showError("No s'ha pogut connectar amb Apps Script (revisa permisos d'accés).");
+            };
+            document.body.appendChild(script);
           });
       } else {
-        status.className = "msg msg-err";
-        status.textContent = "Obre aquest index.html dins d'Apps Script o indica la teva APPS_SCRIPT_URL al codi.";
+        showError("Obre aquest index.html dins d'Apps Script o indica la teva APPS_SCRIPT_URL al codi.");
       }
     }
 
