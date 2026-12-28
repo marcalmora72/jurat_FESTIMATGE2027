@@ -216,6 +216,7 @@
             <div class="film-meta">
               <div class="badges">
                 <span id="vfSection" class="badge">Secció</span>
+                <span id="vfReg" class="badge badge-plat hidden"></span>
                 <span id="vfPlatforms" class="badge badge-plat">Plataforma</span>
                 <span id="vfDur" class="badge badge-plat hidden"></span>
                 <span id="vfMediaIcons" class="badge badge-plat hidden"></span>
@@ -321,6 +322,30 @@
       t.classList.remove("hidden");
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => t.classList.add("hidden"), 1300);
+    }
+
+    function getFilmKey(f) {
+      if (!f) return "";
+      const reg = String(f.reg_num || f.regNum || "").trim();
+      const plats = (f.platforms || []).map(p => String(p).trim().toLowerCase()).sort().join("+");
+      if (reg) return "reg:" + (plats || "plat") + ":" + reg;
+      if (f.id) return "id:" + String(f.id).trim();
+      return "title:" + String(f.title || "").trim().toLowerCase();
+    }
+
+    function getStorageEntry(store, f) {
+      const key = getFilmKey(f);
+      if (key && Object.prototype.hasOwnProperty.call(store, key)) return store[key];
+      const reg = String(f.reg_num || "").trim();
+      if (reg && Object.prototype.hasOwnProperty.call(store, "reg:" + reg)) return store["reg:" + reg];
+      if (f.id && Object.prototype.hasOwnProperty.call(store, f.id)) return store[f.id];
+      return undefined;
+    }
+
+    function setStorageEntry(store, f, val) {
+      const key = getFilmKey(f);
+      if (!key) return;
+      store[key] = val;
     }
 
     function normalizeSec(raw) {
@@ -546,7 +571,7 @@
       wrap.innerHTML = "";
       secs.forEach(sec => {
         const list = allFilms.filter(f => f.sectionGroup === sec);
-        const done = list.filter(f => votes[f.id]).length;
+        const done = list.filter(f => getStorageEntry(votes, f)).length;
         const statusClass = list.length > 0 && done === list.length ? "pill-done" : (done > 0 ? "pill-prog" : "pill-todo");
         const statusText = list.length > 0 && done === list.length ? "Completat" : (done > 0 ? "En curs" : "Sense començar");
 
@@ -620,8 +645,18 @@
         durEl.classList.add("hidden");
       }
 
-      const hasNote = !!(notes[f.id] && notes[f.id].trim());
-      const hasVoice = !!voiceBlobs[f.id];
+      const regEl = document.getElementById("vfReg");
+      if (f.reg_num) {
+        regEl.textContent = "Reg. #" + f.reg_num;
+        regEl.classList.remove("hidden");
+      } else {
+        regEl.classList.add("hidden");
+      }
+
+      const noteVal = getStorageEntry(notes, f) || "";
+      const voiceVal = getStorageEntry(voiceBlobs, f);
+      const hasNote = !!(noteVal && noteVal.trim());
+      const hasVoice = !!voiceVal;
       const iconsEl = document.getElementById("vfMediaIcons");
       const iconParts = [];
       if (hasNote) iconParts.push("📝");
@@ -646,20 +681,20 @@
         empty.classList.remove("hidden");
       }
 
-      const sc = votes[f.id] || 0;
+      const sc = getStorageEntry(votes, f) || 0;
       document.querySelectorAll("#vfStars .star-btn").forEach((btn, idx) => btn.classList.toggle("on", idx < sc));
       document.getElementById("vfScoreMsg").textContent = sc ? "Puntuació desada: " + sc + " / 5" : "Toca una estrella per votar";
 
       const propBtn = document.getElementById("btnPropose");
-      const isProp = !!proposals[f.id];
+      const isProp = !!getStorageEntry(proposals, f);
       propBtn.classList.toggle("active", isProp);
       propBtn.textContent = isProp ? "🏆 PROPOSAT PER AL PREMI" : "🏆 PROPOSAR PER AL PREMI";
 
-      document.getElementById("vfNote").value = notes[f.id] || "";
+      document.getElementById("vfNote").value = noteVal;
 
       const player = document.getElementById("voicePlayer");
-      if (voiceBlobs[f.id]) {
-        player.src = URL.createObjectURL(voiceBlobs[f.id]);
+      if (voiceVal) {
+        player.src = URL.createObjectURL(voiceVal);
         player.classList.remove("hidden");
       } else {
         player.removeAttribute("src");
@@ -673,12 +708,12 @@
     function renderThumbs() {
       const grid = document.getElementById("thumbsGrid");
       const summary = document.getElementById("thumbsSummary");
-      const done = filteredFilms.filter(f => votes[f.id]).length;
+      const done = filteredFilms.filter(f => getStorageEntry(votes, f)).length;
       summary.textContent = done + " / " + filteredFilms.length + " votats";
       grid.innerHTML = "";
 
       filteredFilms.forEach((f, idx) => {
-        const sc = votes[f.id] || 0;
+        const sc = getStorageEntry(votes, f) || 0;
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "thumb-tile" + (idx === currentIndex ? " current" : "") + (sc ? " voted" : "");
@@ -687,8 +722,8 @@
           : 'Sense pòster';
         tile.innerHTML =
           '<div class="thumb-frame">' + imgHtml + '</div>' +
-          '<div class="thumb-label">' + f.title + '</div>' +
-          '<div class="thumb-score">' + (sc ? sc + '★' + (proposals[f.id] ? ' 🏆' : '') : '') + '</div>';
+          '<div class="thumb-label">' + (f.reg_num ? '#' + f.reg_num + ' · ' : '') + f.title + '</div>' +
+          '<div class="thumb-score">' + (sc ? sc + '★' + (getStorageEntry(proposals, f) ? ' 🏆' : '') : '') + '</div>';
         tile.onclick = () => {
           currentIndex = idx;
           renderCard();
@@ -702,7 +737,7 @@
     function setScore(val) {
       if (!filteredFilms.length) return;
       const f = filteredFilms[currentIndex];
-      votes[f.id] = val;
+      setStorageEntry(votes, f, val);
       localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
       renderCard();
       renderThumbs();
@@ -712,7 +747,7 @@
     function togglePropose() {
       if (!filteredFilms.length) return;
       const f = filteredFilms[currentIndex];
-      proposals[f.id] = !proposals[f.id];
+      setStorageEntry(proposals, f, !getStorageEntry(proposals, f));
       localStorage.setItem(PROPOSALS_KEY, JSON.stringify(proposals));
       renderCard();
       renderThumbs();
@@ -722,7 +757,7 @@
     function saveNote() {
       if (!filteredFilms.length) return;
       const f = filteredFilms[currentIndex];
-      notes[f.id] = document.getElementById("vfNote").value;
+      setStorageEntry(notes, f, document.getElementById("vfNote").value);
       localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
     }
 
@@ -749,7 +784,7 @@
         mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(t => t.stop());
-          voiceBlobs[f.id] = new Blob(audioChunks, { type: "audio/webm" });
+          setStorageEntry(voiceBlobs, f, new Blob(audioChunks, { type: "audio/webm" }));
           renderCard();
           showToast("Nota de veu desada!");
         };
@@ -773,7 +808,7 @@
     function renderRanking() {
       const sec = document.getElementById("rankSection").value;
       const list = (sec === "ALL" ? allFilms.slice() : allFilms.filter(f => f.sectionGroup === sec))
-        .map(f => ({ ...f, score: votes[f.id] || 0, proposed: !!proposals[f.id] }))
+        .map(f => ({ ...f, score: getStorageEntry(votes, f) || 0, proposed: !!getStorageEntry(proposals, f) }))
         .sort((a, b) => b.score - a.score || Number(b.proposed) - Number(a.proposed) || a.title.localeCompare(b.title));
 
       const tieBanner = document.getElementById("tieBanner");
@@ -799,12 +834,12 @@
     }
 
     function exportCSV() {
-      let csv = "Titol,Seccio,Plataformes,Durada,Puntuacio,Proposat_Premi,Nota\n";
+      let csv = "Registre,Titol,Seccio,Plataformes,Durada,Puntuacio,Proposat_Premi,Nota\n";
       allFilms.forEach(f => {
-        const sc = votes[f.id] || "";
-        const prop = proposals[f.id] ? "SI" : "NO";
-        const note = (notes[f.id] || "").replace(/"/g, '""');
-        csv += '"' + f.title.replace(/"/g, '""') + '","' + f.sectionGroup + '","' + (f.platforms || []).join(" + ") + '","' + (f.duration || "") + '","' + sc + '","' + prop + '","' + note + '"\n';
+        const sc = getStorageEntry(votes, f) || "";
+        const prop = getStorageEntry(proposals, f) ? "SI" : "NO";
+        const note = (getStorageEntry(notes, f) || "").replace(/"/g, '""');
+        csv += '"' + String(f.reg_num || "").replace(/"/g, '""') + '","' + f.title.replace(/"/g, '""') + '","' + f.sectionGroup + '","' + (f.platforms || []).join(" + ") + '","' + (f.duration || "") + '","' + sc + '","' + prop + '","' + note + '"\n';
       });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
