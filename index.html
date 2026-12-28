@@ -29,7 +29,7 @@
     }
     header h1 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .sub { font-size: 0.78rem; color: var(--muted); }
-    .container { max-width: 700px; margin: 14px auto; padding: 0 12px; }
+    .container { max-width: 720px; margin: 14px auto; padding: 0 12px; }
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
     .tab {
       flex: 1; padding: 11px 8px; text-align: center; border-radius: 12px;
@@ -58,71 +58,100 @@
     .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #1d4ed8, #38bdf8); transition: width 0.35s ease; }
     .progress-sub { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
 
-    /* Seccions grans */
+    /* Seccions i miniatures */
+    .sec-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sec-chip {
+      flex: 0 0 auto; border: 1.5px solid var(--border); border-radius: 999px;
+      background: #fff; color: var(--text); padding: 8px 12px; font-size: 0.82rem;
+      font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .sec-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .sec-chip span { opacity: 0.85; font-weight: 700; margin-left: 4px; }
+
     .sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 540px) { .sec-grid { grid-template-columns: 1fr; } }
     .sec-card {
-      border: 2px solid var(--border); border-radius: 16px; padding: 16px;
+      border: 2px solid var(--border); border-radius: 16px; padding: 14px;
       background: #fff; cursor: pointer; text-align: left; transition: border-color 0.15s ease;
     }
     .sec-card:hover, .sec-card.active { border-color: var(--primary); background: #eff6ff; }
-    .sec-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
-    .sec-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .sec-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 4px; }
+    .sec-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
     .pill {
-      display: inline-block; padding: 4px 10px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 800;
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800;
     }
     .pill-done { background: var(--green-soft); color: var(--green); }
     .pill-prog { background: var(--primary-soft); color: var(--primary); }
     .pill-todo { background: #f1f5f9; color: #475569; }
 
-    /* Fitxa de votació */
-    .top-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .active-sec-btn {
-      flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: #f1f5f9; font-weight: 800; font-size: 0.92rem; text-align: left; cursor: pointer;
-    }
-    .poster-box {
-      width: 100%; min-height: 250px; max-height: 410px; border-radius: 16px;
+    /* Fitxa compacta: pòster en petit + estrelles */
+    .film-header { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+    .poster-mini {
+      flex: 0 0 96px; width: 96px; height: 136px; border-radius: 12px;
       background: #0f172a; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; margin-bottom: 14px;
+      overflow: hidden; border: 1px solid var(--border);
     }
-    .poster-box img { width: 100%; max-height: 410px; object-fit: contain; display: block; }
-    .poster-empty { color: #cbd5e1; text-align: center; padding: 28px; font-size: 0.95rem; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: var(--primary-soft); color: #1e40af; }
+    .poster-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-mini-empty { color: #cbd5e1; font-size: 0.72rem; text-align: center; padding: 8px; line-height: 1.25; }
+    .film-meta { flex: 1; min-width: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; background: var(--primary-soft); color: #1e40af; }
     .badge-plat { background: #f1f5f9; color: #334155; }
-    .title { margin: 0 0 8px; font-size: 1.4rem; font-weight: 900; line-height: 1.2; }
+    .title { margin: 0 0 4px; font-size: 1.22rem; font-weight: 900; line-height: 1.2; }
 
-    .stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0 8px; }
+    .stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 10px 0 6px; }
     .star-btn {
-      min-height: 64px; border-radius: 16px; border: 2px solid var(--border);
-      background: #f8fafc; font-size: 1.9rem; color: #cbd5e1; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 58px; border-radius: 14px; border: 2px solid var(--border);
+      background: #f8fafc; font-size: 1.75rem; color: #cbd5e1; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     }
-    .star-btn span { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+    .star-btn span { font-size: 0.7rem; font-weight: 800; color: var(--muted); }
     .star-btn.on { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
     .star-btn.on span { color: #92400e; }
 
-    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     @media (max-width: 520px) { .action-row { grid-template-columns: 1fr; } }
-    button.btn { border: none; border-radius: 14px; padding: 14px 16px; font-size: 1rem; font-weight: 800; cursor: pointer; }
+    button.btn { border: none; border-radius: 13px; padding: 13px 14px; font-size: 0.96rem; font-weight: 800; cursor: pointer; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
     .btn-award { background: #fef3c7; border: 2px solid var(--gold); color: #78350f; }
     .btn-award.active { background: var(--gold); color: #fff; }
     .btn-sm { padding: 8px 12px; font-size: 0.85rem; border-radius: 10px; }
 
+    /* Tira de miniatures sota la fitxa */
+    .thumbs-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .thumbs-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px;
+    }
+    .thumb-tile {
+      border: 2px solid var(--border); border-radius: 11px; padding: 4px;
+      background: #fff; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 4px;
+    }
+    .thumb-tile.current { border-color: var(--primary); background: #eff6ff; }
+    .thumb-tile.voted { border-color: var(--gold); }
+    .thumb-frame {
+      width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; background: #0f172a;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      color: #94a3b8; font-size: 0.68rem; text-align: center; padding: 4px;
+    }
+    .thumb-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-label { font-size: 0.68rem; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thumb-score { font-size: 0.68rem; font-weight: 800; color: #b45309; min-height: 13px; }
+
     textarea, select {
-      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
-      border-radius: 12px; font-size: 0.95rem; background: #fff; margin-top: 8px;
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 12px; font-size: 0.94rem; background: #fff; margin-top: 8px;
     }
     .sticky-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
       background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
       border-top: 1px solid var(--border); padding: 10px 12px;
     }
-    .sticky-inner { max-width: 700px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sticky-inner { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     .thumb { width: 34px; height: 48px; object-fit: cover; border-radius: 6px; background: #0f172a; }
@@ -154,13 +183,13 @@
     </div>
     <div id="missingBox" class="msg msg-warn hidden"></div>
 
-    <!-- VISTA 1: SECCIONS (inici clar) -->
+    <!-- VISTA 1: SECCIONS -->
     <div id="viewSections">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
           <div>
             <h2 style="margin:0; font-size:1.15rem;">Escull una secció per votar</h2>
-            <div class="sub">Un film per pantalla · Desat automàtic</div>
+            <div class="sub">Seccions, pòster compacte, estrelles i miniatures</div>
           </div>
           <button class="btn btn-primary btn-sm" onclick="startVotingAll()">VOTAR ARA</button>
         </div>
@@ -170,28 +199,30 @@
 
     <!-- VISTA 2: VOTAR -->
     <div id="viewVote" class="hidden">
+      <div id="sectionStrip" class="sec-strip"></div>
+
       <div class="card">
-        <div class="top-bar">
-          <button class="active-sec-btn" onclick="showView('sections')">
-            ← Secció: <span id="currentSectionLabel">Totes</span>
-          </button>
-          <span id="counter" style="font-weight:900; font-size:0.95rem; white-space:nowrap;">0 / 0</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <span class="sub" style="font-weight:800;">Secció: <b id="currentSectionLabel">Totes</b></span>
+          <span id="counter" style="font-weight:900; font-size:0.95rem;">0 / 0</span>
         </div>
 
         <div id="filmCard" class="hidden">
-          <div class="poster-box">
-            <img id="vfPoster" src="" alt="Pòster" class="hidden">
-            <div id="vfPosterEmpty" class="poster-empty">🎞️ Cartell original pendent d'importació</div>
+          <div class="film-header">
+            <div class="poster-mini">
+              <img id="vfPoster" src="" alt="Pòster" class="hidden">
+              <div id="vfPosterEmpty" class="poster-mini-empty">Sense pòster</div>
+            </div>
+            <div class="film-meta">
+              <div class="badges">
+                <span id="vfSection" class="badge">Secció</span>
+                <span id="vfPlatforms" class="badge badge-plat">Plataforma</span>
+                <span id="vfDur" class="badge badge-plat hidden"></span>
+                <span id="vfMediaIcons" class="badge badge-plat hidden"></span>
+              </div>
+              <h2 id="vfTitle" class="title">Títol</h2>
+            </div>
           </div>
-
-          <div class="badges">
-            <span id="vfSection" class="badge">Secció</span>
-            <span id="vfPlatforms" class="badge badge-plat">Plataforma</span>
-            <span id="vfDur" class="badge badge-plat hidden"></span>
-            <span id="vfMediaIcons" class="badge badge-plat hidden"></span>
-          </div>
-
-          <h2 id="vfTitle" class="title">Títol</h2>
 
           <div class="stars" id="vfStars">
             <button class="star-btn" onclick="setScore(1)">★<span>1</span></button>
@@ -210,6 +241,14 @@
 
           <textarea id="vfNote" rows="2" placeholder="Observació escrita del jurat (opcional)..." oninput="saveNote()"></textarea>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="thumbs-card-head">
+          <div style="font-weight:800; font-size:0.95rem;">Miniatures de la secció</div>
+          <div id="thumbsSummary" class="sub">0 votats</div>
+        </div>
+        <div id="thumbsGrid" class="thumbs-grid"></div>
       </div>
     </div>
 
@@ -267,7 +306,7 @@
     let votes = JSON.parse(localStorage.getItem(VOTES_KEY) || "{}");
     let proposals = JSON.parse(localStorage.getItem(PROPOSALS_KEY) || "{}");
     let notes = JSON.parse(localStorage.getItem(NOTES_KEY) || "{}");
-    let voiceBlobs = {}; // sessió local
+    let voiceBlobs = {};
 
     let mediaRecorder = null;
     let audioChunks = [];
@@ -289,6 +328,11 @@
       if (s.includes("NO FIC") || s.includes("DOC") || s.includes("REPORT")) return "OFICIAL · NO FICCIÓ";
       if (s.includes("FIC")) return "OFICIAL · FICCIÓ";
       return String(raw || "GENERAL").trim() || "GENERAL";
+    }
+
+    function getAllSections() {
+      const extraSecs = [...new Set(allFilms.map(f => f.sectionGroup))].filter(s => !CORE_SECTIONS.includes(s)).sort();
+      return [...CORE_SECTIONS, ...extraSecs];
     }
 
     function setProgress(pct, text, sub) {
@@ -341,7 +385,11 @@
 
       if (name === "sections") renderSections();
       if (name === "rank") renderRanking();
-      if (name === "vote") renderCard();
+      if (name === "vote") {
+        renderSectionStrip();
+        renderCard();
+        renderThumbs();
+      }
     }
 
     function resolvePosterUrl(poster) {
@@ -374,8 +422,7 @@
         missing.classList.add("hidden");
       }
 
-      const extraSecs = [...new Set(allFilms.map(f => f.sectionGroup))].filter(s => !CORE_SECTIONS.includes(s)).sort();
-      const allSecs = [...CORE_SECTIONS, ...extraSecs];
+      const allSecs = getAllSections();
       document.getElementById("rankSection").innerHTML =
         '<option value="ALL">Totes les seccions (' + allFilms.length + ')</option>' +
         allSecs.map(s => {
@@ -384,6 +431,7 @@
         }).join("");
 
       renderSections();
+      renderSectionStrip();
       applySectionFilter(currentSection);
     }
 
@@ -427,9 +475,7 @@
 
     function renderSections() {
       const wrap = document.getElementById("sectionCards");
-      const extraSecs = [...new Set(allFilms.map(f => f.sectionGroup))].filter(s => !CORE_SECTIONS.includes(s)).sort();
-      const secs = [...CORE_SECTIONS, ...extraSecs];
-
+      const secs = getAllSections();
       wrap.innerHTML = "";
       secs.forEach(sec => {
         const list = allFilms.filter(f => f.sectionGroup === sec);
@@ -452,6 +498,22 @@
       });
     }
 
+    function renderSectionStrip() {
+      const strip = document.getElementById("sectionStrip");
+      const secs = ["ALL", ...getAllSections()];
+      strip.innerHTML = "";
+      secs.forEach(sec => {
+        const list = sec === "ALL" ? allFilms : allFilms.filter(f => f.sectionGroup === sec);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sec-chip" + (currentSection === sec ? " active" : "");
+        const label = sec === "ALL" ? "Totes" : sec;
+        btn.innerHTML = label + '<span>(' + list.length + ')</span>';
+        btn.onclick = () => applySectionFilter(sec);
+        strip.appendChild(btn);
+      });
+    }
+
     function startVotingAll() {
       applySectionFilter("ALL");
       showView("vote");
@@ -461,8 +523,10 @@
       currentSection = sec;
       filteredFilms = sec === "ALL" ? allFilms.slice() : allFilms.filter(f => f.sectionGroup === sec);
       currentIndex = 0;
-      document.getElementById("currentSectionLabel").textContent = sec === "ALL" ? "Totes (" + allFilms.length + ")" : sec;
+      document.getElementById("currentSectionLabel").textContent = sec === "ALL" ? "Totes" : sec;
+      renderSectionStrip();
       renderCard();
+      renderThumbs();
     }
 
     function renderCard() {
@@ -493,10 +557,10 @@
       const hasVoice = !!voiceBlobs[f.id];
       const iconsEl = document.getElementById("vfMediaIcons");
       const iconParts = [];
-      if (hasNote) iconParts.push("📝 Nota");
-      if (hasVoice) iconParts.push("🎙️ Àudio");
+      if (hasNote) iconParts.push("📝");
+      if (hasVoice) iconParts.push("🎙️");
       if (iconParts.length) {
-        iconsEl.textContent = iconParts.join(" · ");
+        iconsEl.textContent = iconParts.join(" ");
         iconsEl.classList.remove("hidden");
       } else {
         iconsEl.classList.add("hidden");
@@ -539,12 +603,42 @@
       document.getElementById("btnNext").disabled = currentIndex === filteredFilms.length - 1;
     }
 
+    function renderThumbs() {
+      const grid = document.getElementById("thumbsGrid");
+      const summary = document.getElementById("thumbsSummary");
+      const done = filteredFilms.filter(f => votes[f.id]).length;
+      summary.textContent = done + " / " + filteredFilms.length + " votats";
+      grid.innerHTML = "";
+
+      filteredFilms.forEach((f, idx) => {
+        const sc = votes[f.id] || 0;
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "thumb-tile" + (idx === currentIndex ? " current" : "") + (sc ? " voted" : "");
+        const imgHtml = f.posterUrl
+          ? '<img src="' + f.posterUrl + '" alt="" loading="lazy" onerror="this.parentNode.textContent='Sense pòster'">'
+          : 'Sense pòster';
+        tile.innerHTML =
+          '<div class="thumb-frame">' + imgHtml + '</div>' +
+          '<div class="thumb-label">' + f.title + '</div>' +
+          '<div class="thumb-score">' + (sc ? sc + '★' + (proposals[f.id] ? ' 🏆' : '') : '') + '</div>';
+        tile.onclick = () => {
+          currentIndex = idx;
+          renderCard();
+          renderThumbs();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        grid.appendChild(tile);
+      });
+    }
+
     function setScore(val) {
       if (!filteredFilms.length) return;
       const f = filteredFilms[currentIndex];
       votes[f.id] = val;
       localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
       renderCard();
+      renderThumbs();
       showToast("Vot desat!");
     }
 
@@ -554,6 +648,7 @@
       proposals[f.id] = !proposals[f.id];
       localStorage.setItem(PROPOSALS_KEY, JSON.stringify(proposals));
       renderCard();
+      renderThumbs();
       showToast(proposals[f.id] ? "Proposat per al premi!" : "Proposta retirada");
     }
 
@@ -603,6 +698,7 @@
       if (next >= 0 && next < filteredFilms.length) {
         currentIndex = next;
         renderCard();
+        renderThumbs();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
