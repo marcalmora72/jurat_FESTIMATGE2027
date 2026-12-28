@@ -14,11 +14,9 @@
       --border: #e2e8f0;
       --gold: #f59e0b;
       --green: #16a34a;
-      --red: #dc2626;
-      --amber: #d97706;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; padding-bottom: 40px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 48px; }
     header {
       position: sticky; top: 0; z-index: 20;
       background: var(--card); border-bottom: 1px solid var(--border);
@@ -29,8 +27,8 @@
     .container { max-width: 680px; margin: 14px auto; padding: 0 12px; }
     .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
     .tab {
-      flex: 1; padding: 10px 8px; text-align: center; border-radius: 10px;
-      background: #e2e8f0; color: var(--text); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      flex: 1; padding: 11px 8px; text-align: center; border-radius: 10px;
+      background: #e2e8f0; color: var(--text); font-weight: 700; font-size: 0.92rem; cursor: pointer;
     }
     .tab.active { background: var(--primary); color: #fff; }
     .card {
@@ -61,7 +59,7 @@
     .poster-box {
       width: 100%; min-height: 260px; max-height: 420px; border-radius: 14px;
       background: #0f172a; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; margin-bottom: 14px; position: relative;
+      overflow: hidden; margin-bottom: 14px;
     }
     .poster-box img { width: 100%; max-height: 420px; object-fit: contain; display: block; }
     .poster-empty { color: #94a3b8; text-align: center; padding: 24px; font-size: 0.9rem; }
@@ -74,8 +72,8 @@
     .title { margin: 0 0 6px; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
     .stars { display: flex; justify-content: space-between; gap: 6px; margin: 16px 0 8px; }
     .star-btn {
-      flex: 1; height: 64px; border-radius: 14px; border: 2px solid var(--border);
-      background: #f8fafc; font-size: 2rem; color: #cbd5e1; cursor: pointer;
+      flex: 1; height: 68px; border-radius: 14px; border: 2px solid var(--border);
+      background: #f8fafc; font-size: 2.1rem; color: #cbd5e1; cursor: pointer;
       display: flex; align-items: center; justify-content: center; padding: 0;
     }
     .star-btn.on { background: #fef3c7; border-color: var(--gold); color: var(--gold); }
@@ -87,7 +85,7 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 8px 12px; font-size: 0.85rem; }
-    select, input {
+    select {
       width: 100%; padding: 11px 12px; border: 1px solid var(--border);
       border-radius: 10px; font-size: 0.95rem; background: #fff; margin-bottom: 10px;
     }
@@ -128,7 +126,6 @@
     </div>
     <div id="missingBox" class="msg msg-warn hidden"></div>
 
-    <!-- VISTA: VOTAR -->
     <div id="viewVote">
       <div class="card">
         <div style="display:flex; gap:8px; margin-bottom:10px;">
@@ -141,7 +138,7 @@
         <div id="filmCard" class="hidden">
           <div class="poster-box">
             <img id="vfPoster" src="" alt="Pòster" class="hidden">
-            <div id="vfPosterEmpty" class="poster-empty">🎞️ Sense pòster a la carpeta <b>posterts CURTS</b></div>
+            <div id="vfPosterEmpty" class="poster-empty">🎞️ Sense pòster disponible</div>
           </div>
 
           <div class="badges">
@@ -169,7 +166,6 @@
       </div>
     </div>
 
-    <!-- VISTA: SECCIONS -->
     <div id="viewSections" class="hidden">
       <div class="card">
         <h3 style="margin-top:0">Progrés per secció</h3>
@@ -177,7 +173,6 @@
       </div>
     </div>
 
-    <!-- VISTA: RÀNQUING -->
     <div id="viewRank" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -200,22 +195,20 @@
   </div>
 
   <script>
-    // Si publiques aquest index.html a GitHub Pages, posa aquí la URL /exec del teu Apps Script.
-    // Si l'obres directament des de la Web App d'Apps Script, funcionarà automàticament amb google.script.run.
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOE3jXrMRa4v_Qyloj6yy0q8klQEubxRdj40prK2IOVC6e9VaSyosbsQhm_FJ7pvwnSQ/exec";
-
+    const GITHUB_POSTERS_BASE = "./cartells/";
     const VOTES_KEY = "torretes_2027_votes_v1";
+
     let allFilms = [];
     let filteredFilms = [];
     let currentIndex = 0;
     let votes = JSON.parse(localStorage.getItem(VOTES_KEY) || "{}");
+    let progressTimer = null;
+    let currentPct = 0;
 
     function saveVotes() {
       localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
     }
-
-    let progressTimer = null;
-    let currentPct = 0;
 
     function setProgress(pct, text, sub) {
       currentPct = Math.max(0, Math.min(100, pct));
@@ -242,14 +235,14 @@
 
     function startProgressAnimation() {
       stopProgressTimer();
-      setProgress(10, "Connectant amb Google Drive...", "Preparant lectura dels Excels...");
+      setProgress(12, "Connectant amb Google Drive...", "Preparant lectura dels Excels...");
       progressTimer = setInterval(() => {
         if (currentPct < 35) {
           setProgress(currentPct + 6, "Llegint Excels de plataformes...", "Festhome, Movibeta i Click for Festivals...");
         } else if (currentPct < 70) {
           setProgress(currentPct + 4, "Fusionant catàleg i deduplicant...", "Unificant títols i seccions...");
         } else if (currentPct < 90) {
-          setProgress(currentPct + 2, "Vinculant pòsters...", "Comprovant la carpeta posterts CURTS...");
+          setProgress(currentPct + 2, "Vinculant pòsters...", "Comprovant cartells...");
         }
       }, 450);
     }
@@ -273,15 +266,21 @@
       if (name === "rank") renderRanking();
     }
 
+    function resolvePosterUrl(poster) {
+      if (!poster) return "";
+      if (/^https?:\/\//i.test(poster) || poster.startsWith("./")) return poster;
+      return GITHUB_POSTERS_BASE + encodeURIComponent(poster);
+    }
+
     function onCatalogLoaded(res) {
       const status = document.getElementById("statusBox");
       const missing = document.getElementById("missingBox");
       if (!res || !res.ok) {
-        showError("Error carregant el catàleg des de Drive.");
+        showError((res && res.error) ? ("Error del servidor: " + res.error) : "Error carregant el catàleg des de Drive.");
         return;
       }
       stopProgressTimer();
-      allFilms = res.films || [];
+      allFilms = (res.films || []).map(f => ({ ...f, posterUrl: resolvePosterUrl(f.poster) }));
       setProgress(100, "Catàleg carregat!", allFilms.length + " curtmetratges llestos per votar.");
       setTimeout(() => { status.classList.add("hidden"); }, 500);
 
@@ -307,41 +306,43 @@
 
     function reloadCatalog() {
       startProgressAnimation();
+      const url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf("?") === -1 ? "?" : "&") + "action=getCatalog";
+      fetch(url)
+        .then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(onCatalogLoaded)
+        .catch(() => {
+          const cbName = "cbCatalog_" + Date.now();
+          let done = false;
+          const timer = setTimeout(() => {
+            if (done) return;
+            done = true;
+            delete window[cbName];
+            showError("Temps d'espera esgotat. Comprova que la Web App tingui accés 'Qualsevol persona' i que doGet retorni getCatalog().");
+          }, 15000);
 
-      if (typeof google !== "undefined" && google.script && google.script.run) {
-        google.script.run
-          .withSuccessHandler(onCatalogLoaded)
-          .withFailureHandler(err => {
-            showError("Error d'Apps Script: " + (err && err.message ? err.message : err));
-          })
-          .getCatalog();
-      } else if (APPS_SCRIPT_URL) {
-        const url = APPS_SCRIPT_URL + (APPS_SCRIPT_URL.indexOf("?") === -1 ? "?" : "&") + "action=getCatalog";
-        fetch(url)
-          .then(r => {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.json();
-          })
-          .then(onCatalogLoaded)
-          .catch(() => {
-            const cbName = "cbCatalog_" + Date.now();
-            window[cbName] = function(data) {
-              try { onCatalogLoaded(data); } finally {
-                delete window[cbName];
-                if (script && script.parentNode) script.parentNode.removeChild(script);
-              }
-            };
-            const script = document.createElement("script");
-            script.src = url + "&callback=" + cbName;
-            script.onerror = function() {
+          window[cbName] = function(data) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            try { onCatalogLoaded(data); } finally {
               delete window[cbName];
-              showError("No s'ha pogut connectar amb Apps Script (revisa permisos d'accés).");
-            };
-            document.body.appendChild(script);
-          });
-      } else {
-        showError("Obre aquest index.html dins d'Apps Script o indica la teva APPS_SCRIPT_URL al codi.");
-      }
+              if (script && script.parentNode) script.parentNode.removeChild(script);
+            }
+          };
+          const script = document.createElement("script");
+          script.src = url + "&callback=" + cbName;
+          script.onerror = function() {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            delete window[cbName];
+            showError("No s'ha pogut connectar amb Apps Script.");
+          };
+          document.body.appendChild(script);
+        });
     }
 
     function applyFilter() {
@@ -377,10 +378,14 @@
 
       const img = document.getElementById("vfPoster");
       const empty = document.getElementById("vfPosterEmpty");
-      if (f.poster) {
-        img.src = f.poster;
+      if (f.posterUrl) {
+        img.src = f.posterUrl;
         img.classList.remove("hidden");
         empty.classList.add("hidden");
+        img.onerror = function() {
+          img.classList.add("hidden");
+          empty.classList.remove("hidden");
+        };
       } else {
         img.removeAttribute("src");
         img.classList.add("hidden");
@@ -416,21 +421,26 @@
 
     function renderSections() {
       const secs = [...new Set(allFilms.map(f => f.section || "GENERAL"))].sort();
-      const html = secs.map(s => {
+      const wrap = document.getElementById("sectionsList");
+      if (!secs.length) {
+        wrap.innerHTML = '<div class="sub">No hi ha seccions carregades.</div>';
+        return;
+      }
+      wrap.innerHTML = "";
+      secs.forEach(s => {
         const list = allFilms.filter(f => (f.section || "GENERAL") === s);
         const done = list.filter(f => votes[f.id]).length;
-        return '<div class="sec-item" onclick="openSection('' + s.replace(/'/g, "\\'") + '')">' +
-          '<div><b>' + s + '</b><div class="sub">' + list.length + ' curts</div></div>' +
-          '<div style="font-weight:800; color:' + (done === list.length ? 'var(--green)' : 'var(--primary)') + '">' + done + ' / ' + list.length + '</div>' +
-        '</div>';
-      }).join("");
-      document.getElementById("sectionsList").innerHTML = html || '<div class="sub">No hi ha seccions carregades.</div>';
-    }
-
-    function openSection(sec) {
-      document.getElementById("filterSection").value = sec;
-      applyFilter();
-      showView("vote");
+        const div = document.createElement("div");
+        div.className = "sec-item";
+        div.innerHTML = '<div><b>' + s + '</b><div class="sub">' + list.length + ' curts</div></div>' +
+          '<div style="font-weight:800; color:' + (done === list.length ? 'var(--green)' : 'var(--primary)') + '">' + done + ' / ' + list.length + '</div>';
+        div.onclick = () => {
+          document.getElementById("filterSection").value = s;
+          applyFilter();
+          showView("vote");
+        };
+        wrap.appendChild(div);
+      });
     }
 
     function renderRanking() {
@@ -442,7 +452,7 @@
       document.getElementById("rankBody").innerHTML = list.map((f, i) =>
         '<tr>' +
           '<td><b>' + (i + 1) + '</b></td>' +
-          '<td>' + (f.poster ? '<img class="thumb" src="' + f.poster + '" alt="">' : '') + '</td>' +
+          '<td>' + (f.posterUrl ? '<img class="thumb" src="' + f.posterUrl + '" alt="">' : '') + '</td>' +
           '<td><b>' + f.title + '</b><div class="sub">' + (f.platforms || []).join(" + ") + '</div></td>' +
           '<td>' + (f.section || "GENERAL") + '</td>' +
           '<td style="font-weight:800; font-size:1.05rem;">' + (f.score ? f.score + ' ★' : '-') + '</td>' +
