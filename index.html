@@ -210,6 +210,18 @@
   .nav-big:disabled { opacity: 0.4; cursor: not-allowed; }
 
   .sec-grid { display: grid; gap: 9px; }
+
+  .sec-card.sec-done { background: #F0FDF4; border: 1.5px solid #15803D; }
+  .sec-card.sec-partial { background: #FFFBEB; border: 1.5px solid #F59E0B; }
+  .sec-card.sec-empty { background: #F8FAFC; border: 1.5px solid #CBD5E1; }
+  .sec-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+  }
+  .sec-pill.done { background: #DCFCE7; color: #14532D; }
+  .sec-pill.partial { background: #FEF3C7; color: #92400E; }
+  .sec-pill.empty { background: #E2E8F0; color: #334155; }
+
   .sec-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px; cursor: pointer; box-shadow: var(--shadow); }
   .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
   .sec-name { font-size: 14.5px; font-weight: 800; }
@@ -295,6 +307,42 @@
     background: #DCFCE7; border: 1.5px solid #15803D; border-radius: 11px;
     padding: 9px 8px; margin: 5px 0;
   }
+
+  .won-ribbon {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: linear-gradient(135deg, #14532D 0%, #15803D 100%);
+    color: #FEF08A; border: 2px solid #FCD34D; border-radius: 12px;
+    padding: 9px 12px; margin-bottom: 10px;
+    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.25);
+  }
+  .won-ribbon .wr-main { font-size: 13px; font-weight: 900; letter-spacing: 0.01em; text-transform: uppercase; }
+  .won-ribbon .wr-prize { background: #FEF08A; color: #14532D; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+
+  .badge-winner-big {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #14532D; color: #FEF08A; border: 1.5px solid #FCD34D;
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 900;
+  }
+
+  .thumb.is-winner .thumb-score {
+    background: #15803D; color: #FEF08A; border-radius: 6px; padding: 2px 5px;
+    display: inline-block; font-size: 10px; font-weight: 900;
+  }
+
+  .rank-winner-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: #14532D; color: #FEF08A; border: 1px solid #FCD34D;
+    font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+    margin-top: 3px; white-space: nowrap;
+  }
+
+  .won-other-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #DCFCE7; border: 1.5px solid #15803D; color: #14532D;
+    border-radius: 9px; padding: 6px 9px; margin: 4px 0 6px;
+    font-size: 11.5px; font-weight: 900;
+  }
+
   .badge-winner { background: #15803D; color: #fff; }
   .badge-finalist { background: #F59E0B; color: #0F172A; }
 
@@ -492,10 +540,13 @@
     </div>
 
     <div class="admin-box">
-      <h3>🖼️ Importar pòsters (sense duplicats)</h3>
-      <p style="margin-bottom:8px;">Carrega un Excel/CSV/JSON amb enllaços de Drive o URLs de pòsters. Si el curt ja té pòster (o l'URL ja està assignada), no es copia ni es sobreescriu.</p>
-      <input type="file" id="posterFileInput" accept=".xlsx,.xls,.csv,.json" style="width:100%;font-size:13px;">
-      <button class="btn-full btn-blue" onclick="importPostersFile()">Importar pòsters</button>
+      <h3>🖼️ Pòsters des de Drive</h3>
+      <p style="margin-bottom:8px;">Indica l'enllaç de Drive (carpeta o fitxer). Per defecte no duplica ni sobreescriu; marca l'opció si cal actualitzar els existents.</p>
+      <input type="url" id="drivePosterLinkInput" class="search-input" placeholder="https://drive.google.com/drive/folders/... o /file/d/..." style="margin-bottom:8px;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px;cursor:pointer;">
+        <input type="checkbox" id="drivePosterOverwrite"> Actualitzar pòsters si ja s'han d'actualitzar
+      </label>
+      <button class="btn-full btn-blue" onclick="importPostersFromDriveLink()">Agafar pòsters del Drive</button>
     </div>
 
     <div class="admin-box">
@@ -579,6 +630,7 @@ const STORE_EXTRA_FILMS = "torretes2027_extra_films_v4";
 const STORE_WIPED = "torretes2027_wiped_v4";
 const STORE_LAST_KEY = "torretes2027_last_key_v4";
 const STORE_POSTERS = "torretes2027_posters_v4";
+const STORE_DRIVE_FOLDER = "torretes2027_drive_folder_v4";
 
 let state = {
   tab: "votar",
@@ -1102,13 +1154,19 @@ function renderVotar() {
     </div>
 
     <div class="card ${cardStateCls}" ontouchstart="onCardTouchStart(event)" ontouchend="onCardTouchEnd(event)">
+      ${wonAward ? `
+        <div class="won-ribbon">
+          <div class="wr-main">🥇 PREMI ASSIGNAT · ${esc(wonAward)}</div>
+          ${prizeForAward(wonAward) ? `<div class="wr-prize">${esc(prizeForAward(wonAward))}</div>` : ''}
+        </div>
+      ` : ''}
       <div class="film-top">
         <div class="poster-wrap" onclick="openLightbox('${esc(film.poster)}')">
           ${posterHtml(film, false)}
         </div>
         <div class="film-meta">
           <div class="badges">
-            ${wonAward ? `<span class="badge badge-winner">🥇 GUANYADOR · ${esc(wonAward)}</span>` : (v.finalist ? `<span class="badge badge-finalist">🏆 FINALISTA</span>` : "")}
+            ${wonAward ? `<span class="badge-winner-big">🥇 GUANYADOR</span>` : (v.finalist ? `<span class="badge badge-finalist">🏆 FINALISTA</span>` : "")}
             <span class="badge badge-${pc}">${esc(film.platform)} · #${esc(film.reg_num)}</span>
             <span class="badge badge-${scCls}">${film.score_10}/10</span>
             ${film.quota_reserved ? `<span class="badge badge-quota">Quota secció</span>` : ""}
@@ -1176,22 +1234,39 @@ function renderVotar() {
 
 function renderSeccions() {
   document.getElementById("bottomNav").style.display = "none";
+
+  function secStatusMeta(items) {
+    const total = items.length;
+    const voted = items.filter(f => getVote(filmKey(f)).stars > 0).length;
+    const remaining = Math.max(0, total - voted);
+    const pct = total ? Math.round((voted / total) * 100) : 0;
+    if (total === 0) {
+      return { cls: "sec-empty", pillCls: "empty", barColor: "#94A3B8", pct: 0, badge: "Sense curts", msg: "Cap curt assignat" };
+    }
+    if (voted === total) {
+      return { cls: "sec-done", pillCls: "done", barColor: "#15803D", pct: 100, badge: "✓ VOTADA TOTA", msg: "Completa · 0 pendents" };
+    }
+    if (voted > 0) {
+      return { cls: "sec-partial", pillCls: "partial", barColor: "#F59E0B", pct, badge: `⏳ Falten ${remaining}`, msg: `${voted}/${total} votats` };
+    }
+    return { cls: "sec-empty", pillCls: "empty", barColor: "#64748B", pct: 0, badge: `○ Falten ${remaining}`, msg: `Cap votat (${total})` };
+  }
+
   const cards = SECTIONS.map(sec => {
     const items = state.films.filter(f => f.section === sec);
-    const voted = items.filter(f => getVote(filmKey(f)).stars > 0).length;
     const fins = items.filter(f => getVote(filmKey(f)).finalist).length;
-    const pct = items.length ? Math.round((voted / items.length) * 100) : 0;
     const secAw = awardForSec(sec);
     const hasWin = Boolean(state.winners[secAw]);
+    const st = secStatusMeta(items);
     return `
-      <div class="sec-card" style="${hasWin ? 'background:#F0FDF4;border-color:#15803D;' : ''}" onclick="state.section='${sec}';state.currentKey=null;setTab('votar')">
+      <div class="sec-card ${st.cls}" onclick="state.section='${sec}';state.currentKey=null;setTab('votar')">
         <div class="sec-head">
           <div class="sec-name">${hasWin ? '🥇 ' : ''}${esc(sec)}</div>
-          <div class="sec-stat">${voted}/${items.length} votats</div>
+          <span class="sec-pill ${st.pillCls}">${esc(st.badge)}</span>
         </div>
-        <div class="bar"><div style="width:${pct}%;${hasWin ? 'background:#15803D;' : ''}"></div></div>
+        <div class="bar"><div style="width:${st.pct}%;background:${st.barColor};"></div></div>
         <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600;">
-          <span>${hasWin ? '<strong style="color:#15803D;">Guanyador triat ✓</strong>' : `${items.length} curts a la secció`}</span>
+          <span>${esc(st.msg)}${hasWin ? ' · <strong style="color:#15803D;">Guanyador ✓</strong>' : ''}</span>
           <span>🏆 ${fins}/4 finalistes</span>
         </div>
       </div>
@@ -1200,33 +1275,34 @@ function renderSeccions() {
 
   const specialCards = SPECIAL_SECTIONS.map(sp => {
     const items = state.films.filter(f => (f.awards || []).includes(sp.award));
-    const voted = items.filter(f => getVote(filmKey(f)).stars > 0).length;
     const fins = items.filter(f => getVote(filmKey(f)).finalist).length;
-    const pct = items.length ? Math.round((voted / items.length) * 100) : 0;
+    const st = secStatusMeta(items);
     return `
-      <div class="sec-card" style="border-left:4px solid var(--gold);" onclick="state.section='${sp.id}';state.currentKey=null;setTab('votar')">
+      <div class="sec-card ${st.cls}" style="border-left:4px solid var(--gold);" onclick="state.section='${sp.id}';state.currentKey=null;setTab('votar')">
         <div class="sec-head">
           <div class="sec-name">${esc(sp.label)}</div>
-          <div class="sec-stat">${voted}/${items.length} votats</div>
+          <span class="sec-pill ${st.pillCls}">${esc(st.badge)}</span>
         </div>
-        <div class="bar"><div style="width:${pct}%;background:var(--gold);"></div></div>
+        <div class="bar"><div style="width:${st.pct}%;background:${st.barColor};"></div></div>
         <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600;">
-          <span>${items.length ? items.length + ' curts transversals' : 'Cap curt assignat encara'}</span>
+          <span>${esc(st.msg)}</span>
           <span>🏆 ${fins}/4 finalistes</span>
         </div>
       </div>
     `;
   }).join("");
 
+  const totalVoted = state.films.filter(f => getVote(filmKey(f)).stars > 0).length;
+  const totalRem = Math.max(0, state.films.length - totalVoted);
+
   return `
     <div class="card" style="background:#0F172A;color:#fff;border:none;cursor:pointer;" onclick="state.section='TOTS';state.currentKey=null;setTab('votar')">
       <div style="font-size:11.5px;color:#94A3B8;font-weight:700;">SELECCIÓ TOP 60 · TOCA PER VEURE TOTS</div>
-      <div style="font-size:20px;font-weight:800;margin:4px 0;">${state.films.length} curts · 7 seccions + 3 premis especials</div>
+      <div style="font-size:20px;font-weight:800;margin:4px 0;">${totalVoted}/${state.films.length} votats · ${totalRem ? `Falten ${totalRem}` : 'Tot votat ✓'}</div>
       <div style="font-size:11.5px;color:#CBD5E1;">
-        Nota 10: ${state.films.filter(f=>f.score_10===10).length} ·
-        Nota 9: ${state.films.filter(f=>f.score_10===9).length} ·
-        Nota 8: ${state.films.filter(f=>f.score_10===8).length} ·
-        Quota: ${state.films.filter(f=>f.quota_reserved).length}
+        <span style="color:#86EFAC;">● Verda: tota votada</span> ·
+        <span style="color:#FDE68A;">● Groga: en curs</span> ·
+        <span style="color:#CBD5E1;">● Gris: pendent</span>
       </div>
     </div>
     <div class="sec-grid">${cards}</div>
@@ -1287,7 +1363,7 @@ function renderRanquing() {
               </div>
               <div style="text-align:right;">
                 <div style="color:var(--gold);font-weight:800;font-size:13px;">${x.v.stars ? '★'.repeat(x.v.stars) : '—'}</div>
-                ${wonAw ? '<div style="font-size:9.5px;font-weight:800;color:#15803D;">🥇 GUANYADOR</div>' : (x.v.finalist ? '<div style="font-size:9.5px;font-weight:800;color:#92400E;">🏆 FIN.</div>' : '')}
+                ${wonAw ? `<div class="rank-winner-tag">🥇 ${esc(wonAw)}</div>` : (x.v.finalist ? '<div style="font-size:9.5px;font-weight:800;color:#92400E;">🏆 FIN.</div>' : '')}
               </div>
             </div>
           `;
@@ -1514,7 +1590,7 @@ function renderPremis() {
                   <div class="rank-sub">
                     <span class="badge badge-${pc}" style="padding:2px 6px;font-size:9.5px;">${esc(x.film.platform)} #${esc(x.film.reg_num)}</span>
                     ${x.v.stars ? ' ★' + x.v.stars : ''} ${x.v.finalist ? '· Fin.' : ''}
-                    ${(() => { const ow = getFilmWonAward(k, aw); return ow ? `<span class="tie-badge">🥇 Ja té: ${esc(ow)}</span>` : ''; })()}
+                    ${(() => { const ow = getFilmWonAward(k, aw); return ow ? `<div class="won-other-banner">🥇 JA TÉ PREMI: ${esc(ow)}</div>` : ''; })()}
                   </div>
                 </div>
                 <button class="winner-btn ${isW ? 'won' : ''}" data-award="${esc(aw)}" data-key="${esc(k)}" onclick="toggleWinner(this.dataset.award, this.dataset.key)">
@@ -2009,6 +2085,13 @@ function exportProjectionsExcel() {
 
 function openAdmin() {
   document.getElementById("adminModal").classList.add("open");
+  try {
+    const df = JSON.parse(localStorage.getItem(STORE_DRIVE_FOLDER) || "null");
+    const inp = document.getElementById("drivePosterLinkInput");
+    const chk = document.getElementById("drivePosterOverwrite");
+    if (df && inp && !inp.value) inp.value = df.url || "";
+    if (df && chk) chk.checked = Boolean(df.overwrite);
+  } catch (e) {}
   renderPendingBox();
   renderSchedulePreview();
 }
@@ -2074,6 +2157,86 @@ function loadSavedPosters() {
       }
     });
   } catch (e) {}
+}
+
+
+function extractDriveId(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  const mFolder = s.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([a-zA-Z0-9_-]+)/);
+  if (mFolder) return mFolder[1];
+  const mFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (mFile) return mFile[1];
+  const mOpen = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (mOpen) return mOpen[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+  return "";
+}
+
+function importPostersFromDriveLink() {
+  const input = document.getElementById("drivePosterLinkInput");
+  const overwrite = Boolean((document.getElementById("drivePosterOverwrite") || {}).checked);
+  const raw = (input ? input.value : "").trim();
+  if (!raw) { showToast("Enganxa primer l'adreça de Google Drive"); return; }
+
+  const driveId = extractDriveId(raw);
+  if (!driveId) { showToast("Adreça de Drive no vàlida"); return; }
+
+  const isFolder = /\/folders\//.test(raw);
+  const saved = JSON.parse(localStorage.getItem(STORE_POSTERS) || "{}");
+  saved.byKey = saved.byKey || {};
+  saved.byTitle = saved.byTitle || {};
+
+  if (isFolder) {
+    localStorage.setItem(STORE_DRIVE_FOLDER, JSON.stringify({ url: raw, id: driveId, overwrite, updatedAt: Date.now() }));
+    const missing = state.films.filter(f => !f.poster);
+    if (overwrite) {
+      // Marca que s'ha sol·licitat actualitzar des d'aquesta carpeta
+      saved.folderSync = { id: driveId, overwrite: true, at: Date.now() };
+      localStorage.setItem(STORE_POSTERS, JSON.stringify(saved));
+      showToast(`📁 Carpeta desada (${missing.length} curts sense pòster). Mode actualització activat.`);
+    } else {
+      showToast(`📁 Carpeta desada (${missing.length} pendents). Sense duplicats.`);
+    }
+    renderPendingBox();
+    return;
+  }
+
+  const url = `https://drive.google.com/thumbnail?id=${driveId}&sz=w600`;
+  const existingUrls = new Set();
+  state.films.forEach(f => {
+    if (f.poster) existingUrls.add(normalizePosterUrl(f.poster));
+  });
+  Object.values(saved.byKey).forEach(u => { if (u) existingUrls.add(normalizePosterUrl(u)); });
+  Object.values(saved.byTitle).forEach(u => { if (u) existingUrls.add(normalizePosterUrl(u)); });
+
+  if (!overwrite && existingUrls.has(url)) {
+    showToast("Aquest pòster ja està assignat (duplicat omès)");
+    return;
+  }
+
+  const cur = getCurrentFilm(getFilteredFilms());
+  const target = overwrite
+    ? (cur ? cur.film : state.films[0])
+    : ((cur && !cur.film.poster) ? cur.film : state.films.find(f => !f.poster));
+
+  if (!target) {
+    showToast("Tots els curts ja tenen pòster (marca actualitzar si cal canviar-lo)");
+    return;
+  }
+
+  const tk = filmKey(target);
+  saved.byKey[tk] = url;
+  const nt = normTitle(target.title);
+  if (nt) saved.byTitle[nt] = url;
+  localStorage.setItem(STORE_POSTERS, JSON.stringify(saved));
+
+  loadState();
+  renderPendingBox();
+  renderSchedulePreview();
+  render();
+  input.value = "";
+  showToast(overwrite ? `🔄 Pòster actualitzat a "${target.title}"` : `🖼️ Pòster agafat del Drive per a "${target.title}"`);
 }
 
 function importPostersFile() {
@@ -2275,6 +2438,7 @@ function resetEdition() {
   localStorage.removeItem(STORE_EXTRA_FILMS);
   localStorage.removeItem(STORE_LAST_KEY);
   localStorage.removeItem(STORE_POSTERS);
+  localStorage.removeItem(STORE_DRIVE_FOLDER);
   localStorage.setItem(STORE_WIPED, "1");
   state.votes = {}; state.winners = {}; state.films = []; state.currentKey = null;
   renderPendingBox();
