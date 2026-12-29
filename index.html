@@ -228,7 +228,43 @@
   .tie-badge { background: #FEF3C7; color: #92400E; font-size: 9.5px; font-weight: 800; padding: 2px 5px; border-radius: 5px; margin-left: 4px; }
 
   .winner-btn { border: 1px solid var(--border); background: #F8FAFC; color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-  .winner-btn.won { background: var(--gold); border-color: #D97706; color: #0F172A; }
+  .winner-btn.won { background: #15803D; border-color: #166534; color: #fff; }
+
+  .award-banner.has-winner {
+    background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+    border-color: #15803D;
+  }
+  .award-banner.has-winner .award-title { color: #14532D; }
+  .award-banner.has-winner .award-sub { color: #166534; }
+  .award-banner.has-winner .award-count { color: #15803D; border-color: rgba(21,128,61,0.4); }
+
+  .award-top-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .sec-switch-btn {
+    background: rgba(15, 23, 42, 0.08); color: #0F172A; border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+
+  /* Finalist (yellow) & Winner (green) highlights across all views */
+  .card.is-finalist { background: #FFFBEB; border: 2px solid #F59E0B; }
+  .card.is-winner { background: #F0FDF4; border: 2px solid #15803D; }
+
+  .thumb.is-finalist { background: #FEF3C7; border-color: #F59E0B; }
+  .thumb.is-finalist.active { background: #FDE68A; border-color: #D97706; }
+  .thumb.is-winner { background: #DCFCE7; border-color: #15803D; }
+  .thumb.is-winner.active { background: #BBF7D0; border-color: #166534; }
+  .thumb.is-winner .thumb-score { color: #15803D; }
+
+  .rank-row.is-finalist {
+    background: #FEF3C7; border: 1.5px solid #F59E0B; border-radius: 11px;
+    padding: 9px 8px; margin: 5px 0;
+  }
+  .rank-row.is-winner {
+    background: #DCFCE7; border: 1.5px solid #15803D; border-radius: 11px;
+    padding: 9px 8px; margin: 5px 0;
+  }
+  .badge-winner { background: #15803D; color: #fff; }
+  .badge-finalist { background: #F59E0B; color: #0F172A; }
+
 
   .modal-bg { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.65); display: none; align-items: flex-end; justify-content: center; }
   .modal-bg.open { display: flex; }
@@ -481,6 +517,7 @@ const STORE_VOTES = "torretes2027_votes_v4";
 const STORE_WINNERS = "torretes2027_winners_v4";
 const STORE_EXTRA_FILMS = "torretes2027_extra_films_v4";
 const STORE_WIPED = "torretes2027_wiped_v4";
+const STORE_LAST_KEY = "torretes2027_last_key_v4";
 
 let state = {
   tab: "votar",
@@ -617,7 +654,19 @@ function getFilteredFilms() {
 function getCurrentFilm(list) {
   if (!list.length) return null;
   let idx = list.findIndex(f => filmKey(f) === state.currentKey);
-  if (idx < 0) { idx = 0; state.currentKey = filmKey(list[0]); }
+  if (idx < 0) {
+    // Try saved last voted/viewed key first
+    const savedKey = localStorage.getItem(STORE_LAST_KEY) || "";
+    idx = list.findIndex(f => filmKey(f) === savedKey);
+  }
+  if (idx < 0) {
+    // Otherwise jump to the last film in this list that has stars > 0
+    for (let i = list.length - 1; i >= 0; i--) {
+      if (getVote(filmKey(list[i])).stars > 0) { idx = i; break; }
+    }
+  }
+  if (idx < 0) idx = 0;
+  state.currentKey = filmKey(list[idx]);
   return { film: list[idx], idx };
 }
 
@@ -669,6 +718,7 @@ function applyVoteDirect(key, stars, finalist) {
   v.stars = stars;
   v.finalist = finalist;
   state.votes[key] = v;
+  if (stars > 0) localStorage.setItem(STORE_LAST_KEY, key);
   saveVotes();
   render();
 }
@@ -874,17 +924,21 @@ function stepFilm(delta) {
   const next = cur.idx + delta;
   if (next >= 0 && next < list.length) {
     state.currentKey = filmKey(list[next]);
+    localStorage.setItem(STORE_LAST_KEY, state.currentKey);
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 }
 
-function jumpToFilm(key) {
+function jumpToFilm(key, fromThumb = false) {
   state.currentKey = key;
+  localStorage.setItem(STORE_LAST_KEY, key);
+  const wasOtherTab = state.tab !== "votar";
   state.tab = "votar";
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "votar"));
   render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (wasOtherTab || !fromThumb) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 function onCardTouchStart(e) { touchStartX = e.changedTouches[0].screenX; }
@@ -893,20 +947,55 @@ function onCardTouchEnd(e) {
   if (Math.abs(dx) > 65) stepFilm(dx < 0 ? 1 : -1);
 }
 
-function renderFilterBar() {
-  const secCounts = {};
-  SECTIONS.forEach(s => secCounts[s] = state.films.filter(f => f.section === s).length);
+function getSelectedAwardContext(currentFilm = null) {
+  if (state.section !== "TOTS") {
+    const sp = SPECIAL_SECTIONS.find(s => s.id === state.section);
+    if (sp) {
+      return {
+        awardTitle: sp.award,
+        subLabel: `Secció especial · ${sp.label}`,
+        awardKey: sp.award
+      };
+    }
+    const aw = awardForSec(state.section);
+    return {
+      awardTitle: aw,
+      subLabel: `Secció seleccionada · ${state.section}`,
+      awardKey: aw
+    };
+  }
+  if (currentFilm) {
+    const aw = getPrimaryAward(currentFilm);
+    return {
+      awardTitle: aw,
+      subLabel: `Totes les seccions · ${currentFilm.section}`,
+      awardKey: aw
+    };
+  }
+  return {
+    awardTitle: "Totes les seccions",
+    subLabel: "Tria una secció des del menú ☰ Seccions",
+    awardKey: ""
+  };
+}
+
+function renderFilterBar(currentFilm = null) {
+  const ctx = getSelectedAwardContext(currentFilm);
+  const finCount = ctx.awardKey ? countFinalistsForAward(ctx.awardKey) : 0;
+  const hasWinner = ctx.awardKey ? Boolean(state.winners[ctx.awardKey]) : false;
 
   return `
-    <div class="filter-bar">
-      <div class="chips">
-        <button class="chip ${state.section==='TOTS'?'active':''}" onclick="state.section='TOTS';render()">Tots (${state.films.length})</button>
-        ${SECTIONS.map(s => `<button class="chip ${state.section===s?'active':''}" onclick="state.section='${s}';render()">${s.replace('OFICIAL · ','Of. ').replace('AMATEUR · ','Am. ')} (${secCounts[s]})</button>`).join("")}
-        ${SPECIAL_SECTIONS.map(sp => {
-          const cnt = state.films.filter(f => (f.awards || []).includes(sp.award)).length;
-          return `<button class="chip ${state.section===sp.id?'active':''}" onclick="state.section='${sp.id}';render()">${sp.short} (${cnt})</button>`;
-        }).join("")}
+    <div class="award-banner ${hasWinner ? 'has-winner' : ''}" style="margin-bottom:8px;">
+      <div style="min-width:0;">
+        <div class="award-title">${hasWinner ? '🥇' : '🏆'} ${esc(ctx.awardTitle)}</div>
+        <div class="award-sub">${esc(ctx.subLabel)}</div>
       </div>
+      <div class="award-top-actions">
+        ${ctx.awardKey ? `<div class="award-count">${hasWinner ? 'GUANYADOR ✓' : `${finCount}/3 fin.`}</div>` : ''}
+        <button class="sec-switch-btn" onclick="setTab('seccions')">☰ Canviar secció</button>
+      </div>
+    </div>
+    <div class="filter-bar">
       <div class="chips">
         <button class="chip ${state.platform==='TOTES'?'active':''}" onclick="state.platform='TOTES';render()">Totes plataformes</button>
         <button class="chip plat-festhome ${state.platform==='Festhome'?'active':''}" onclick="state.platform='Festhome';render()">● Festhome</button>
@@ -922,7 +1011,7 @@ function renderVotar() {
   const bottomNav = document.getElementById("bottomNav");
   if (!list.length) {
     bottomNav.style.display = "none";
-    return renderFilterBar() + `<div class="card" style="text-align:center;padding:28px;">Cap curt amb aquests filtres.</div>`;
+    return renderFilterBar(null) + `<div class="card" style="text-align:center;padding:28px;">Cap curt amb aquests filtres.</div>`;
   }
   bottomNav.style.display = "block";
   const { film, idx } = getCurrentFilm(list);
@@ -930,8 +1019,9 @@ function renderVotar() {
   const v = getVote(key);
   const pc = platformClass(film.platform);
   const primaryAward = (film.awards && film.awards[0]) || film.section;
-  const finCount = countFinalistsForAward(primaryAward);
   const votedInList = list.filter(f => getVote(filmKey(f)).stars > 0).length;
+  const wonAward = getFilmWonAward(key);
+  const cardStateCls = wonAward ? "is-winner" : (v.finalist ? "is-finalist" : "");
 
   document.getElementById("prevBtn").disabled = idx === 0;
   document.getElementById("nextBtn").disabled = idx >= list.length - 1;
@@ -940,27 +1030,20 @@ function renderVotar() {
   const scCls = film.score_10 >= 10 ? "score10" : (film.score_10 === 9 ? "score9" : "score8");
 
   return `
-    ${renderFilterBar()}
+    ${renderFilterBar(film)}
     <div style="font-size:12.5px;font-weight:800;margin:0 0 7px;display:flex;justify-content:space-between;">
       <span>${esc(film.section)} · ${idx + 1}/${list.length}</span>
       <span style="color:var(--primary);">${votedInList} votats</span>
     </div>
 
-    <div class="card" ontouchstart="onCardTouchStart(event)" ontouchend="onCardTouchEnd(event)">
-      <div class="award-banner">
-        <div>
-          <div class="award-title">🏆 ${esc(primaryAward)}</div>
-          <div class="award-sub">Premi en joc · Tria 3 finalistes</div>
-        </div>
-        <div class="award-count">${finCount}/3 fin.</div>
-      </div>
-
+    <div class="card ${cardStateCls}" ontouchstart="onCardTouchStart(event)" ontouchend="onCardTouchEnd(event)">
       <div class="film-top">
         <div class="poster-wrap" onclick="openLightbox('${esc(film.poster)}')">
           ${posterHtml(film, false)}
         </div>
         <div class="film-meta">
           <div class="badges">
+            ${wonAward ? `<span class="badge badge-winner">🥇 GUANYADOR · ${esc(wonAward)}</span>` : (v.finalist ? `<span class="badge badge-finalist">🏆 FINALISTA</span>` : "")}
             <span class="badge badge-${pc}">${esc(film.platform)} · #${esc(film.reg_num)}</span>
             <span class="badge badge-${scCls}">${film.score_10}/10</span>
             ${film.quota_reserved ? `<span class="badge badge-quota">Quota secció</span>` : ""}
@@ -1010,12 +1093,14 @@ function renderVotar() {
         ${list.map(item => {
           const ik = filmKey(item);
           const iv = getVote(ik);
+          const iWon = getFilmWonAward(ik);
+          const tCls = `${ik === key ? 'active' : ''} ${iWon ? 'is-winner' : (iv.finalist ? 'is-finalist' : '')}`;
           return `
-            <div class="thumb ${ik === key ? 'active' : ''}" onclick="jumpToFilm('${esc(ik)}')">
+            <div class="thumb ${tCls}" onclick="jumpToFilm('${esc(ik)}', true)">
               <div class="thumb-img">${posterHtml(item, true)}</div>
               <div class="thumb-reg"><span>#${esc(item.reg_num)}</span><span>${item.score_10}/10</span></div>
               <div class="thumb-name">${esc(item.title)}</div>
-              <div class="thumb-score">${iv.stars ? '★'.repeat(iv.stars) : '—'}${iv.finalist ? ' 🏆' : ''}</div>
+              <div class="thumb-score">${iv.stars ? '★'.repeat(iv.stars) : '—'}${iWon ? ' 🥇' : (iv.finalist ? ' 🏆' : '')}</div>
             </div>
           `;
         }).join("")}
@@ -1031,15 +1116,17 @@ function renderSeccions() {
     const voted = items.filter(f => getVote(filmKey(f)).stars > 0).length;
     const fins = items.filter(f => getVote(filmKey(f)).finalist).length;
     const pct = items.length ? Math.round((voted / items.length) * 100) : 0;
+    const secAw = awardForSec(sec);
+    const hasWin = Boolean(state.winners[secAw]);
     return `
-      <div class="sec-card" onclick="state.section='${sec}';state.currentKey=null;setTab('votar')">
+      <div class="sec-card" style="${hasWin ? 'background:#F0FDF4;border-color:#15803D;' : ''}" onclick="state.section='${sec}';state.currentKey=null;setTab('votar')">
         <div class="sec-head">
-          <div class="sec-name">${esc(sec)}</div>
+          <div class="sec-name">${hasWin ? '🥇 ' : ''}${esc(sec)}</div>
           <div class="sec-stat">${voted}/${items.length} votats</div>
         </div>
-        <div class="bar"><div style="width:${pct}%"></div></div>
+        <div class="bar"><div style="width:${pct}%;${hasWin ? 'background:#15803D;' : ''}"></div></div>
         <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600;">
-          <span>${items.length} curts a la secció</span>
+          <span>${hasWin ? '<strong style="color:#15803D;">Guanyador triat ✓</strong>' : `${items.length} curts a la secció`}</span>
           <span>🏆 ${fins}/3 finalistes</span>
         </div>
       </div>
@@ -1067,8 +1154,8 @@ function renderSeccions() {
   }).join("");
 
   return `
-    <div class="card" style="background:#0F172A;color:#fff;border:none;">
-      <div style="font-size:11.5px;color:#94A3B8;font-weight:700;">SELECCIÓ TOP 60 · QUOTA MÍNIMA 3/SECCIÓ</div>
+    <div class="card" style="background:#0F172A;color:#fff;border:none;cursor:pointer;" onclick="state.section='TOTS';state.currentKey=null;setTab('votar')">
+      <div style="font-size:11.5px;color:#94A3B8;font-weight:700;">SELECCIÓ TOP 60 · TOCA PER VEURE TOTS</div>
       <div style="font-size:20px;font-weight:800;margin:4px 0;">${state.films.length} curts · 7 seccions + 3 premis especials</div>
       <div style="font-size:11.5px;color:#CBD5E1;">
         Nota 10: ${state.films.filter(f=>f.score_10===10).length} ·
@@ -1099,10 +1186,13 @@ function renderRanquing() {
       <div style="font-size:14.5px;font-weight:800;margin-bottom:8px;">📊 Rànquing (${list.length} votats)</div>
       ${!list.length ? `<p style="color:var(--muted);font-size:13px;">Encara no has puntuat cap curt.</p>` :
         list.map((x, i) => {
+          const k = filmKey(x.film);
           const pc = platformClass(x.film.platform);
           const isTie = x.v.stars > 0 && scoreFreq[x.v.stars] > 1;
+          const wonAw = getFilmWonAward(k);
+          const rowCls = wonAw ? "is-winner" : (x.v.finalist ? "is-finalist" : "");
           return `
-            <div class="rank-row" onclick="jumpToFilm('${esc(filmKey(x.film))}')">
+            <div class="rank-row ${rowCls}" onclick="jumpToFilm('${esc(k)}')">
               <div class="rank-pos">${i + 1}</div>
               <div class="rank-thumb">${posterHtml(x.film, true)}</div>
               <div class="rank-info">
@@ -1114,7 +1204,7 @@ function renderRanquing() {
               </div>
               <div style="text-align:right;">
                 <div style="color:var(--gold);font-weight:800;font-size:13px;">${x.v.stars ? '★'.repeat(x.v.stars) : '—'}</div>
-                ${x.v.finalist ? '<div style="font-size:9.5px;font-weight:800;color:#92400E;">🏆 FIN.</div>' : ''}
+                ${wonAw ? '<div style="font-size:9.5px;font-weight:800;color:#15803D;">🥇 GUANYADOR</div>' : (x.v.finalist ? '<div style="font-size:9.5px;font-weight:800;color:#92400E;">🏆 FIN.</div>' : '')}
               </div>
             </div>
           `;
@@ -1124,9 +1214,54 @@ function renderRanquing() {
   `;
 }
 
+function getFilmWonAward(key, excludeAward = null) {
+  for (const [aw, wk] of Object.entries(state.winners)) {
+    if (wk === key && aw !== excludeAward) return aw;
+  }
+  return null;
+}
+
 function toggleWinner(awardName, key) {
-  if (state.winners[awardName] === key) delete state.winners[awardName];
-  else state.winners[awardName] = key;
+  if (state.winners[awardName] === key) {
+    delete state.winners[awardName];
+    saveWinners();
+    render();
+    showToast("Guanyador tret del premi");
+    return;
+  }
+
+  const existingAward = getFilmWonAward(key, awardName);
+  if (existingAward) {
+    const f = state.films.find(x => filmKey(x) === key);
+    const title = f ? f.title : key;
+    document.getElementById("subModalTitle").textContent = "⚠️ Un curt no pot tenir 2 premis";
+    document.getElementById("subModalDesc").innerHTML =
+      `<strong>${esc(title)}</strong> ja és el guanyador de <strong>${esc(existingAward)}</strong>.<br><br>Si el mous a <strong>${esc(awardName)}</strong>, el premi anterior quedarà pendent de guanyador.`;
+    const listEl = document.getElementById("subModalList");
+    listEl.innerHTML = "";
+    const btn = document.createElement("button");
+    btn.className = "sub-item";
+    btn.innerHTML = `
+      <div class="si-info">
+        <div class="si-title">Canviar a ${esc(awardName)}</div>
+        <div class="si-meta">Es traurà de "${esc(existingAward)}"</div>
+      </div>
+      <div class="si-action">Confirmar</div>
+    `;
+    btn.onclick = () => {
+      closeSubModal();
+      delete state.winners[existingAward];
+      state.winners[awardName] = key;
+      saveWinners();
+      render();
+      showToast(`🏆 "${title}" canviat a ${awardName}`);
+    };
+    listEl.appendChild(btn);
+    document.getElementById("subModal").classList.add("open");
+    return;
+  }
+
+  state.winners[awardName] = key;
   saveWinners();
   render();
   showToast("🏆 Guanyador actualitzat");
@@ -1160,9 +1295,9 @@ function renderPremis() {
       const finCount = countFinalistsForAward(aw);
       return `
         <div class="card">
-          <div class="award-banner" style="margin-bottom:8px;">
+          <div class="award-banner ${winnerKey ? 'has-winner' : ''}" style="margin-bottom:8px;">
             <div>
-              <div class="award-title">🏆 ${esc(aw)}</div>
+              <div class="award-title">${winnerKey ? '🥇' : '🏆'} ${esc(aw)}</div>
               <div class="award-sub">${finCount}/3 finalistes</div>
             </div>
             <div class="award-count">${winnerKey ? 'GUANYADOR ✓' : 'Pendent'}</div>
@@ -1172,14 +1307,16 @@ function renderPremis() {
               const k = filmKey(x.film);
               const isW = winnerKey === k;
               const pc = platformClass(x.film.platform);
+              const rowCls = isW ? "is-winner" : (x.v.finalist ? "is-finalist" : "");
               return `
-                <div class="rank-row">
+                <div class="rank-row ${rowCls}">
                   <div class="rank-thumb" onclick="jumpToFilm('${esc(k)}')">${posterHtml(x.film, true)}</div>
                   <div class="rank-info" onclick="jumpToFilm('${esc(k)}')">
                     <div class="rank-title">${esc(x.film.title)}</div>
                     <div class="rank-sub">
                       <span class="badge badge-${pc}" style="padding:2px 6px;font-size:9.5px;">${esc(x.film.platform)} #${esc(x.film.reg_num)}</span>
                       ${x.v.stars ? ' ★' + x.v.stars : ''} ${x.v.finalist ? '· Fin.' : ''}
+                      ${(() => { const ow = getFilmWonAward(k, aw); return ow ? `<span class="tie-badge">🥇 Ja té: ${esc(ow)}</span>` : ''; })()}
                     </div>
                   </div>
                   <button class="winner-btn ${isW ? 'won' : ''}" onclick="toggleWinner('${esc(aw).replace(/'/g,"\\'")}', '${esc(k)}')">
@@ -1195,12 +1332,23 @@ function renderPremis() {
   `;
 }
 
+function centerActiveThumbnail() {
+  const strip = document.querySelector(".thumb-strip");
+  const active = strip ? strip.querySelector(".thumb.active") : null;
+  if (!strip || !active) return;
+  const targetLeft = active.offsetLeft - (strip.clientWidth / 2) + (active.clientWidth / 2);
+  strip.scrollLeft = Math.max(0, targetLeft);
+}
+
 function render() {
   const app = document.getElementById("app");
   if (state.tab === "seccions") app.innerHTML = renderSeccions();
   else if (state.tab === "ranquing") app.innerHTML = renderRanquing();
   else if (state.tab === "premis") app.innerHTML = renderPremis();
-  else app.innerHTML = renderVotar();
+  else {
+    app.innerHTML = renderVotar();
+    requestAnimationFrame(centerActiveThumbnail);
+  }
   updateAdminBadge();
 }
 
@@ -1667,6 +1815,7 @@ function resetEdition() {
   localStorage.removeItem(STORE_VOTES);
   localStorage.removeItem(STORE_WINNERS);
   localStorage.removeItem(STORE_EXTRA_FILMS);
+  localStorage.removeItem(STORE_LAST_KEY);
   localStorage.setItem(STORE_WIPED, "1");
   state.votes = {}; state.winners = {}; state.films = []; state.currentKey = null;
   renderPendingBox();
