@@ -225,6 +225,23 @@
   .rank-info { flex: 1; min-width: 0; }
   .rank-title { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rank-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  .rank-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .rank-sort-bar {
+    display: inline-flex; background: #F1F5F9; border: 1px solid var(--border);
+    border-radius: 10px; padding: 2px; gap: 2px;
+  }
+  .rank-sort-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+  }
+  .rank-sort-btn.active {
+    background: var(--primary); color: #fff;
+  }
+
   .tie-badge { background: #FEF3C7; color: #92400E; font-size: 9.5px; font-weight: 800; padding: 2px 5px; border-radius: 5px; margin-left: 4px; }
 
   .winner-btn { border: 1px solid var(--border); background: #F8FAFC; color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -495,7 +512,7 @@
 <script>
 const MAX_FILMS = 60;
 const MIN_QUOTA_PER_SECTION = 3;
-const EMBEDDED_FILMS = [{"platform":"Festhome","reg_num":"855","title":"When The Tiger Roars","section":"OFICIAL · NO FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1Gz3h3ieltSNaV23fuLwKUJT6AN0nTS2t&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"China","proposta":"Dins dels 60","score_10":10,"premis":13},{"platform":"Movibeta","reg_num":"106","title":"Furia","section":"OFICIAL · FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1uMQod1eqw4ZOCIXRZJRw_rRhD8h2Y_1-&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"also_in":"Festhome #277"},{"platform":"Movibeta","reg_num":"164","title":"Lección de arte","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1y-HxltKMYz3yVerl6Tr35TuhI43Xf2bd&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"187","title":"La última canción","section":"OFICIAL · FICCIÓ","duration":24,"poster":"https://drive.google.com/thumbnail?id=1B3dLGjLfAjKMHkfI_I_E6V3NFMSIxCCP&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"257","title":"Cine Doré","section":"OFICIAL · NO FICCIÓ","duration":24,"poster":"https://drive.google.com/thumbnail?id=1mRR6yn0lYhmOdzWs2nDsQsI_YyOQUBL7&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"also_in":"Festhome #1016"},{"platform":"Movibeta","reg_num":"281","title":"La cuidadora","section":"OFICIAL · NO FICCIÓ","duration":23,"poster":"https://drive.google.com/thumbnail?id=1eHug-Koxx36ZI9Zgf2GeZZ55i09BKkGI&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0},{"platform":"Festhome","reg_num":"214","title":"Gizaki","section":"OFICIAL · ANIMACIÓ","duration":10,"poster":"https://drive.google.com/thumbnail?id=1SciJiqMobB5t9K92eOND_7Zm41dQhp9Z&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":10,"premis":0},{"platform":"Festhome","reg_num":"927","title":"El Fantasma de la Quinta","section":"OFICIAL · ANIMACIÓ","duration":17,"poster":"https://drive.google.com/thumbnail?id=1yq-y252qUR9oxgwrXF4Jso81CGwp0mTt&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"188","title":"Antes de las seis","section":"OFICIAL · FICCIÓ","duration":17,"poster":"https://drive.google.com/thumbnail?id=1HUplyZH7DbCLW0riN1q1nPtsz6LiJppK&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"253","title":"Oct 11","section":"OFICIAL · FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1eg9WMFWxaKa4dBh7Ugcwc6Tzu8hDGI5R&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Iran","proposta":"","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"280","title":"Mamá Quero ser Libre","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1GW46flEOv4MWg113NWbNTXWGBLCfpYcr&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"58","title":"The Predestined Pact","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1TjQ4mko4WtWP2umTvpQ8kiheCvWpJgAR&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Iran","proposta":"","score_10":10,"premis":0},{"platform":"Movibeta","reg_num":"91","title":"Podrías ser tú","section":"OFICIAL · FICCIÓ","duration":14,"poster":"https://drive.google.com/thumbnail?id=1WjR9zrFIB-gBnwE3Wh8y5ufSucKkIO3w&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0},{"platform":"Festhome","reg_num":"585","title":"Todos los nombres empiezan con M","section":"OFICIAL · FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1mQgYSjjA1DS5RM0YtLsaKKV48y7jXzEl&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Argentina","proposta":"Dins dels 60","score_10":9,"premis":23},{"platform":"Festhome","reg_num":"677","title":"16 plantas /  1 ascensor","section":"OFICIAL · FICCIÓ","duration":9,"poster":"https://drive.google.com/thumbnail?id=1vq8jzh4xQTaU8yVWZljdMvfXIkVZakaU&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":19},{"platform":"Festhome","reg_num":"396","title":"Chicken Jazz","section":"OFICIAL · FICCIÓ","duration":21,"poster":"https://drive.google.com/thumbnail?id=1oklNwU1u6Q6wB_yQvEV_Gwy0VzyAWJJy&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":11},{"platform":"Festhome","reg_num":"56","title":"La Cámara","section":"OFICIAL · NO FICCIÓ","duration":11,"poster":"https://drive.google.com/thumbnail?id=1t_Q7gOXy_x5ZSS8jAUlZnrxTicyFheTa&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":11},{"platform":"Festhome","reg_num":"96","title":"Tiempo al tiempo","section":"AMATEUR · FICCIÓ","duration":11,"poster":"https://drive.google.com/thumbnail?id=1eKFbhKo7fclxkdiL2wsWP4bzmf7F8fsd&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":9},{"platform":"Festhome","reg_num":"382","title":"O Véu","section":"OFICIAL · FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1QXDA80MlmXBp8xuufOV-OTbinBy7GCSl&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Brasil","proposta":"Dins dels 60","score_10":9,"premis":8},{"platform":"Festhome","reg_num":"80","title":"Quinto Primera","section":"OFICIAL · NO FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1xevQsc0qjTB7ljDxAaOTy4OLGQodXJiY&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":8},{"platform":"Festhome","reg_num":"519","title":"Profitable place","section":"OFICIAL · ANIMACIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=1pQP2sfrYqV1doiuYrd0oWMU-sV5GE7ql&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Bielorrusia","proposta":"Dins dels 60","score_10":9,"premis":8},{"platform":"Festhome","reg_num":"569","title":"Una mujer que conocí llamada Yudita","section":"OFICIAL · NO FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1yQC_DS07wcNKfLYSc-sR0kq2fuMBLUoq&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":5},{"platform":"Festhome","reg_num":"10","title":"Inmaculada","section":"OFICIAL · FICCIÓ","duration":12,"poster":"https://drive.google.com/thumbnail?id=1Zb1UZQ4JRGt2cW9ZWEi_9J3VXycH-I5o&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":4},{"platform":"Festhome","reg_num":"887","title":"Talk Me","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1LdZoX3tR9wZRiwWsh9nXGuvHWzCADr0u&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)","Millor Curtmetratge en Català"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":4},{"platform":"Festhome","reg_num":"118","title":"Las croquetas de la Juani","section":"OFICIAL · FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1uyHl0q_WXiUKHXOcNR1kG0ChzDcxwT2t&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":4},{"platform":"Festhome","reg_num":"237","title":"Sardiñas","section":"AMATEUR · FICCIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=12CcshDrDQRmNOKXBna9E8BuDCFQW_84i&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":3},{"platform":"Movibeta","reg_num":"137","title":"ROSQUILLAS","section":"AMATEUR · FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1ffJ3nx9GRwF-v71Xf1_NoBhdwnCmsEeh&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"138","title":"HOLY SUNDAYS DIY","section":"AMATEUR · NO FICCIÓ","duration":14,"poster":"https://drive.google.com/thumbnail?id=1-iBHTDuxiMXI_ZBO51QN7y1NtaUeZH55&sz=w600","awards":["Millor Curtmetratge de No Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"6","title":"El pueblo de los melones","section":"AMATEUR · NO FICCIÓ","duration":24,"poster":"https://drive.google.com/thumbnail?id=1yRi-P-mp_Z0ZGzhaHhtkHwH0uT5O4LPq&sz=w600","awards":["Millor Curtmetratge de No Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"124","title":"Aion","section":"OFICIAL · ANIMACIÓ","duration":6,"poster":"https://drive.google.com/thumbnail?id=1kQfz6nSjW1wEaCAK2XiVp7VsOzkNS6Zf&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Iran","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"139","title":"PRECIPICIO","section":"OFICIAL · ANIMACIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=1npnsngGrpNmCrB1zYYAQSK2yLqWhM4bl&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"162","title":"SI ME HUBIERAS VISTO ANTES","section":"AMATEUR · FICCIÓ","duration":14,"poster":"https://drive.google.com/thumbnail?id=1RKMYWA-Ozjp38xdoW6oQKL21S_Ubw3G2&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"181","title":"Safo [Subt. Español]","section":"OFICIAL · ANIMACIÓ","duration":12,"poster":"https://drive.google.com/thumbnail?id=1yxFef3zLCwfJC-gmud4V23aSs3PQz2ju&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Brazil","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"238","title":"EL LUJO DE PONERNOS TRISTES","section":"AMATEUR · FICCIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=19Xziz8SCM0tTFTtA2g47P2OY08b4ooWK&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"239","title":"Empatía","section":"OFICIAL · ANIMACIÓ","duration":9,"poster":"https://drive.google.com/thumbnail?id=1CJrw18wOWWFwxFnAX_tRXqGB5qq7x4Sj&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"248","title":"A piece of cake","section":"AMATEUR · FICCIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=1wESADK-iRZzLeVDt2umng_wfOrVanttb&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"also_in":"Festhome #861"},{"platform":"Movibeta","reg_num":"42","title":"False Note","section":"OFICIAL · ANIMACIÓ","duration":9,"poster":"https://drive.google.com/thumbnail?id=1JVCNYKS1YjBWfK1dQIf9heAbTSaSnXbS&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Iran","proposta":"","score_10":9,"premis":0},{"platform":"Click for Festivals","reg_num":"CF-56","title":"Janete","section":"OFICIAL · FICCIÓ","duration":14,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Brasil","proposta":"","score_10":9,"premis":16},{"platform":"Click for Festivals","reg_num":"CF-19","title":"&#1053;&#1077;&#1084;&#1080; &#1060;&#1080;&#1083;&#1084;&#1086;&#1074;&#1080;","section":"OFICIAL · ANIMACIÓ","duration":16,"poster":"","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Macedonia del Norte, Rumania","proposta":"","score_10":9,"premis":14},{"platform":"Click for Festivals","reg_num":"CF-01","title":"Retazos de un latido","section":"OFICIAL · NO FICCIÓ","duration":19,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":10},{"platform":"Click for Festivals","reg_num":"CF-07","title":"Le prime volte","section":"OFICIAL · NO FICCIÓ","duration":16,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España, Italia","proposta":"","score_10":9,"premis":5},{"platform":"Click for Festivals","reg_num":"CF-63","title":"Tar","section":"OFICIAL · ANIMACIÓ","duration":5,"poster":"","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Irán","proposta":"","score_10":9,"premis":4},{"platform":"Click for Festivals","reg_num":"CF-02","title":"Hasta que Dios quiera","section":"OFICIAL · FICCIÓ","duration":13,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":3},{"platform":"Click for Festivals","reg_num":"CF-03","title":"El Intruso","section":"OFICIAL · FICCIÓ","duration":19,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":2},{"platform":"Click for Festivals","reg_num":"CF-11","title":"Pluvia","section":"OFICIAL · FICCIÓ","duration":10,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":2},{"platform":"Click for Festivals","reg_num":"CF-30","title":"Centro","section":"OFICIAL · NO FICCIÓ","duration":2,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":2},{"platform":"Click for Festivals","reg_num":"CF-08","title":"WEST COAST CITIES' SOUNDTRACK","section":"OFICIAL · NO FICCIÓ","duration":23,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)","Millor Curtmetratge en Català"],"country":"España","proposta":"","score_10":9,"premis":1},{"platform":"Click for Festivals","reg_num":"CF-10","title":"Genesis","section":"OFICIAL · ANIMACIÓ","duration":2,"poster":"","awards":["Millor Curtmetratge d'Animació (Oficial)","Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":1,"also_in":"Festhome #657"},{"platform":"Click for Festivals","reg_num":"CF-14","title":"Estrellas en el firmamento","section":"OFICIAL · FICCIÓ","duration":8,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":1},{"platform":"Click for Festivals","reg_num":"CF-15","title":"DURCHDRUNGEN","section":"OFICIAL · FICCIÓ","duration":6,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Alemania","proposta":"","score_10":9,"premis":1},{"platform":"Movibeta","reg_num":"100","title":"Teatro de sombras - castellano","section":"OFICIAL · FICCIÓ","duration":20,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"114","title":"A night in Tehran","section":"OFICIAL · FICCIÓ","duration":25,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Iran","proposta":"","score_10":9,"premis":0},{"platform":"Movibeta","reg_num":"133","title":"LOS PÁJAROS","section":"OFICIAL · FICCIÓ","duration":10,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)","Millor Curtmetratge de No Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"also_in":"Festhome #403"},{"platform":"Movibeta","reg_num":"216","title":"Harvey & Maude","section":"AMATEUR · ANIMACIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=1lVo_gi6YeJfx0KJ5VEx8RpQ0FxU6ITFr&sz=w600","awards":["Millor Curtmetratge d'Animació (Amateur)"],"country":"Spain","proposta":"","score_10":8,"premis":0},{"platform":"Movibeta","reg_num":"63","title":"Bloody","section":"AMATEUR · ANIMACIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=1sYBMwy64Jn6mbRsBuvbvpz2O2K9JbvxC&sz=w600","awards":["Millor Curtmetratge d'Animació (Amateur)"],"country":"Spain","proposta":"","score_10":8,"premis":0},{"platform":"Festhome","reg_num":"102","title":"Escudo","section":"AMATEUR · NO FICCIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=12xRIl3-Frqwj10M6JUEWOhSYqBbF43hO&sz=w600","awards":["Millor Curtmetratge de No Ficció (Amateur)","Escoles"],"country":"Brasil","proposta":"","score_10":7,"premis":3,"quota_reserved":true},{"platform":"Festhome","reg_num":"907","title":"La Máscara","section":"TORRETES JOVE","duration":19,"poster":"https://drive.google.com/thumbnail?id=1C66v68ttjaXAlQ6Zw3ruuASMyjZe1qYn&sz=w600","awards":["Premi Torretes Jove","Escoles"],"country":"España","proposta":"","score_10":7,"premis":2,"quota_reserved":true},{"platform":"Festhome","reg_num":"560","title":"Chatbots: primeras citas entre IAs","section":"AMATEUR · ANIMACIÓ","duration":10,"poster":"https://drive.google.com/thumbnail?id=1KOnURvYDD1lPlLu3qwVJSwaMMv4gvafm&sz=w600","awards":["Millor Curtmetratge d'Animació (Amateur)"],"country":"España","proposta":"","score_10":7,"premis":0,"quota_reserved":true},{"platform":"Festhome","reg_num":"156","title":"Todo bien","section":"TORRETES JOVE","duration":6,"poster":"https://drive.google.com/thumbnail?id=1PmAvE5mKS6OimycsO1FDoMHdgsdNZ25H&sz=w600","awards":["Premi Torretes Jove","Escoles"],"country":"España","proposta":"","score_10":7,"premis":0,"quota_reserved":true},{"platform":"Festhome","reg_num":"478","title":"Després","section":"TORRETES JOVE","duration":3,"poster":"https://drive.google.com/thumbnail?id=1AkVqBQp2O1JP58Ah_fZu_-GbOWVjKsg4&sz=w600","awards":["Premi Torretes Jove","Millor Curtmetratge en Català"],"country":"España","proposta":"","score_10":7,"premis":0,"quota_reserved":true}];
+const EMBEDDED_FILMS = [{"platform":"Festhome","reg_num":"855","title":"When The Tiger Roars","section":"OFICIAL · NO FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1Gz3h3ieltSNaV23fuLwKUJT6AN0nTS2t&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"China","proposta":"Dins dels 60","score_10":10,"premis":13,"director":"Can-zhao Lam"},{"platform":"Movibeta","reg_num":"106","title":"Furia","section":"OFICIAL · FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1uMQod1eqw4ZOCIXRZJRw_rRhD8h2Y_1-&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"also_in":"Festhome #277","director":"Fran Moreno Blanco, Santi Pujol Amat"},{"platform":"Movibeta","reg_num":"164","title":"Lección de arte","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1y-HxltKMYz3yVerl6Tr35TuhI43Xf2bd&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"director":"Sergio Cánovas"},{"platform":"Movibeta","reg_num":"187","title":"La última canción","section":"OFICIAL · FICCIÓ","duration":24,"poster":"https://drive.google.com/thumbnail?id=1B3dLGjLfAjKMHkfI_I_E6V3NFMSIxCCP&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"director":"María Lorente-Becerra"},{"platform":"Movibeta","reg_num":"257","title":"Cine Doré","section":"OFICIAL · NO FICCIÓ","duration":24,"poster":"https://drive.google.com/thumbnail?id=1mRR6yn0lYhmOdzWs2nDsQsI_YyOQUBL7&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"also_in":"Festhome #1016","director":"Guillermo Logar"},{"platform":"Movibeta","reg_num":"281","title":"La cuidadora","section":"OFICIAL · NO FICCIÓ","duration":23,"poster":"https://drive.google.com/thumbnail?id=1eHug-Koxx36ZI9Zgf2GeZZ55i09BKkGI&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"director":"Lucía Muñoz Lucena"},{"platform":"Festhome","reg_num":"214","title":"Gizaki","section":"OFICIAL · ANIMACIÓ","duration":10,"poster":"https://drive.google.com/thumbnail?id=1SciJiqMobB5t9K92eOND_7Zm41dQhp9Z&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":10,"premis":0,"director":"Xanti Rodríguez"},{"platform":"Festhome","reg_num":"927","title":"El Fantasma de la Quinta","section":"OFICIAL · ANIMACIÓ","duration":17,"poster":"https://drive.google.com/thumbnail?id=1yq-y252qUR9oxgwrXF4Jso81CGwp0mTt&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":10,"premis":0,"director":"James A. Castillo"},{"platform":"Movibeta","reg_num":"188","title":"Antes de las seis","section":"OFICIAL · FICCIÓ","duration":17,"poster":"https://drive.google.com/thumbnail?id=1HUplyZH7DbCLW0riN1q1nPtsz6LiJppK&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"director":"Kike Maíllo, Aline López, Gemma Morcillo"},{"platform":"Movibeta","reg_num":"253","title":"Oct 11","section":"OFICIAL · FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1eg9WMFWxaKa4dBh7Ugcwc6Tzu8hDGI5R&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Iran","proposta":"","score_10":10,"premis":0,"director":"Payam Hanafi"},{"platform":"Movibeta","reg_num":"280","title":"Mamá Quero ser Libre","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1GW46flEOv4MWg113NWbNTXWGBLCfpYcr&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"director":"SALVA MONLEON BOLUDA"},{"platform":"Movibeta","reg_num":"58","title":"The Predestined Pact","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1TjQ4mko4WtWP2umTvpQ8kiheCvWpJgAR&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Iran","proposta":"","score_10":10,"premis":0,"director":"Ahmad Pourak"},{"platform":"Movibeta","reg_num":"91","title":"Podrías ser tú","section":"OFICIAL · FICCIÓ","duration":14,"poster":"https://drive.google.com/thumbnail?id=1WjR9zrFIB-gBnwE3Wh8y5ufSucKkIO3w&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":10,"premis":0,"director":"Paloma Samper Belda"},{"platform":"Festhome","reg_num":"585","title":"Todos los nombres empiezan con M","section":"OFICIAL · FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1mQgYSjjA1DS5RM0YtLsaKKV48y7jXzEl&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Argentina","proposta":"Dins dels 60","score_10":9,"premis":23,"director":"Carla Scolari"},{"platform":"Festhome","reg_num":"677","title":"16 plantas /  1 ascensor","section":"OFICIAL · FICCIÓ","duration":9,"poster":"https://drive.google.com/thumbnail?id=1vq8jzh4xQTaU8yVWZljdMvfXIkVZakaU&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":19,"director":"Javier Gómez Bello"},{"platform":"Festhome","reg_num":"396","title":"Chicken Jazz","section":"OFICIAL · FICCIÓ","duration":21,"poster":"https://drive.google.com/thumbnail?id=1oklNwU1u6Q6wB_yQvEV_Gwy0VzyAWJJy&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":11,"director":"Imanol Ruiz de Lara"},{"platform":"Festhome","reg_num":"56","title":"La Cámara","section":"OFICIAL · NO FICCIÓ","duration":11,"poster":"https://drive.google.com/thumbnail?id=1t_Q7gOXy_x5ZSS8jAUlZnrxTicyFheTa&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":11,"director":"Carlos Clavijo Cobos"},{"platform":"Festhome","reg_num":"96","title":"Tiempo al tiempo","section":"AMATEUR · FICCIÓ","duration":11,"poster":"https://drive.google.com/thumbnail?id=1eKFbhKo7fclxkdiL2wsWP4bzmf7F8fsd&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":9,"director":"Andrés López"},{"platform":"Festhome","reg_num":"382","title":"O Véu","section":"OFICIAL · FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1QXDA80MlmXBp8xuufOV-OTbinBy7GCSl&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Brasil","proposta":"Dins dels 60","score_10":9,"premis":8,"director":"Gabriel Motta"},{"platform":"Festhome","reg_num":"80","title":"Quinto Primera","section":"OFICIAL · NO FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1xevQsc0qjTB7ljDxAaOTy4OLGQodXJiY&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":8,"director":"Fran Menchón"},{"platform":"Festhome","reg_num":"519","title":"Profitable place","section":"OFICIAL · ANIMACIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=1pQP2sfrYqV1doiuYrd0oWMU-sV5GE7ql&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Bielorrusia","proposta":"Dins dels 60","score_10":9,"premis":8,"director":"Alex Maximov"},{"platform":"Festhome","reg_num":"569","title":"Una mujer que conocí llamada Yudita","section":"OFICIAL · NO FICCIÓ","duration":19,"poster":"https://drive.google.com/thumbnail?id=1yQC_DS07wcNKfLYSc-sR0kq2fuMBLUoq&sz=w600","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":5,"director":"Rodrigo Agüeria"},{"platform":"Festhome","reg_num":"10","title":"Inmaculada","section":"OFICIAL · FICCIÓ","duration":12,"poster":"https://drive.google.com/thumbnail?id=1Zb1UZQ4JRGt2cW9ZWEi_9J3VXycH-I5o&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":4,"director":"Jesús ´Cardiel"},{"platform":"Festhome","reg_num":"887","title":"Talk Me","section":"OFICIAL · FICCIÓ","duration":20,"poster":"https://drive.google.com/thumbnail?id=1LdZoX3tR9wZRiwWsh9nXGuvHWzCADr0u&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)","Millor Curtmetratge en Català"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":4,"director":"Joecar Hanna"},{"platform":"Festhome","reg_num":"118","title":"Las croquetas de la Juani","section":"OFICIAL · FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1uyHl0q_WXiUKHXOcNR1kG0ChzDcxwT2t&sz=w600","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":4,"director":"José A. Gutiérrez Moreno"},{"platform":"Festhome","reg_num":"237","title":"Sardiñas","section":"AMATEUR · FICCIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=12CcshDrDQRmNOKXBna9E8BuDCFQW_84i&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"España","proposta":"Dins dels 60","score_10":9,"premis":3,"director":"André Parra"},{"platform":"Movibeta","reg_num":"137","title":"ROSQUILLAS","section":"AMATEUR · FICCIÓ","duration":15,"poster":"https://drive.google.com/thumbnail?id=1ffJ3nx9GRwF-v71Xf1_NoBhdwnCmsEeh&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"José Miguel Santacreu Cortés"},{"platform":"Movibeta","reg_num":"138","title":"HOLY SUNDAYS DIY","section":"AMATEUR · NO FICCIÓ","duration":14,"poster":"https://drive.google.com/thumbnail?id=1-iBHTDuxiMXI_ZBO51QN7y1NtaUeZH55&sz=w600","awards":["Millor Curtmetratge de No Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"Víctor Álvarez Santiago"},{"platform":"Movibeta","reg_num":"6","title":"El pueblo de los melones","section":"AMATEUR · NO FICCIÓ","duration":24,"poster":"https://drive.google.com/thumbnail?id=1yRi-P-mp_Z0ZGzhaHhtkHwH0uT5O4LPq&sz=w600","awards":["Millor Curtmetratge de No Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"Jesús Causapé"},{"platform":"Movibeta","reg_num":"124","title":"Aion","section":"OFICIAL · ANIMACIÓ","duration":6,"poster":"https://drive.google.com/thumbnail?id=1kQfz6nSjW1wEaCAK2XiVp7VsOzkNS6Zf&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Iran","proposta":"","score_10":9,"premis":0,"director":"Payam Shokouhirad"},{"platform":"Movibeta","reg_num":"139","title":"PRECIPICIO","section":"OFICIAL · ANIMACIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=1npnsngGrpNmCrB1zYYAQSK2yLqWhM4bl&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"Raúl Díez, Daniel Díez"},{"platform":"Movibeta","reg_num":"162","title":"SI ME HUBIERAS VISTO ANTES","section":"AMATEUR · FICCIÓ","duration":14,"poster":"https://drive.google.com/thumbnail?id=1RKMYWA-Ozjp38xdoW6oQKL21S_Ubw3G2&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"JULIAN RODRIGUEZ ROBINSON"},{"platform":"Movibeta","reg_num":"181","title":"Safo [Subt. Español]","section":"OFICIAL · ANIMACIÓ","duration":12,"poster":"https://drive.google.com/thumbnail?id=1yxFef3zLCwfJC-gmud4V23aSs3PQz2ju&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Brazil","proposta":"","score_10":9,"premis":0,"director":"Rosana Urbes"},{"platform":"Movibeta","reg_num":"238","title":"EL LUJO DE PONERNOS TRISTES","section":"AMATEUR · FICCIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=19Xziz8SCM0tTFTtA2g47P2OY08b4ooWK&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"Nahuel Curti Grau"},{"platform":"Movibeta","reg_num":"239","title":"Empatía","section":"OFICIAL · ANIMACIÓ","duration":9,"poster":"https://drive.google.com/thumbnail?id=1CJrw18wOWWFwxFnAX_tRXqGB5qq7x4Sj&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"Aida Argüelles Molinuevo"},{"platform":"Movibeta","reg_num":"248","title":"A piece of cake","section":"AMATEUR · FICCIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=1wESADK-iRZzLeVDt2umng_wfOrVanttb&sz=w600","awards":["Millor Curtmetratge de Ficció (Amateur)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"also_in":"Festhome #861","director":"Ana Maestre Perdiguero"},{"platform":"Movibeta","reg_num":"42","title":"False Note","section":"OFICIAL · ANIMACIÓ","duration":9,"poster":"https://drive.google.com/thumbnail?id=1JVCNYKS1YjBWfK1dQIf9heAbTSaSnXbS&sz=w600","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Iran","proposta":"","score_10":9,"premis":0,"director":"Ramshir Goudarzi"},{"platform":"Click for Festivals","reg_num":"CF-56","title":"Janete","section":"OFICIAL · FICCIÓ","duration":14,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Brasil","proposta":"","score_10":9,"premis":16,"director":"Rebecca Cerqueira"},{"platform":"Click for Festivals","reg_num":"CF-19","title":"&#1053;&#1077;&#1084;&#1080; &#1060;&#1080;&#1083;&#1084;&#1086;&#1074;&#1080;","section":"OFICIAL · ANIMACIÓ","duration":16,"poster":"","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Macedonia del Norte, Rumania","proposta":"","score_10":9,"premis":14,"director":"Krste Gospodinovski"},{"platform":"Click for Festivals","reg_num":"CF-01","title":"Retazos de un latido","section":"OFICIAL · NO FICCIÓ","duration":19,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":10,"director":"Sadie Duarte"},{"platform":"Click for Festivals","reg_num":"CF-07","title":"Le prime volte","section":"OFICIAL · NO FICCIÓ","duration":16,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España, Italia","proposta":"","score_10":9,"premis":5,"director":"Giulia Cosentino, Perla Sardella"},{"platform":"Click for Festivals","reg_num":"CF-63","title":"Tar","section":"OFICIAL · ANIMACIÓ","duration":5,"poster":"","awards":["Millor Curtmetratge d'Animació (Oficial)"],"country":"Irán","proposta":"","score_10":9,"premis":4,"director":"Fariba Farzanfar, Kaveh Sistani"},{"platform":"Click for Festivals","reg_num":"CF-02","title":"Hasta que Dios quiera","section":"OFICIAL · FICCIÓ","duration":13,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":3,"director":"David Fernández Pastor"},{"platform":"Click for Festivals","reg_num":"CF-03","title":"El Intruso","section":"OFICIAL · FICCIÓ","duration":19,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":2,"director":"Alfonso Moya De La Rubia"},{"platform":"Click for Festivals","reg_num":"CF-11","title":"Pluvia","section":"OFICIAL · FICCIÓ","duration":10,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":2,"director":"Iñigo Floristán Irisarri"},{"platform":"Click for Festivals","reg_num":"CF-30","title":"Centro","section":"OFICIAL · NO FICCIÓ","duration":2,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":2,"director":"Carlos Alberto Mejías Alonso"},{"platform":"Click for Festivals","reg_num":"CF-08","title":"WEST COAST CITIES' SOUNDTRACK","section":"OFICIAL · NO FICCIÓ","duration":23,"poster":"","awards":["Millor Curtmetratge de No Ficció (Oficial)","Millor Curtmetratge en Català"],"country":"España","proposta":"","score_10":9,"premis":1,"director":"Josep Rota Paris"},{"platform":"Click for Festivals","reg_num":"CF-10","title":"Genesis","section":"OFICIAL · ANIMACIÓ","duration":2,"poster":"","awards":["Millor Curtmetratge d'Animació (Oficial)","Millor Curtmetratge de No Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":1,"also_in":"Festhome #657","director":"Jesus Suarez, Olalla Ferga"},{"platform":"Click for Festivals","reg_num":"CF-14","title":"Estrellas en el firmamento","section":"OFICIAL · FICCIÓ","duration":8,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"España","proposta":"","score_10":9,"premis":1,"director":"Lovisa Nini"},{"platform":"Click for Festivals","reg_num":"CF-15","title":"DURCHDRUNGEN","section":"OFICIAL · FICCIÓ","duration":6,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Alemania","proposta":"","score_10":9,"premis":1,"director":"Dave Lojek"},{"platform":"Movibeta","reg_num":"100","title":"Teatro de sombras - castellano","section":"OFICIAL · FICCIÓ","duration":20,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"director":"David Salgado Marcote"},{"platform":"Movibeta","reg_num":"114","title":"A night in Tehran","section":"OFICIAL · FICCIÓ","duration":25,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)"],"country":"Iran","proposta":"","score_10":9,"premis":0,"director":"Mohammadreza Khandani"},{"platform":"Movibeta","reg_num":"133","title":"LOS PÁJAROS","section":"OFICIAL · FICCIÓ","duration":10,"poster":"","awards":["Millor Curtmetratge de Ficció (Oficial)","Millor Curtmetratge de No Ficció (Oficial)"],"country":"Spain","proposta":"","score_10":9,"premis":0,"also_in":"Festhome #403","director":"FRAN EXPÓSITO"},{"platform":"Movibeta","reg_num":"216","title":"Harvey & Maude","section":"AMATEUR · ANIMACIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=1lVo_gi6YeJfx0KJ5VEx8RpQ0FxU6ITFr&sz=w600","awards":["Millor Curtmetratge d'Animació (Amateur)"],"country":"Spain","proposta":"","score_10":8,"premis":0,"director":"Álex Mineralex"},{"platform":"Movibeta","reg_num":"63","title":"Bloody","section":"AMATEUR · ANIMACIÓ","duration":5,"poster":"https://drive.google.com/thumbnail?id=1sYBMwy64Jn6mbRsBuvbvpz2O2K9JbvxC&sz=w600","awards":["Millor Curtmetratge d'Animació (Amateur)"],"country":"Spain","proposta":"","score_10":8,"premis":0,"director":"Sara Carramiñana Pellejero"},{"platform":"Festhome","reg_num":"102","title":"Escudo","section":"AMATEUR · NO FICCIÓ","duration":8,"poster":"https://drive.google.com/thumbnail?id=12xRIl3-Frqwj10M6JUEWOhSYqBbF43hO&sz=w600","awards":["Millor Curtmetratge de No Ficció (Amateur)","Escoles"],"country":"Brasil","proposta":"","score_10":7,"premis":3,"quota_reserved":true,"director":"Cauê Santiago, Andrey Haag"},{"platform":"Festhome","reg_num":"907","title":"La Máscara","section":"TORRETES JOVE","duration":19,"poster":"https://drive.google.com/thumbnail?id=1C66v68ttjaXAlQ6Zw3ruuASMyjZe1qYn&sz=w600","awards":["Premi Torretes Jove","Escoles"],"country":"España","proposta":"","score_10":7,"premis":2,"quota_reserved":true,"director":"Barbara Martinez Alonso"},{"platform":"Festhome","reg_num":"560","title":"Chatbots: primeras citas entre IAs","section":"AMATEUR · ANIMACIÓ","duration":10,"poster":"https://drive.google.com/thumbnail?id=1KOnURvYDD1lPlLu3qwVJSwaMMv4gvafm&sz=w600","awards":["Millor Curtmetratge d'Animació (Amateur)"],"country":"España","proposta":"","score_10":7,"premis":0,"quota_reserved":true,"director":"Sergio Skidanov Muñoz, Dayana León Rodríguez"},{"platform":"Festhome","reg_num":"156","title":"Todo bien","section":"TORRETES JOVE","duration":6,"poster":"https://drive.google.com/thumbnail?id=1PmAvE5mKS6OimycsO1FDoMHdgsdNZ25H&sz=w600","awards":["Premi Torretes Jove","Escoles"],"country":"España","proposta":"","score_10":7,"premis":0,"quota_reserved":true,"director":"La Clique, Jean-François Drimaracci"},{"platform":"Festhome","reg_num":"478","title":"Després","section":"TORRETES JOVE","duration":3,"poster":"https://drive.google.com/thumbnail?id=1AkVqBQp2O1JP58Ah_fZu_-GbOWVjKsg4&sz=w600","awards":["Premi Torretes Jove","Millor Curtmetratge en Català"],"country":"España","proposta":"","score_10":7,"premis":0,"quota_reserved":true,"director":"Aina Maroto"}];
 
 const SECTIONS = [
   "OFICIAL · FICCIÓ",
@@ -523,6 +540,7 @@ let state = {
   tab: "votar",
   section: "TOTS",
   platform: "TOTES",
+  rankSort: "score",
   currentKey: null,
   votes: {},
   winners: {},
@@ -1172,23 +1190,41 @@ function renderSeccions() {
 
 function renderRanquing() {
   document.getElementById("bottomNav").style.display = "none";
-  const list = getFilteredFilms()
-    .map(f => ({ film: f, v: getVote(filmKey(f)) }))
-    .filter(x => x.v.stars > 0 || x.v.finalist)
-    .sort((a, b) => (b.v.finalist - a.v.finalist) || (b.v.stars - a.v.stars) || (b.film.score_10 - a.film.score_10));
+  const allFiltered = getFilteredFilms().map(f => ({ film: f, v: getVote(filmKey(f)) }));
+  const isAlpha = state.rankSort === "alpha";
+
+  const list = isAlpha
+    ? [...allFiltered].sort((a, b) => a.film.title.localeCompare(b.film.title, "ca", { sensitivity: "base" }))
+    : allFiltered
+        .filter(x => x.v.stars > 0 || x.v.finalist)
+        .sort((a, b) => {
+          const wa = getFilmWonAward(filmKey(a.film)) ? 1 : 0;
+          const wb = getFilmWonAward(filmKey(b.film)) ? 1 : 0;
+          return (wb - wa) || (b.v.finalist - a.v.finalist) || (b.v.stars - a.v.stars) || (b.film.score_10 - a.film.score_10);
+        });
 
   const scoreFreq = {};
-  list.forEach(x => { if (x.v.stars > 0) scoreFreq[x.v.stars] = (scoreFreq[x.v.stars] || 0) + 1; });
+  if (!isAlpha) {
+    list.forEach(x => { if (x.v.stars > 0) scoreFreq[x.v.stars] = (scoreFreq[x.v.stars] || 0) + 1; });
+  }
 
   return `
     ${renderFilterBar()}
     <div class="card">
-      <div style="font-size:14.5px;font-weight:800;margin-bottom:8px;">📊 Rànquing (${list.length} votats)</div>
-      ${!list.length ? `<p style="color:var(--muted);font-size:13px;">Encara no has puntuat cap curt.</p>` :
+      <div class="rank-head">
+        <div style="font-size:14.5px;font-weight:800;">
+          ${isAlpha ? `🔤 Llista A–Z (${list.length} curts)` : `📊 Rànquing (${list.length} votats)`}
+        </div>
+        <div class="rank-sort-bar">
+          <button class="rank-sort-btn ${!isAlpha ? 'active' : ''}" onclick="state.rankSort='score';render()">★ Puntuació</button>
+          <button class="rank-sort-btn ${isAlpha ? 'active' : ''}" onclick="state.rankSort='alpha';render()">A–Z Alfabètic</button>
+        </div>
+      </div>
+      ${!list.length ? `<p style="color:var(--muted);font-size:13px;">Encara no has puntuat cap curt. Pots prémer <strong>A–Z Alfabètic</strong> per veure tota la llista.</p>` :
         list.map((x, i) => {
           const k = filmKey(x.film);
           const pc = platformClass(x.film.platform);
-          const isTie = x.v.stars > 0 && scoreFreq[x.v.stars] > 1;
+          const isTie = !isAlpha && x.v.stars > 0 && scoreFreq[x.v.stars] > 1;
           const wonAw = getFilmWonAward(k);
           const rowCls = wonAw ? "is-winner" : (x.v.finalist ? "is-finalist" : "");
           return `
@@ -1269,66 +1305,101 @@ function toggleWinner(awardName, key) {
 
 function renderPremis() {
   document.getElementById("bottomNav").style.display = "none";
-  const awardSet = new Set();
-  state.films.forEach(f => (f.awards || [f.section]).forEach(a => awardSet.add(a)));
-  const awards = Array.from(awardSet);
+
+  const groups = [
+    {
+      title: "Secció Oficial",
+      awards: [
+        { sec: "OFICIAL · FICCIÓ", aw: awardForSec("OFICIAL · FICCIÓ") },
+        { sec: "OFICIAL · NO FICCIÓ", aw: awardForSec("OFICIAL · NO FICCIÓ") },
+        { sec: "OFICIAL · ANIMACIÓ", aw: awardForSec("OFICIAL · ANIMACIÓ") }
+      ]
+    },
+    {
+      title: "Secció Amateur",
+      awards: [
+        { sec: "AMATEUR · FICCIÓ", aw: awardForSec("AMATEUR · FICCIÓ") },
+        { sec: "AMATEUR · NO FICCIÓ", aw: awardForSec("AMATEUR · NO FICCIÓ") },
+        { sec: "AMATEUR · ANIMACIÓ", aw: awardForSec("AMATEUR · ANIMACIÓ") }
+      ]
+    },
+    {
+      title: "Torretes Jove",
+      awards: [
+        { sec: "TORRETES JOVE", aw: awardForSec("TORRETES JOVE") }
+      ]
+    },
+    {
+      title: "Seccions Especials i Premis Transversals",
+      awards: SPECIAL_SECTIONS.map(sp => ({ sec: sp.label, aw: sp.award }))
+    }
+  ];
+
+  function renderAwardCard(item) {
+    const aw = item.aw;
+    const candidates = state.films
+      .filter(f => (f.awards || [f.section]).includes(aw))
+      .map(f => ({ film: f, v: getVote(filmKey(f)) }))
+      .filter(x => x.v.finalist || x.v.stars >= 4)
+      .sort((a, b) => (b.v.finalist - a.v.finalist) || (b.v.stars - a.v.stars))
+      .slice(0, 6);
+    const winnerKey = state.winners[aw] || "";
+    const finCount = countFinalistsForAward(aw);
+    return `
+      <div class="card">
+        <div class="award-banner ${winnerKey ? 'has-winner' : ''}" style="margin-bottom:8px;">
+          <div>
+            <div class="award-title">${winnerKey ? '🥇' : '🏆'} ${esc(aw)}</div>
+            <div class="award-sub">${esc(item.sec)} · ${finCount}/3 finalistes</div>
+          </div>
+          <div class="award-count">${winnerKey ? 'GUANYADOR ✓' : 'Pendent'}</div>
+        </div>
+        ${!candidates.length ? `<div style="font-size:12px;color:var(--muted);">Proposa finalistes o puntua curts (4–5 ★) a <strong>Votar</strong>.</div>` :
+          candidates.map(x => {
+            const k = filmKey(x.film);
+            const isW = winnerKey === k;
+            const pc = platformClass(x.film.platform);
+            const rowCls = isW ? "is-winner" : (x.v.finalist ? "is-finalist" : "");
+            return `
+              <div class="rank-row ${rowCls}">
+                <div class="rank-thumb" onclick="jumpToFilm('${esc(k)}')">${posterHtml(x.film, true)}</div>
+                <div class="rank-info" onclick="jumpToFilm('${esc(k)}')">
+                  <div class="rank-title">${esc(x.film.title)}</div>
+                  <div class="rank-sub" style="color:var(--ink);margin:2px 0;">
+                    ${x.film.director ? `🎬 ${esc(x.film.director)}` : ''}${x.film.director && x.film.country ? ' · ' : ''}${x.film.country ? `🌍 ${esc(x.film.country)}` : ''}
+                  </div>
+                  <div class="rank-sub">
+                    <span class="badge badge-${pc}" style="padding:2px 6px;font-size:9.5px;">${esc(x.film.platform)} #${esc(x.film.reg_num)}</span>
+                    ${x.v.stars ? ' ★' + x.v.stars : ''} ${x.v.finalist ? '· Fin.' : ''}
+                    ${(() => { const ow = getFilmWonAward(k, aw); return ow ? `<span class="tie-badge">🥇 Ja té: ${esc(ow)}</span>` : ''; })()}
+                  </div>
+                </div>
+                <button class="winner-btn ${isW ? 'won' : ''}" onclick="toggleWinner('${esc(aw).replace(/'/g,"\\'")}', '${esc(k)}')">
+                  ${isW ? '🥇 GUANYADOR' : 'Triar'}
+                </button>
+              </div>
+            `;
+          }).join("")
+        }
+      </div>
+    `;
+  }
 
   return `
     <div class="card no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
       <div>
         <div style="font-size:14.5px;font-weight:800;">🏆 Finalistes i Guanyadors</div>
-        <div style="font-size:11.5px;color:var(--muted);">Tria el guanyador de cada premi</div>
+        <div style="font-size:11.5px;color:var(--muted);">Ordenat per seccions · Tria el guanyador</div>
       </div>
       <div style="display:flex;gap:5px;">
         <button class="winner-btn" style="background:var(--festhome);color:#fff;border:none;" onclick="exportExcelVotes()">📥 Excel</button>
         <button class="winner-btn" onclick="window.print()">🖨️ PDF</button>
       </div>
     </div>
-    ${awards.map(aw => {
-      const candidates = state.films
-        .filter(f => (f.awards || [f.section]).includes(aw))
-        .map(f => ({ film: f, v: getVote(filmKey(f)) }))
-        .filter(x => x.v.finalist || x.v.stars >= 4)
-        .sort((a, b) => (b.v.finalist - a.v.finalist) || (b.v.stars - a.v.stars))
-        .slice(0, 6);
-      const winnerKey = state.winners[aw] || "";
-      const finCount = countFinalistsForAward(aw);
-      return `
-        <div class="card">
-          <div class="award-banner ${winnerKey ? 'has-winner' : ''}" style="margin-bottom:8px;">
-            <div>
-              <div class="award-title">${winnerKey ? '🥇' : '🏆'} ${esc(aw)}</div>
-              <div class="award-sub">${finCount}/3 finalistes</div>
-            </div>
-            <div class="award-count">${winnerKey ? 'GUANYADOR ✓' : 'Pendent'}</div>
-          </div>
-          ${!candidates.length ? `<div style="font-size:12px;color:var(--muted);">Proposa finalistes o puntua curts (4–5 ★) a <strong>Votar</strong>.</div>` :
-            candidates.map(x => {
-              const k = filmKey(x.film);
-              const isW = winnerKey === k;
-              const pc = platformClass(x.film.platform);
-              const rowCls = isW ? "is-winner" : (x.v.finalist ? "is-finalist" : "");
-              return `
-                <div class="rank-row ${rowCls}">
-                  <div class="rank-thumb" onclick="jumpToFilm('${esc(k)}')">${posterHtml(x.film, true)}</div>
-                  <div class="rank-info" onclick="jumpToFilm('${esc(k)}')">
-                    <div class="rank-title">${esc(x.film.title)}</div>
-                    <div class="rank-sub">
-                      <span class="badge badge-${pc}" style="padding:2px 6px;font-size:9.5px;">${esc(x.film.platform)} #${esc(x.film.reg_num)}</span>
-                      ${x.v.stars ? ' ★' + x.v.stars : ''} ${x.v.finalist ? '· Fin.' : ''}
-                      ${(() => { const ow = getFilmWonAward(k, aw); return ow ? `<span class="tie-badge">🥇 Ja té: ${esc(ow)}</span>` : ''; })()}
-                    </div>
-                  </div>
-                  <button class="winner-btn ${isW ? 'won' : ''}" onclick="toggleWinner('${esc(aw).replace(/'/g,"\\'")}', '${esc(k)}')">
-                    ${isW ? '🥇 GUANYADOR' : 'Triar'}
-                  </button>
-                </div>
-              `;
-            }).join("")
-          }
-        </div>
-      `;
-    }).join("")}
+    ${groups.map(g => `
+      <div style="font-size:12px;font-weight:800;color:var(--muted);margin:14px 2px 8px;text-transform:uppercase;">${esc(g.title)}</div>
+      ${g.awards.map(renderAwardCard).join("")}
+    `).join("")}
   `;
 }
 
@@ -1587,114 +1658,155 @@ function exportProjectionsExcel() {
 
   const wb = XLSX.utils.book_new();
 
-  // 1. Sheet: Resum Sessions
+  // Helper to get exact award won for a film item
+  const getWon = x => getFilmWonAward(x.key) || "";
+
+  // 1. Sheet: Resum Sessions (includes winners count per session)
   const summaryRows = sessions.map(s => ({
     Sessió: s.label,
     "Núm. Curts": s.items.length,
+    "🥇 Guanyadors": s.items.filter(x => x.isWinner).length,
+    "🏆 Finalistes": s.items.filter(x => !x.isWinner && x.v.finalist).length,
     "Durada Total (min)": s.totalMin,
     "Durada Format": fmtHM(s.totalMin),
     "Límit (min)": maxMin,
     "Marge Lliure (min)": maxMin - s.totalMin,
-    "Ocupació (%)": `${Math.round((s.totalMin / maxMin) * 100)}%`,
-    "Curts amb durada estimada": s.items.filter(x => x.durEstimated).length
+    "Ocupació (%)": `${Math.round((s.totalMin / maxMin) * 100)}%`
   }));
   summaryRows.push({
     Sessió: "TOTAL PROGRAMAT",
     "Núm. Curts": sessions.reduce((a, s) => a + s.items.length, 0),
+    "🥇 Guanyadors": sessions.reduce((a, s) => a + s.items.filter(x => x.isWinner).length, 0),
+    "🏆 Finalistes": sessions.reduce((a, s) => a + s.items.filter(x => !x.isWinner && x.v.finalist).length, 0),
     "Durada Total (min)": sessions.reduce((a, s) => a + s.totalMin, 0),
     "Durada Format": fmtHM(sessions.reduce((a, s) => a + s.totalMin, 0)),
     "Límit (min)": maxMin * sessions.length,
     "Marge Lliure (min)": (maxMin * sessions.length) - sessions.reduce((a, s) => a + s.totalMin, 0),
-    "Ocupació (%)": `${Math.round((sessions.reduce((a, s) => a + s.totalMin, 0) / (maxMin * sessions.length)) * 100)}%`,
-    "Curts amb durada estimada": sessions.reduce((a, s) => a + s.items.filter(x => x.durEstimated).length, 0)
+    "Ocupació (%)": `${Math.round((sessions.reduce((a, s) => a + s.totalMin, 0) / (maxMin * sessions.length)) * 100)}%`
   });
   const wsSummary = XLSX.utils.json_to_sheet(summaryRows);
-  wsSummary["!cols"] = [{wch:22},{wch:12},{wch:18},{wch:14},{wch:12},{wch:18},{wch:14},{wch:24}];
+  wsSummary["!cols"] = [{wch:22},{wch:12},{wch:15},{wch:15},{wch:18},{wch:14},{wch:12},{wch:18},{wch:14}];
   XLSX.utils.book_append_sheet(wb, wsSummary, "Resum Sessions");
 
-  // 2. Sheet: Projeccions per Dies (totes juntes)
+  // 2. Sheet: Guanyadors (quick reference of where each winner is projected)
+  const winnerRows = [];
+  sessions.forEach(s => {
+    s.items.forEach((x, idx) => {
+      const wonAw = getWon(x);
+      if (wonAw) {
+        winnerRows.push({
+          "Premi Guanyat": wonAw,
+          Sessió: s.label,
+          Ordre: idx + 1,
+          Títol: `🥇 ${x.film.title}`,
+          Director: x.film.director || "",
+          País: x.film.country || "",
+          Plataforma: x.film.platform,
+          "Núm. Registre": x.film.reg_num,
+          "Durada (min)": x.dur
+        });
+      }
+    });
+  });
+  const wsWin = XLSX.utils.json_to_sheet(winnerRows.length ? winnerRows : [{ Info: "Encara no hi ha guanyadors seleccionats a la pestanya Premis" }]);
+  wsWin["!cols"] = [{wch:36},{wch:20},{wch:7},{wch:34},{wch:24},{wch:16},{wch:16},{wch:13},{wch:12}];
+  XLSX.utils.book_append_sheet(wb, wsWin, "Guanyadors");
+
+  // 3. Sheet: Projeccions per Dies (totes juntes)
   const allProjRows = [];
   sessions.forEach(s => {
     let acc = 0;
     s.items.forEach((x, idx) => {
       acc += x.dur;
+      const wonAw = getWon(x);
       const primaryAw = (x.film.awards && x.film.awards[0]) || x.film.section;
       allProjRows.push({
         Sessió: s.label,
         Ordre: idx + 1,
+        "Estat Jurat": wonAw ? "🥇 GUANYADOR" : (x.v.finalist ? "🏆 FINALISTA" : ""),
+        "Premi Guanyat": wonAw,
+        Títol: wonAw ? `🥇 ${x.film.title}` : x.film.title,
+        Director: x.film.director || "",
+        País: x.film.country || "",
         Plataforma: x.film.platform,
         "Núm. Registre": x.film.reg_num,
         "També a": x.film.also_in || "",
-        Títol: x.film.title,
         Secció: x.film.section,
         Premi: primaryAw,
         "Durada (min)": x.dur,
-        "Tipus Durada": x.durEstimated ? "Estimada" : "Real",
         "Acumulat Sessió": fmtHM(acc),
-        "Nota Preselecció": x.film.score_10,
-        "Estrelles Jurat": x.v.stars || "",
-        "Estat Jurat": x.isWinner ? "GUANYADOR" : (x.v.finalist ? "FINALISTA" : "")
+        "Estrelles Jurat": x.v.stars || ""
       });
     });
   });
   const wsAll = XLSX.utils.json_to_sheet(allProjRows.length ? allProjRows : [{ Info: "Cap curt programat" }]);
-  wsAll["!cols"] = [{wch:20},{wch:7},{wch:16},{wch:13},{wch:15},{wch:34},{wch:20},{wch:34},{wch:12},{wch:12},{wch:15},{wch:15},{wch:14},{wch:13}];
+  wsAll["!cols"] = [{wch:20},{wch:7},{wch:15},{wch:34},{wch:34},{wch:24},{wch:14},{wch:16},{wch:13},{wch:15},{wch:20},{wch:34},{wch:12},{wch:15},{wch:14}];
   XLSX.utils.book_append_sheet(wb, wsAll, "Projeccions per Dies");
 
-  // 3. One sheet per Session (ready for projection booth)
+  // 4. One sheet per Session (ready for projection booth)
   sessions.forEach(s => {
     let acc = 0;
     const sRows = s.items.map((x, idx) => {
       acc += x.dur;
+      const wonAw = getWon(x);
       return {
         Ordre: idx + 1,
+        "Estat Jurat": wonAw ? "🥇 GUANYADOR" : (x.v.finalist ? "🏆 FINALISTA" : ""),
+        "Premi Guanyat": wonAw,
+        Títol: wonAw ? `🥇 ${x.film.title}` : x.film.title,
+        Director: x.film.director || "",
+        País: x.film.country || "",
         Plataforma: x.film.platform,
         "Núm. Registre": x.film.reg_num,
-        Títol: x.film.title,
         Secció: x.film.section,
         "Durada (min)": x.dur,
-        "Tipus Durada": x.durEstimated ? "Estimada" : "Real",
-        "Acumulat": fmtHM(acc),
-        "Estat Jurat": x.isWinner ? "GUANYADOR" : (x.v.finalist ? "FINALISTA" : "")
+        "Acumulat": fmtHM(acc)
       };
     });
+    const winCnt = s.items.filter(x => x.isWinner).length;
     sRows.push({
       Ordre: "",
+      "Estat Jurat": winCnt ? `🥇 ${winCnt} guanyador(s)` : "",
+      "Premi Guanyat": "",
+      Títol: `TOTAL ${s.label.toUpperCase()}`,
+      Director: "",
+      País: "",
       Plataforma: "",
       "Núm. Registre": "",
-      Títol: `TOTAL ${s.label.toUpperCase()}`,
       Secció: `${s.items.length} curts`,
       "Durada (min)": s.totalMin,
-      "Tipus Durada": `Màx. ${maxMin}m`,
-      "Acumulat": fmtHM(s.totalMin),
-      "Estat Jurat": ""
+      "Acumulat": fmtHM(s.totalMin)
     });
     const wsS = XLSX.utils.json_to_sheet(sRows);
-    wsS["!cols"] = [{wch:7},{wch:16},{wch:13},{wch:34},{wch:20},{wch:12},{wch:12},{wch:13},{wch:13}];
+    wsS["!cols"] = [{wch:7},{wch:15},{wch:34},{wch:34},{wch:24},{wch:14},{wch:16},{wch:13},{wch:20},{wch:12},{wch:13}];
     XLSX.utils.book_append_sheet(wb, wsS, s.sheetName);
   });
 
-  // 4. Overflow / Reserva sheet if any
+  // 5. Overflow / Reserva sheet if any
   if (overflow.length) {
-    const ovRows = overflow.map((x, idx) => ({
-      Ordre: idx + 1,
-      Plataforma: x.film.platform,
-      "Núm. Registre": x.film.reg_num,
-      Títol: x.film.title,
-      Secció: x.film.section,
-      "Durada (min)": x.dur,
-      "Tipus Durada": x.durEstimated ? "Estimada" : "Real",
-      "Nota Preselecció": x.film.score_10,
-      "Estrelles Jurat": x.v.stars || "",
-      "Estat Jurat": x.isWinner ? "GUANYADOR" : (x.v.finalist ? "FINALISTA" : "")
-    }));
+    const ovRows = overflow.map((x, idx) => {
+      const wonAw = getWon(x);
+      return {
+        Ordre: idx + 1,
+        "Estat Jurat": wonAw ? "🥇 GUANYADOR" : (x.v.finalist ? "🏆 FINALISTA" : ""),
+        "Premi Guanyat": wonAw,
+        Títol: wonAw ? `🥇 ${x.film.title}` : x.film.title,
+        Director: x.film.director || "",
+        País: x.film.country || "",
+        Plataforma: x.film.platform,
+        "Núm. Registre": x.film.reg_num,
+        Secció: x.film.section,
+        "Durada (min)": x.dur,
+        "Estrelles Jurat": x.v.stars || ""
+      };
+    });
     const wsOv = XLSX.utils.json_to_sheet(ovRows);
-    wsOv["!cols"] = [{wch:7},{wch:16},{wch:13},{wch:34},{wch:20},{wch:12},{wch:12},{wch:15},{wch:14},{wch:13}];
+    wsOv["!cols"] = [{wch:7},{wch:15},{wch:34},{wch:34},{wch:24},{wch:14},{wch:16},{wch:13},{wch:20},{wch:12},{wch:14}];
     XLSX.utils.book_append_sheet(wb, wsOv, "Reserva");
   }
 
   XLSX.writeFile(wb, "Projeccions_Per_Dies_Trofeu_Torretes_2027.xlsx");
-  showToast("📥 Excel de projeccions (6 sessions × 1h 30m) descarregat");
+  showToast("📥 Excel de projeccions amb guanyadors marcats descarregat");
 }
 
 function openAdmin() {
@@ -1757,7 +1869,8 @@ function importExcelFile() {
           extra.push({
             platform: plat, reg_num: reg, title, section: sec, duration: dur,
             poster, awards: [awardForSec(sec)],
-            country: String(r["País"] || r["Country"] || "").trim(),
+            director: String(r["Director"] || r["Directores"] || r["Nombre director"] || r["DIRECTOR_NOMBRE"] || "").trim(),
+            country: String(r["País"] || r["Pais"] || r["Country"] || r["PAIS"] || "").trim(),
             proposta: "", score_10: score10, premis: parseInt(r["Premis"] || 0, 10) || 0
           });
           added++;
@@ -1787,6 +1900,8 @@ function exportExcelVotes() {
         "Núm. registre": f.reg_num,
         "També a": f.also_in || "",
         Títol: f.title,
+        Director: f.director || "",
+        País: f.country || "",
         "Nota preselecció": f.score_10,
         "Quota secció": f.quota_reserved ? "SÍ" : "",
         Secció: f.section,
