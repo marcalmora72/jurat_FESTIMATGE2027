@@ -492,6 +492,13 @@
     </div>
 
     <div class="admin-box">
+      <h3>🖼️ Importar pòsters (sense duplicats)</h3>
+      <p style="margin-bottom:8px;">Carrega un Excel/CSV/JSON amb enllaços de Drive o URLs de pòsters. Si el curt ja té pòster (o l'URL ja està assignada), no es copia ni es sobreescriu.</p>
+      <input type="file" id="posterFileInput" accept=".xlsx,.xls,.csv,.json" style="width:100%;font-size:13px;">
+      <button class="btn-full btn-blue" onclick="importPostersFile()">Importar pòsters</button>
+    </div>
+
+    <div class="admin-box">
       <h3>📊 Exportar Acta de Votacions</h3>
       <button class="btn-full btn-green" onclick="exportExcelVotes()">Descarregar Excel d'Acta (.xlsx)</button>
       <button class="btn-full btn-gray" onclick="window.print()">Imprimir / Guardar Acta en PDF</button>
@@ -571,6 +578,7 @@ const STORE_WINNERS = "torretes2027_winners_v4";
 const STORE_EXTRA_FILMS = "torretes2027_extra_films_v4";
 const STORE_WIPED = "torretes2027_wiped_v4";
 const STORE_LAST_KEY = "torretes2027_last_key_v4";
+const STORE_POSTERS = "torretes2027_posters_v4";
 
 let state = {
   tab: "votar",
@@ -679,6 +687,7 @@ function loadState() {
   } catch (e) {
     state.films = [...EMBEDDED_FILMS];
   }
+  loadSavedPosters();
 }
 
 function saveVotes() { localStorage.setItem(STORE_VOTES, JSON.stringify(state.votes)); }
@@ -2029,6 +2038,147 @@ function awardForSec(sec) {
   return m[sec] || sec;
 }
 
+
+function normalizePosterUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s || /^(nan|none|null|-)$/i.test(s)) return "";
+  const mFile = s.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (mFile) return `https://drive.google.com/thumbnail?id=${mFile[1]}&sz=w600`;
+  const mOpen = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (mOpen && s.includes("drive.google.com")) return `https://drive.google.com/thumbnail?id=${mOpen[1]}&sz=w600`;
+  if (/^https?:\/\//i.test(s)) return s;
+  return "";
+}
+
+function loadSavedPosters() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_POSTERS) || "{}");
+    const byKey = saved.byKey || {};
+    const byTitle = saved.byTitle || {};
+    const usedUrls = new Set();
+
+    state.films.forEach(f => {
+      if (f.poster) usedUrls.add(normalizePosterUrl(f.poster));
+    });
+
+    state.films.forEach(f => {
+      if (f.poster) return;
+      const k = filmKey(f);
+      const nt = normTitle(f.title);
+      const cand = normalizePosterUrl(byKey[k] || byTitle[nt] || "");
+      if (cand && !usedUrls.has(cand)) {
+        f.poster = cand;
+        usedUrls.add(cand);
+      }
+    });
+  } catch (e) {}
+}
+
+function importPostersFile() {
+  const input = document.getElementById("posterFileInput");
+  if (!input.files || !input.files[0]) { showToast("Selecciona primer un fitxer (.xlsx, .csv o .json)"); return; }
+  const file = input.files[0];
+  const reader = new FileReader();
+
+  const processEntries = (entries) => {
+    const saved = JSON.parse(localStorage.getItem(STORE_POSTERS) || "{}");
+    saved.byKey = saved.byKey || {};
+    saved.byTitle = saved.byTitle || {};
+
+    const existingUrls = new Set();
+    state.films.forEach(f => {
+      if (f.poster) existingUrls.add(normalizePosterUrl(f.poster));
+    });
+    Object.values(saved.byKey).forEach(u => { if (u) existingUrls.add(normalizePosterUrl(u)); });
+    Object.values(saved.byTitle).forEach(u => { if (u) existingUrls.add(normalizePosterUrl(u)); });
+
+    const filmByKey = new Map(state.films.map(f => [filmKey(f), f]));
+    const filmByTitle = new Map(state.films.map(f => [normTitle(f.title), f]));
+
+    let applied = 0, skippedExisting = 0, skippedDupUrl = 0, unmatched = 0;
+
+    entries.forEach(ent => {
+      const url = normalizePosterUrl(ent.poster);
+      if (!url) return;
+
+      const plat = String(ent.platform || "").trim();
+      const reg = String(ent.reg_num || "").trim();
+      const title = String(ent.title || "").trim();
+      const nt = normTitle(title);
+
+      let target = null;
+      if (plat && reg && filmByKey.has(`${plat}::${reg}`)) {
+        target = filmByKey.get(`${plat}::${reg}`);
+      } else if (reg) {
+        const matches = state.films.filter(f => String(f.reg_num) === reg);
+        if (matches.length === 1) target = matches[0];
+      }
+      if (!target && nt && filmByTitle.has(nt)) {
+        target = filmByTitle.get(nt);
+      }
+
+      if (!target) { unmatched++; return; }
+      if (target.poster) { skippedExisting++; return; }
+      if (existingUrls.has(url)) { skippedDupUrl++; return; }
+
+      const tk = filmKey(target);
+      saved.byKey[tk] = url;
+      if (nt) saved.byTitle[nt] = url;
+      existingUrls.add(url);
+      applied++;
+    });
+
+    localStorage.setItem(STORE_POSTERS, JSON.stringify(saved));
+    loadState();
+    renderPendingBox();
+    renderSchedulePreview();
+    render();
+    input.value = "";
+    showToast(`🖼️ ${applied} pòsters nous · ${skippedExisting + skippedDupUrl} repetits omesos${unmatched ? ` · ${unmatched} sense match` : ""}`);
+  };
+
+  if (/\.json$/i.test(file.name)) {
+    reader.onload = e => {
+      try {
+        const data = JSON.parse(e.target.result);
+        const arr = Array.isArray(data) ? data : (data.films || []);
+        const entries = arr.map(r => ({
+          platform: r.platform || r.Plataforma || "",
+          reg_num: r.reg_num || r["Núm. inscripció"] || r.reg || "",
+          title: r.title || r["Títol"] || r.Titulo || "",
+          poster: r.poster || r.Poster || r.url || r.URL || ""
+        }));
+        processEntries(entries);
+      } catch (err) { showToast("Error llegint el JSON: " + err.message); }
+    };
+    reader.readAsText(file);
+    return;
+  }
+
+  if (typeof XLSX === "undefined") { showToast("Cal connexió per llegir l'Excel/CSV."); return; }
+  reader.onload = e => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+      const entries = [];
+      wb.SheetNames.forEach(sn => {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { defval: "" });
+        rows.forEach(r => {
+          const poster = r["Poster"] || r["poster"] || r["Cartell"] || r["URL"] || r["url"] || r["Drive"] || "";
+          if (!poster) return;
+          entries.push({
+            platform: r["Plataforma"] || r["platform"] || "",
+            reg_num: r["Núm. inscripció"] || r["Núm. registre"] || r["reg_num"] || r["ID"] || "",
+            title: r["Títol"] || r["Título"] || r["Title"] || r["Nombre del video"] || r["Titulo"] || "",
+            poster
+          });
+        });
+      });
+      processEntries(entries);
+    } catch (err) { showToast("Error llegint el fitxer: " + err.message); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
 function importExcelFile() {
   const input = document.getElementById("excelFileInput");
   const plat = document.getElementById("importPlatform").value;
@@ -2119,6 +2269,7 @@ function resetEdition() {
   localStorage.removeItem(STORE_WINNERS);
   localStorage.removeItem(STORE_EXTRA_FILMS);
   localStorage.removeItem(STORE_LAST_KEY);
+  localStorage.removeItem(STORE_POSTERS);
   localStorage.setItem(STORE_WIPED, "1");
   state.votes = {}; state.winners = {}; state.films = []; state.currentKey = null;
   renderPendingBox();
