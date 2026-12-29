@@ -275,6 +275,15 @@
   .award-banner.is-torretes.has-winner .award-sub { color: #DCFCE7; }
   .award-banner.is-torretes.has-winner .award-count { background: #FEF08A; color: #14532D; }
 
+
+  .award-banner.is-pending {
+    background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+    border: 1.5px solid #DC2626;
+  }
+  .award-banner.is-pending .award-title { color: #991B1B; }
+  .award-banner.is-pending .award-sub { color: #7F1D1D; }
+  .award-banner.is-pending .award-count { background: #DC2626; color: #FFFFFF; border: 1px solid #991B1B; }
+
   .award-banner.has-winner {
     background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
     border-color: #15803D;
@@ -1102,7 +1111,7 @@ function renderFilterBar(currentFilm = null) {
   const hasWinner = ctx.awardKey ? Boolean(state.winners[ctx.awardKey]) : false;
 
   return `
-    <div class="award-banner ${hasWinner ? 'has-winner' : ''}" style="margin-bottom:8px;">
+    <div class="award-banner ${hasWinner ? 'has-winner' : (ctx.awardKey ? 'is-pending' : '')}" style="margin-bottom:8px;">
       <div style="min-width:0;">
         <div class="award-title">${hasWinner ? '🥇' : '🏆'} ${esc(ctx.awardTitle)}</div>
         <div class="award-sub">${esc(ctx.subLabel)}</div>
@@ -1556,7 +1565,7 @@ function renderPremis() {
 
   function renderAwardCard(item) {
     const aw = item.aw;
-    const candidates = state.films
+    let candidates = state.films
       .filter(f => (f.awards || [f.section]).includes(aw))
       .map(f => ({ film: f, v: getVote(filmKey(f)) }))
       .filter(x => x.v.finalist || x.v.stars >= 4)
@@ -1564,9 +1573,19 @@ function renderPremis() {
       .slice(0, 6);
     const winnerKey = state.winners[aw] || "";
     const finCount = countFinalistsForAward(aw);
+    const hasAvailableCandidate = candidates.some(x => !getFilmWonAward(filmKey(x.film), aw));
+    if (candidates.length > 0 && !hasAvailableCandidate) {
+      const extraPool = state.films
+        .filter(f => (f.awards || [f.section]).includes(aw) && !candidates.some(c => filmKey(c.film) === filmKey(f)))
+        .map(f => ({ film: f, v: getVote(filmKey(f)), extra: true }))
+        .sort((a, b) => (b.v.stars - a.v.stars) || ((b.film.score_10 || 0) - (a.film.score_10 || 0)));
+      if (extraPool.length > 0) {
+        candidates = [...candidates, extraPool[0]];
+      }
+    }
     return `
       <div class="card">
-        <div class="award-banner ${winnerKey ? 'has-winner' : ''}" style="margin-bottom:8px;">
+        <div class="award-banner ${winnerKey ? 'has-winner' : 'is-pending'}" style="margin-bottom:8px;">
           <div>
             <div class="award-title">${winnerKey ? '🥇' : '🏆'} ${esc(aw)}</div>
             <div class="award-sub">${esc(item.sec)} · ${finCount}/4 finalistes${prizeForAward(aw) ? ` · <strong>${esc(prizeForAward(aw))}</strong>` : ''}</div>
@@ -1589,7 +1608,7 @@ function renderPremis() {
                   </div>
                   <div class="rank-sub">
                     <span class="badge badge-${pc}" style="padding:2px 6px;font-size:9.5px;">${esc(x.film.platform)} #${esc(x.film.reg_num)}</span>
-                    ${x.v.stars ? ' ★' + x.v.stars : ''} ${x.v.finalist ? '· Fin.' : ''}
+                    ${x.extra ? '<span class="tie-badge">Alternativa</span>' : ''}${x.v.stars ? ' ★' + x.v.stars : ''} ${x.v.finalist ? '· Fin.' : ''}
                     ${(() => { const ow = getFilmWonAward(k, aw); return ow ? `<div class="won-other-banner">🥇 JA TÉ PREMI: ${esc(ow)}</div>` : ''; })()}
                   </div>
                 </div>
@@ -1620,7 +1639,7 @@ function renderPremis() {
 
   const torretesCardHtml = `
     <div class="card" style="border:2px solid ${torretesWinnerKey ? '#15803D' : '#F59E0B'};">
-      <div class="award-banner is-torretes ${torretesWinnerKey ? 'has-winner' : ''}" style="margin-bottom:8px;">
+      <div class="award-banner is-torretes ${torretesWinnerKey ? 'has-winner' : 'is-pending'}" style="margin-bottom:8px;">
         <div>
           <div class="award-title">👑 ${esc(PREMI_TORRETES)}</div>
           <div class="award-sub">700 € · Trofeu Torretes · El 2n puja a guanyador de la seva secció</div>
