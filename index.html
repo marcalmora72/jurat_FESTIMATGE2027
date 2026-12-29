@@ -2368,47 +2368,87 @@ function importExcelFile() {
   const plat = document.getElementById("importPlatform").value;
   if (!input.files || !input.files[0]) { showToast("Selecciona primer un fitxer .xlsx o .csv"); return; }
   if (typeof XLSX === "undefined") { showToast("Cal connexió per llegir l'Excel."); return; }
+  const file = input.files[0];
+  const isCsv = /\.csv$/i.test(file.name);
   const reader = new FileReader();
+
   reader.onload = e => {
     try {
-      const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+      const wb = isCsv
+        ? XLSX.read(e.target.result, { type: "string" })
+        : XLSX.read(new Uint8Array(e.target.result), { type: "array" });
       let added = 0;
-      const extra = JSON.parse(localStorage.getItem(STORE_EXTRA_FILMS) || "[]").filter(x => x.platform !== plat);
+      const existingExtra = JSON.parse(localStorage.getItem(STORE_EXTRA_FILMS) || "[]").filter(x => x.platform !== plat);
+      const imported = [];
+
       wb.SheetNames.forEach(sn => {
-        if (/resum|proposta|catal|calella|escoles/i.test(sn)) return;
+        if (wb.SheetNames.length > 1 && /resum|proposta|catal|calella|escoles/i.test(sn)) return;
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { defval: "" });
         rows.forEach((r, i) => {
-          let title = String(r["Títol"] || r["Título"] || r["TITULO_ORIGINAL"] || r["Title"] || r["Nombre del video"] || r["Film"] || "").trim();
+          let title = String(
+            r["Títol"] || r["Título"] || r["Titulo"] || r["TITULO_ORIGINAL"] ||
+            r["Title"] || r["Nombre del video"] || r["Film"] || ""
+          ).trim();
           const titleEn = String(r["TITULO_INGLES"] || r["Title (EN)"] || "").trim();
           title = title.replace(/&#(\d+);/g, (_, d) => String.fromCharCode(parseInt(d, 10)));
-          if ((!title || /[^\x00-\x7F]/.test(title) && /[\u0400-\u04FF]/.test(title)) && titleEn && titleEn !== "-") title = titleEn;
+          if ((!title || (/[^\x00-\x7F]/.test(title) && /[\u0400-\u04FF]/.test(title))) && titleEn && titleEn !== "-") {
+            title = titleEn;
+          }
           if (!title) return;
-          const reg = String(r["Núm. inscripció"] || r["reg_num"] || r["ID"] || r["Código"] || `${plat.slice(0,2).toUpperCase()}-${i+1}`).trim();
-          const sec = normSection(r["Secció"] || r["Categoría"] || r["Category"] || sn);
-          const dur = parseInt(r["Durada (min)"] || r["Duration"] || "", 10) || null;
-          const poster = String(r["Poster"] || r["poster"] || r["Cartell"] || "").trim();
+
+          const reg = String(
+            r["Núm. inscripció"] || r["Núm. registre"] || r["Codigo festival"] ||
+            r["reg_num"] || r["ID"] || r["Código"] || r["#"] ||
+            `${plat.slice(0,2).toUpperCase()}-${i+1}`
+          ).trim();
+          const sec = normSection(r["Secció"] || r["Categoría"] || r["Category"] || r["GENERO"] || sn);
+          const durRaw = r["Durada (min)"] || r["DURACION"] || r["Duration"] || r["Duración"] || "";
+          const dur = parseInt(durRaw, 10) || null;
+          const poster = normalizePosterUrl(r["Poster"] || r["poster"] || r["Cartell"] || "");
           let rawScore = parseFloat(r["Puntaje"] ?? r["Nota"] ?? r["Puntuació"] ?? r["Score"] ?? r["Estrelles ninot"] ?? 0);
           if (isNaN(rawScore)) rawScore = 0;
-          const score10 = rawScore <= 5 && rawScore > 0 ? (rawScore >= 5 ? 10 : rawScore >= 4 ? 9 : rawScore >= 3 ? 7 : rawScore >= 2 ? 5 : 3) : Math.round(rawScore);
-          extra.push({
-            platform: plat, reg_num: reg, title, section: sec, duration: dur,
-            poster, awards: [awardForSec(sec)],
+          const score10 = rawScore <= 5 && rawScore > 0
+            ? (rawScore >= 5 ? 10 : rawScore >= 4 ? 9 : rawScore >= 3 ? 7 : rawScore >= 2 ? 5 : 3)
+            : Math.round(rawScore);
+
+          imported.push({
+            platform: plat,
+            reg_num: reg,
+            title,
+            section: sec,
+            duration: dur,
+            poster,
+            awards: [awardForSec(sec)],
             director: String(r["Director"] || r["Directores"] || r["Nombre director"] || r["DIRECTOR_NOMBRE"] || "").trim(),
             country: String(r["País"] || r["Pais"] || r["Country"] || r["PAIS"] || "").trim(),
-            proposta: "", score_10: score10, premis: parseInt(r["Premis"] || 0, 10) || 0
+            proposta: "",
+            score_10: score10,
+            premis: parseInt(r["Premis"] || r["PREMIOS"] || 0, 10) || 0
           });
           added++;
         });
       });
-      localStorage.setItem(STORE_EXTRA_FILMS, JSON.stringify(extra));
+
+      if (added === 0) {
+        showToast("⚠️ No s'ha trobat cap curt amb columna de Títol en aquest fitxer");
+        return;
+      }
+
+      const nextExtra = [...existingExtra, ...imported];
+      localStorage.setItem(STORE_EXTRA_FILMS, JSON.stringify(nextExtra));
+      input.value = "";
       loadState();
-      renderPendingBox();
-      renderSchedulePreview();
+      try { renderPendingBox(); } catch(err) {}
+      try { renderSchedulePreview(); } catch(err) {}
       render();
-      showToast(`✅ Recalculat Top ${state.films.length}/60 (mín. 3/secció) amb ${plat}`);
-    } catch (err) { showToast("Error llegint l'Excel: " + err.message); }
+      showToast(`✅ ${added} curts importats · Top ${state.films.length}/60 (${plat})`);
+    } catch (err) {
+      showToast("Error llegint l'Excel: " + err.message);
+    }
   };
-  reader.readAsArrayBuffer(input.files[0]);
+
+  if (isCsv) reader.readAsText(file, "UTF-8");
+  else reader.readAsArrayBuffer(file);
 }
 
 function exportExcelVotes() {
